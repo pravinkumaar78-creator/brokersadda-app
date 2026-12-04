@@ -1,0 +1,2425 @@
+{
+  "states": [
+    {
+      "id": "st-mh",
+      "name": "Maharashtra",
+      "code": "MH",
+      "active": true
+    },
+    {
+      "id": "st-ka",
+      "name": "Karnataka",
+      "code": "KA",
+      "active": true
+    },
+    {
+      "id": "st-ts",
+      "name": "Telangana",
+      "code": "TS",
+      "active": true
+    },
+    {
+      "id": "st-hr",
+      "name": "Haryana",
+      "code": "HR",
+      "active": true
+    },
+    {
+      "id": "st-gj",
+      "name": "Gujarat",
+      "code": "GJ",
+      "active": true
+    },
+    {
+      "id": "st-tn",
+      "name": "Tamil Nadu",
+      "code": "TN",
+      "active": true
+    }
+  ],
+  "cities": [
+    {
+      "id": "city-pune",
+      "stateId": "st-mh",
+      "stateName": "Maharashtra",
+      "name": "Pune",
+      "slug": "pune",
+      "openForRealtorRegistration": true,
+      "openForListingSubmission": true,
+      "priority": 1,
+      "seoTitle": "Verified Residential & Commercial Properties in Pune | AgentsAdda",
+      "seoDescription": "Discover brand-neutral apartments, villas, plots, and commercial properties in Pune via approved local realtors.",
+      "active": true
+    },
+    {
+      "id": "city-mumbai",
+      "stateId": "st-mh",
+      "stateName": "Maharashtra",
+      "name": "Mumbai",
+      "slug": "mumbai",
+      "openForRealtorRegistration": true,
+      "openForListingSubmission": true,
+      "priority": 2,
+      "seoTitle": "Curated Luxury Apartments & Offices in Mumbai | AgentsAdda",
+      "seoDescription": "Explore curated Mumbai real estate opportunities and schedule verified site visits with trusted realtors.",
+      "active": true
+    },
+    {
+      "id": "city-bengaluru",
+      "stateId": "st-ka",
+      "stateName": "Karnataka",
+      "name": "Bengaluru",
+      "slug": "bengaluru",
+      "openForRealtorRegistration": true,
+      "openForListingSubmission": true,
+      "priority": 3,
+      "seoTitle": "Villas, Plots & High-Rise Homes in Bengaluru | AgentsAdda",
+      "seoDescription": "Connect with verified Bengaluru realtors for brand-neutral residential and commercial listings.",
+      "active": true
+    },
+    {
+      "id": "city-hyderabad",
+      "stateId": "st-ts",
+      "stateName": "Telangana",
+      "name": "Hyderabad",
+      "slug": "hyderabad",
+      "openForRealtorRegistration": true,
+      "openForListingSubmission": true,
+      "priority": 4,
+      "seoTitle": "Exclusive Residences & Commercial Spaces in Hyderabad | AgentsAdda",
+      "seoDescription": "Discover vetted Hyderabad property listings through approved AgentsAdda realtors.",
+      "active": true
+    },
+    {
+      "id": "city-gurugram",
+      "stateId": "st-hr",
+      "stateName": "Haryana",
+      "name": "Gurugram",
+      "slug": "gurugram",
+      "openForRealtorRegistration": false,
+      "openForListingSubmission": true,
+      "priority": 5,
+      "seoTitle": "Curated Real Estate Opportunities in Gurugram | AgentsAdda",
+      "seoDescription": "Explore selective residential and commercial properties in Gurugram.",
+      "active": true
+    },
+    {
+      "id": "city-ahmedabad",
+      "stateId": "st-gj",
+      "stateName": "Gujarat",
+      "name": "Ahmedabad",
+      "slug": "ahmedabad",
+      "openForRealtorRegistration": true,
+      "openForListingSubmission": true,
+      "priority": 6,
+      "seoTitle": "Residential Plots & Commercial Showrooms in Ahmedabad | AgentsAdda",
+      "seoDescription": "Discover brand-neutral properties in Ahmedabad with approved realtor guidance.",
+      "active": true
+    },
+    {
+      "id": "city-chennai",
+      "stateId": "st-tn",
+      "stateName": "Tamil Nadu",
+      "name": "Chennai",
+      "slug": "chennai",
+      "openForRealtorRegistration": false,
+      "openForListingSubmission": false,
+      "priority": 7,
+      "seoTitle": "Upcoming Properties in Chennai | AgentsAdda",
+      "seoDescription": "Expanding verified realtor network across Chennai.",
+      "active": true
+    },
+    {
+      "id": "city-dombivli",
+      "stateId": "st-mh",
+      "stateName": "Maharashtra",
+      "name": "Dombivli",
+      "slug": "dombivli",
+      "openForRealtorRegistration": true,
+      "openForListingSubmission": true,
+      "priority": 8,
+      "seoTitle": "Verified Properties in Dombivli | BrokersAdda.in",
+      "seoDescription": "Explore brand-neutral apartments, luxury villas, and gated residential communities across Dombivli East with verified realtors on BrokersAdda.in.",
+      "active": true
+    }
+  ],
+  "categories": [
+    {
+      "id": "cat-plots",
+      "name": "Plots",
+      "slug": "plots",
+      "subcategories": [
+        "Residential Plots",
+        "Gated Community Plots",
+        "Corner Plots"
+      ],
+      "order": 1,
+      "enabled": true
+    },
+    {
+      "id": "cat-apartments",
+      "name": "Apartments",
+      "slug": "apartments",
+      "subcategories": [
+        "1 BHK",
+        "2 BHK",
+        "3 BHK",
+        "4 BHK"
+      ],
+      "order": 2,
+      "enabled": true
+    },
+    {
+      "id": "cat-duplex",
+      "name": "Duplex",
+      "slug": "duplex",
+      "subcategories": [
+        "Sky Duplex",
+        "Garden Duplex"
+      ],
+      "order": 3,
+      "enabled": true
+    },
+    {
+      "id": "cat-penthouse",
+      "name": "Penthouse",
+      "slug": "penthouse",
+      "subcategories": [
+        "Terrace Penthouse",
+        "Duplex Penthouse"
+      ],
+      "order": 4,
+      "enabled": true
+    },
+    {
+      "id": "cat-villas",
+      "name": "Villas",
+      "slug": "villas",
+      "subcategories": [
+        "Independent Villa",
+        "Courtyard Villa",
+        "Gated Villa"
+      ],
+      "order": 5,
+      "enabled": true
+    },
+    {
+      "id": "cat-bungalows",
+      "name": "Bungalows",
+      "slug": "bungalows",
+      "subcategories": [
+        "Heritage Bungalow",
+        "Modern Bungalow"
+      ],
+      "order": 6,
+      "enabled": true
+    },
+    {
+      "id": "cat-row-houses",
+      "name": "Row Houses",
+      "slug": "row-houses",
+      "subcategories": [
+        "Triplex Row House",
+        "Corner Row House"
+      ],
+      "order": 7,
+      "enabled": true
+    },
+    {
+      "id": "cat-office",
+      "name": "Office Space",
+      "slug": "office-space",
+      "subcategories": [
+        "Boutique Office",
+        "Grade-A Floor Plate"
+      ],
+      "order": 8,
+      "enabled": true
+    },
+    {
+      "id": "cat-shops",
+      "name": "Shops",
+      "slug": "shops",
+      "subcategories": [
+        "High-Street Shop",
+        "Neighborhood Retail"
+      ],
+      "order": 9,
+      "enabled": true
+    },
+    {
+      "id": "cat-showrooms",
+      "name": "Showrooms",
+      "slug": "showrooms",
+      "subcategories": [
+        "Double-Height Showroom",
+        "Corner Flagship"
+      ],
+      "order": 10,
+      "enabled": true
+    },
+    {
+      "id": "cat-commercial",
+      "name": "Commercial Properties",
+      "slug": "commercial-properties",
+      "subcategories": [
+        "Mixed-Use Commercial",
+        "Pre-Leased Commercial"
+      ],
+      "order": 11,
+      "enabled": true
+    },
+    {
+      "id": "cat-industrial",
+      "name": "Industrial Properties",
+      "slug": "industrial-properties",
+      "subcategories": [
+        "Industrial Shed",
+        "MIDC Plot"
+      ],
+      "order": 12,
+      "enabled": true
+    },
+    {
+      "id": "cat-warehouses",
+      "name": "Warehouses",
+      "slug": "warehouses",
+      "subcategories": [
+        "Logistics Park",
+        "Cold Storage"
+      ],
+      "order": 13,
+      "enabled": true
+    },
+    {
+      "id": "cat-agri",
+      "name": "Agricultural Land",
+      "slug": "agricultural-land",
+      "subcategories": [
+        "Farm Plot",
+        "Orchard Land"
+      ],
+      "order": 14,
+      "enabled": true
+    },
+    {
+      "id": "cat-other",
+      "name": "Other Properties",
+      "slug": "other-properties",
+      "subcategories": [
+        "Institutional",
+        "Hospitality"
+      ],
+      "order": 15,
+      "enabled": true
+    }
+  ],
+  "amenities": [
+    {
+      "id": "am-1",
+      "name": "Swimming Pool",
+      "icon": "Check",
+      "enabled": true
+    },
+    {
+      "id": "am-2",
+      "name": "Gymnasium",
+      "icon": "Check",
+      "enabled": true
+    },
+    {
+      "id": "am-3",
+      "name": "Clubhouse",
+      "icon": "Check",
+      "enabled": true
+    },
+    {
+      "id": "am-4",
+      "name": "Garden",
+      "icon": "Check",
+      "enabled": true
+    },
+    {
+      "id": "am-5",
+      "name": "Children Play Area",
+      "icon": "Check",
+      "enabled": true
+    },
+    {
+      "id": "am-6",
+      "name": "Jogging Track",
+      "icon": "Check",
+      "enabled": true
+    },
+    {
+      "id": "am-7",
+      "name": "Indoor Games",
+      "icon": "Check",
+      "enabled": true
+    },
+    {
+      "id": "am-8",
+      "name": "Sports Court",
+      "icon": "Check",
+      "enabled": true
+    },
+    {
+      "id": "am-9",
+      "name": "Security",
+      "icon": "Check",
+      "enabled": true
+    },
+    {
+      "id": "am-10",
+      "name": "CCTV",
+      "icon": "Check",
+      "enabled": true
+    },
+    {
+      "id": "am-11",
+      "name": "Power Backup",
+      "icon": "Check",
+      "enabled": true
+    },
+    {
+      "id": "am-12",
+      "name": "Lift",
+      "icon": "Check",
+      "enabled": true
+    },
+    {
+      "id": "am-13",
+      "name": "Parking",
+      "icon": "Check",
+      "enabled": true
+    },
+    {
+      "id": "am-14",
+      "name": "Rainwater Harvesting",
+      "icon": "Check",
+      "enabled": true
+    },
+    {
+      "id": "am-15",
+      "name": "EV Charging",
+      "icon": "Check",
+      "enabled": true
+    },
+    {
+      "id": "am-16",
+      "name": "Senior Citizen Area",
+      "icon": "Check",
+      "enabled": true
+    },
+    {
+      "id": "am-17",
+      "name": "Yoga Area",
+      "icon": "Check",
+      "enabled": true
+    },
+    {
+      "id": "am-18",
+      "name": "Multipurpose Hall",
+      "icon": "Check",
+      "enabled": true
+    },
+    {
+      "id": "am-19",
+      "name": "Fire Safety",
+      "icon": "Check",
+      "enabled": true
+    },
+    {
+      "id": "am-20",
+      "name": "Library",
+      "icon": "Check",
+      "enabled": true
+    },
+    {
+      "id": "am-21",
+      "name": "Other",
+      "icon": "Check",
+      "enabled": true
+    }
+  ],
+  "realtors": [
+    {
+      "id": "rel-101",
+      "fullName": "Rohan Deshmukh",
+      "businessName": "Deccan Horizon Advisory (Private)",
+      "email": "rohan.deshmukh@example-realtor.in",
+      "mobile": "9820011223",
+      "whatsappNumber": "9820011223",
+      "stateId": "st-mh",
+      "stateName": "Maharashtra",
+      "cityIds": [
+        "city-pune",
+        "city-mumbai"
+      ],
+      "cityNames": [
+        "Pune",
+        "Mumbai"
+      ],
+      "operatingAreas": "Baner, Koregaon Park, Kharadi, Worli, Bandra West",
+      "reraNumber": "A52100029418",
+      "reraCertificateName": "maharera-rohan-deshmukh.pdf",
+      "officeAddress": "Suite 402, Civic Avenue, Baner Road, Pune 411045",
+      "yearsOfExperience": 11,
+      "shortIntroduction": "Specializing in low-density residential developments, bespoke villas, and boutique commercial assets across Pune and Mumbai.",
+      "status": "Approved",
+      "createdAt": "2026-08-14T10:15:00.000Z"
+    },
+    {
+      "id": "rel-102",
+      "fullName": "Ananya Rao",
+      "businessName": "SouthCrest Property Consultants (Private)",
+      "email": "ananya.rao@example-realtor.in",
+      "mobile": "9845099887",
+      "whatsappNumber": "9845099887",
+      "stateId": "st-ka",
+      "stateName": "Karnataka",
+      "cityIds": [
+        "city-bengaluru",
+        "city-hyderabad"
+      ],
+      "cityNames": [
+        "Bengaluru",
+        "Hyderabad"
+      ],
+      "operatingAreas": "Indiranagar, Whitefield, Sarjapur, Jubilee Hills, Kokapet",
+      "reraNumber": "PRM/KA/RERA/1251/446/AG/210412/003190",
+      "reraCertificateName": "karera-ananya-rao.pdf",
+      "officeAddress": "100 Feet Road, Indiranagar, Bengaluru 560038",
+      "yearsOfExperience": 9,
+      "shortIntroduction": "Advisory focus on architectural villas, plotted estates, and Grade-A boutique workspaces across Southern metropolitan corridors.",
+      "status": "Approved",
+      "createdAt": "2026-09-02T09:30:00.000Z"
+    },
+    {
+      "id": "rel-103",
+      "fullName": "Vikramaditya Mehta",
+      "businessName": "Western Corridor Realty Partners (Private)",
+      "email": "vikram.mehta@example-realtor.in",
+      "mobile": "9898012345",
+      "whatsappNumber": "9898012345",
+      "stateId": "st-gj",
+      "stateName": "Gujarat",
+      "cityIds": [
+        "city-ahmedabad"
+      ],
+      "cityNames": [
+        "Ahmedabad"
+      ],
+      "operatingAreas": "SG Highway, Sindhu Bhavan Road, Ambli-Bopal",
+      "reraNumber": "AG/GJ/AHMEDABAD/AHMEDABAD CITY/AUDA/AA00912/240827R1",
+      "officeAddress": "Sindhu Bhavan Marg, Bodakdev, Ahmedabad 380054",
+      "yearsOfExperience": 7,
+      "shortIntroduction": "Representing residential plots, luxury bungalows, and high-visibility retail showrooms across West Ahmedabad.",
+      "status": "Pending",
+      "createdAt": "2026-11-28T14:20:00.000Z"
+    }
+  ],
+  "listings": [
+    {
+      "id": "lst-1001",
+      "slug": "sunlit-canopy-residences-west-pune",
+      "title": "Sunlit Canopy 3 & 4 BHK Residences Overlooking Botanical Greens",
+      "cityId": "city-pune",
+      "cityName": "Pune",
+      "stateName": "Maharashtra",
+      "categoryId": "cat-apartments",
+      "categoryName": "Apartments",
+      "mainImage": "/src/assets/images/listing_sky_apartment_1796357468247.jpg",
+      "galleryImages": [
+        "/src/assets/images/listing_sky_apartment_1796357468247.jpg",
+        "/src/assets/images/hero_indian_residence_1796357468619.jpg",
+        "/src/assets/images/editorial_interior_guide_1796357470937.jpg"
+      ],
+      "area": "West Parkland Corridor",
+      "propertyType": "High-Rise Residential",
+      "status": "Published",
+      "publishedAt": "2026-11-18T08:00:00.000Z",
+      "configurations": [
+        {
+          "id": "cfg-1",
+          "configuration": "2 BHK",
+          "carpetArea": "820 Sq. Ft.",
+          "startingPrice": 98,
+          "maxPrice": 112,
+          "unitAvailability": "Limited Inventory",
+          "bookingAmount": "₹2,00,000"
+        },
+        {
+          "id": "cfg-2",
+          "configuration": "3 BHK",
+          "carpetArea": "1,180 Sq. Ft.",
+          "startingPrice": 142,
+          "maxPrice": 165,
+          "unitAvailability": "Available",
+          "bookingAmount": "₹3,00,000"
+        },
+        {
+          "id": "cfg-3",
+          "configuration": "4 BHK",
+          "carpetArea": "1,640 Sq. Ft.",
+          "startingPrice": 215,
+          "maxPrice": 245,
+          "unitAvailability": "Select Higher Floors",
+          "bookingAmount": "₹5,00,000"
+        }
+      ],
+      "highlights": {
+        "bedrooms": "2, 3 & 4 Bedrooms",
+        "bathrooms": "2 to 4 Attached Baths",
+        "balconies": "2 Wide Deck Balconies",
+        "possessionDate": "December 2027",
+        "loanEligibilityPercentage": 85,
+        "floorInformation": "22-Storey Low-Density Towers (4 Units per Floor)",
+        "parkingAvailability": "2 Covered Basement Car Parks",
+        "constructionStatus": "Superstructure Nearing Completion"
+      },
+      "featuredAmenities": [
+        "Swimming Pool",
+        "Clubhouse",
+        "Garden",
+        "EV Charging",
+        "Security"
+      ],
+      "allAmenities": [
+        "Swimming Pool",
+        "Gymnasium",
+        "Clubhouse",
+        "Garden",
+        "EV Charging",
+        "Security",
+        "CCTV",
+        "Power Backup",
+        "Lift",
+        "Rainwater Harvesting"
+      ],
+      "description": "Sunlit Canopy Residences offers an architectural sanctuary in Pune’s sought-after western parkland corridor. Thoughtfully oriented to capture year-round cross breezes and uninterrupted green canopy views, each residence pairs generous travertine-inspired living decks with zero-wastage interior proportions.\n\nDesigned around a vehicle-free landscaped podium, the community balances quiet residential privacy with everyday convenience. Eligible homebuyers can access up to 85% financing through leading scheduled banks, with verified site walkthroughs arranged exclusively via an approved AgentsAdda realtor.",
+      "nearbyPlaces": [
+        {
+          "id": "np-101",
+          "category": "Hospitals",
+          "genericLabel": "Multi-Specialty Nearby Hospital",
+          "distanceText": "1.4 km (5 mins)"
+        },
+        {
+          "id": "np-102",
+          "category": "Schools",
+          "genericLabel": "International Curriculum School Cluster",
+          "distanceText": "1.1 km (4 mins)"
+        },
+        {
+          "id": "np-103",
+          "category": "Metro Stations",
+          "genericLabel": "Upcoming Urban Metro Station",
+          "distanceText": "2.0 km (7 mins)"
+        },
+        {
+          "id": "np-104",
+          "category": "Shopping Malls",
+          "genericLabel": "Regional Lifestyle & Shopping Centre",
+          "distanceText": "2.8 km (9 mins)"
+        },
+        {
+          "id": "np-105",
+          "category": "Highways",
+          "genericLabel": "Mumbai–Pune Arterial Highway Access",
+          "distanceText": "2.2 km (6 mins)"
+        },
+        {
+          "id": "np-106",
+          "category": "Banks",
+          "genericLabel": "Commercial Banking & ATM Strip",
+          "distanceText": "0.6 km (2 mins)"
+        }
+      ],
+      "videoUrl": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+      "videoPlatform": "YouTube",
+      "videoThumbnail": "/src/assets/images/hero_indian_residence_1796357468619.jpg",
+      "videoTitleHidden": true,
+      "realtorBadge": {
+        "city": "Pune",
+        "yearsOfExperience": 11,
+        "reraVerified": true
+      },
+      "privateAdminData": {
+        "originalDeveloperName": "[Confidential Internal Developer A]",
+        "originalProjectName": "[Confidential Project Code PN-402]",
+        "propertyAddress": "Plot 14, Balewadi High Street Extension, Pune 411045",
+        "mapCoordinates": "18.5754, 73.7712",
+        "assignedRealtorId": "rel-101",
+        "assignedRealtorName": "Rohan Deshmukh",
+        "brandAlertTriggered": false,
+        "latitude": 18.5754,
+        "longitude": 73.7712,
+        "postalCode": "411045"
+      },
+      "postalCode": "411045"
+    },
+    {
+      "id": "lst-1002",
+      "slug": "white-courtyard-teak-villas-east-bengaluru",
+      "title": "Private Courtyard Villas with Teak Screens & Reflecting Lap Pool",
+      "cityId": "city-bengaluru",
+      "cityName": "Bengaluru",
+      "stateName": "Karnataka",
+      "categoryId": "cat-villas",
+      "categoryName": "Villas",
+      "mainImage": "/src/assets/images/listing_courtyard_villa_1796357468350.jpg",
+      "galleryImages": [
+        "/src/assets/images/listing_courtyard_villa_1796357468350.jpg",
+        "/src/assets/images/hero_indian_residence_1796357468619.jpg",
+        "/src/assets/images/editorial_interior_guide_1796357470937.jpg"
+      ],
+      "area": "Eastern Lakefront Precinct",
+      "propertyType": "Gated Luxury Villa Enclave",
+      "status": "Published",
+      "publishedAt": "2026-11-22T11:30:00.000Z",
+      "configurations": [
+        {
+          "id": "cfg-201",
+          "configuration": "4 BHK Courtyard Villa",
+          "carpetArea": "2,850 Sq. Ft.",
+          "startingPrice": 360,
+          "maxPrice": 410,
+          "unitAvailability": "6 Villas Remaining",
+          "bookingAmount": "₹10,00,000"
+        },
+        {
+          "id": "cfg-202",
+          "configuration": "5 BHK Corner Estate Villa",
+          "carpetArea": "3,620 Sq. Ft.",
+          "startingPrice": 465,
+          "maxPrice": 520,
+          "unitAvailability": "2 Corner Units",
+          "bookingAmount": "₹15,00,000"
+        }
+      ],
+      "highlights": {
+        "bedrooms": "4 & 5 En-Suite Bedrooms",
+        "bathrooms": "5 Designer Bathrooms",
+        "balconies": "Private Courtyard + Upper Sit-Out Deck",
+        "possessionDate": "Ready for Interior Fit-Out (Q2 2027)",
+        "loanEligibilityPercentage": 80,
+        "floorInformation": "G + 1 Independent Low-Rise Configuration",
+        "parkingAvailability": "Private 3-Car Covered Pavilion",
+        "constructionStatus": "Finishing Stage"
+      },
+      "featuredAmenities": [
+        "Swimming Pool",
+        "Clubhouse",
+        "Yoga Area",
+        "Rainwater Harvesting",
+        "Security"
+      ],
+      "allAmenities": [
+        "Swimming Pool",
+        "Clubhouse",
+        "Yoga Area",
+        "Rainwater Harvesting",
+        "Security",
+        "Gymnasium",
+        "Jogging Track",
+        "EV Charging",
+        "Library"
+      ],
+      "description": "An intimate, low-density villa enclave set amidst mature rain trees in Bengaluru’s eastern lakefront precinct. Inspired by tropical modernism, each villa centers around a private sunlit stone courtyard, perforated teak louvers, and double-height living volumes that dissolve the boundary between indoors and garden.\n\nCrafted for multi-generational privacy with zero shared walls and underground utility infrastructure, the community offers quiet sanctuary living within rapid reach of key employment corridors.",
+      "nearbyPlaces": [
+        {
+          "id": "np-201",
+          "category": "Schools",
+          "genericLabel": "Tier-1 International School Campus",
+          "distanceText": "1.6 km (5 mins)"
+        },
+        {
+          "id": "np-202",
+          "category": "Hospitals",
+          "genericLabel": "Tertiary Care Nearby Hospital",
+          "distanceText": "2.4 km (8 mins)"
+        },
+        {
+          "id": "np-203",
+          "category": "Metro Stations",
+          "genericLabel": "East Corridor Metro Station",
+          "distanceText": "3.2 km (10 mins)"
+        },
+        {
+          "id": "np-204",
+          "category": "Markets",
+          "genericLabel": "Organic Produce & Neighborhood Market",
+          "distanceText": "0.9 km (3 mins)"
+        },
+        {
+          "id": "np-205",
+          "category": "Restaurants",
+          "genericLabel": "Artisanal Cafes & Fine Dining Avenue",
+          "distanceText": "1.5 km (5 mins)"
+        }
+      ],
+      "realtorBadge": {
+        "city": "Bengaluru",
+        "yearsOfExperience": 9,
+        "reraVerified": true
+      },
+      "privateAdminData": {
+        "originalDeveloperName": "[Confidential Internal Developer B]",
+        "originalProjectName": "[Confidential Project Code BLR-118]",
+        "propertyAddress": "Survey 88, Varthur Lake Precinct, Bengaluru 560087",
+        "mapCoordinates": "12.9416, 77.7478",
+        "assignedRealtorId": "rel-102",
+        "assignedRealtorName": "Ananya Rao",
+        "brandAlertTriggered": false,
+        "latitude": 12.9416,
+        "longitude": 77.7478,
+        "postalCode": "560087"
+      },
+      "postalCode": "560087"
+    },
+    {
+      "id": "lst-1003",
+      "slug": "boutique-sandstone-office-suites-mumbai",
+      "title": "Boutique Sandstone & Glass Commercial Office Suites on Tree-Lined Avenue",
+      "cityId": "city-mumbai",
+      "cityName": "Mumbai",
+      "stateName": "Maharashtra",
+      "categoryId": "cat-office",
+      "categoryName": "Office Space",
+      "mainImage": "/src/assets/images/listing_commercial_tower_1796357469431.jpg",
+      "galleryImages": [
+        "/src/assets/images/listing_commercial_tower_1796357469431.jpg",
+        "/src/assets/images/listing_sky_apartment_1796357468247.jpg"
+      ],
+      "area": "Central Business Corridor",
+      "propertyType": "Grade-A Boutique Commercial",
+      "status": "Published",
+      "publishedAt": "2026-11-25T09:00:00.000Z",
+      "configurations": [
+        {
+          "id": "cfg-301",
+          "configuration": "Executive Office Suite",
+          "carpetArea": "940 Sq. Ft.",
+          "startingPrice": 280,
+          "maxPrice": 315,
+          "unitAvailability": "Available",
+          "bookingAmount": "₹5,00,000"
+        },
+        {
+          "id": "cfg-302",
+          "configuration": "Half Floor Plate",
+          "carpetArea": "2,450 Sq. Ft.",
+          "startingPrice": 710,
+          "maxPrice": 790,
+          "unitAvailability": "2 Floors Open",
+          "bookingAmount": "₹15,00,000"
+        }
+      ],
+      "highlights": {
+        "bedrooms": "N/A (Commercial Shell / Warm Shell)",
+        "bathrooms": "Private Executive Restrooms & Pantry",
+        "balconies": "Landscaped Terrace Breakout Deck",
+        "possessionDate": "Immediate / OC Received",
+        "loanEligibilityPercentage": 70,
+        "floorInformation": "6-Storey Boutique Glass & Stone Facade",
+        "parkingAvailability": "Automated Multi-Level Stack Parking",
+        "constructionStatus": "Ready to Move"
+      },
+      "featuredAmenities": [
+        "Lift",
+        "Power Backup",
+        "Security",
+        "Fire Safety",
+        "Parking"
+      ],
+      "allAmenities": [
+        "Lift",
+        "Power Backup",
+        "Security",
+        "Fire Safety",
+        "Parking",
+        "CCTV",
+        "EV Charging"
+      ],
+      "description": "Positioned on a prominent tree-lined business avenue in Mumbai, this boutique Grade-A commercial address is tailored for family offices, design studios, legal practices, and advisory firms seeking architectural dignity over congested corporate parks.\n\nFeaturing double-glazed floor-to-ceiling facades, high-speed destination elevators, 100% DG power backup, and a landscaped rooftop terrace lounge, suites are ready for bespoke interior fit-out.",
+      "nearbyPlaces": [
+        {
+          "id": "np-301",
+          "category": "Railway Stations",
+          "genericLabel": "Suburban Rail Commercial Junction",
+          "distanceText": "1.1 km (4 mins)"
+        },
+        {
+          "id": "np-302",
+          "category": "Metro Stations",
+          "genericLabel": "Underground Metro Line Station",
+          "distanceText": "0.5 km (2 mins)"
+        },
+        {
+          "id": "np-303",
+          "category": "Banks",
+          "genericLabel": "Financial District Banking Hub",
+          "distanceText": "0.3 km (1 min)"
+        },
+        {
+          "id": "np-304",
+          "category": "Restaurants",
+          "genericLabel": "Executive Dining & Hospitality Strip",
+          "distanceText": "0.4 km (2 mins)"
+        },
+        {
+          "id": "np-305",
+          "category": "Highways",
+          "genericLabel": "Coastal Arterial Connector",
+          "distanceText": "1.9 km (6 mins)"
+        }
+      ],
+      "realtorBadge": {
+        "city": "Mumbai",
+        "yearsOfExperience": 11,
+        "reraVerified": true
+      },
+      "privateAdminData": {
+        "originalDeveloperName": "[Confidential Internal Developer C]",
+        "originalProjectName": "[Confidential Project Code BOM-09]",
+        "propertyAddress": "Plot 21, Lower Parel Business Avenue, Mumbai 400013",
+        "mapCoordinates": "18.9977, 72.8305",
+        "assignedRealtorId": "rel-101",
+        "assignedRealtorName": "Rohan Deshmukh",
+        "brandAlertTriggered": false,
+        "latitude": 18.9977,
+        "longitude": 72.8305,
+        "postalCode": "400013"
+      },
+      "postalCode": "400013"
+    },
+    {
+      "id": "lst-1004",
+      "slug": "avenue-park-plotted-estate-hyderabad",
+      "title": "Tree-Lined Avenue Residential Plots Around Landscaped Central Park",
+      "cityId": "city-hyderabad",
+      "cityName": "Hyderabad",
+      "stateName": "Telangana",
+      "categoryId": "cat-plots",
+      "categoryName": "Plots",
+      "mainImage": "/src/assets/images/listing_plotted_estate_1796357469542.jpg",
+      "galleryImages": [
+        "/src/assets/images/listing_plotted_estate_1796357469542.jpg",
+        "/src/assets/images/hero_indian_residence_1796357468619.jpg"
+      ],
+      "area": "Western Foothills Growth Belt",
+      "propertyType": "Clear-Title Gated Plotted Community",
+      "status": "Published",
+      "publishedAt": "2026-11-27T10:00:00.000Z",
+      "configurations": [
+        {
+          "id": "cfg-401",
+          "configuration": "East-Facing Villa Plot",
+          "carpetArea": "2,400 Sq. Ft. (267 Sq. Yds)",
+          "startingPrice": 135,
+          "maxPrice": 158,
+          "unitAvailability": "14 Plots Available",
+          "bookingAmount": "₹2,50,000"
+        },
+        {
+          "id": "cfg-402",
+          "configuration": "Park-Facing Corner Plot",
+          "carpetArea": "3,600 Sq. Ft. (400 Sq. Yds)",
+          "startingPrice": 210,
+          "maxPrice": 245,
+          "unitAvailability": "4 Corner Plots",
+          "bookingAmount": "₹5,00,000"
+        }
+      ],
+      "highlights": {
+        "bedrooms": "Custom Build Up to G + 2",
+        "bathrooms": "Per Custom Villa Architecture",
+        "balconies": "Open Setback Garden Provisions",
+        "possessionDate": "Immediate Registration Ready",
+        "loanEligibilityPercentage": 75,
+        "floorInformation": "60-ft & 40-ft Cobblestone Internal Boulevards",
+        "parkingAvailability": "Within Private Plot Footprint",
+        "constructionStatus": "Developed Infrastructure Complete"
+      },
+      "featuredAmenities": [
+        "Garden",
+        "Clubhouse",
+        "Jogging Track",
+        "Security",
+        "Rainwater Harvesting"
+      ],
+      "allAmenities": [
+        "Garden",
+        "Clubhouse",
+        "Jogging Track",
+        "Security",
+        "Rainwater Harvesting",
+        "CCTV",
+        "Children Play Area",
+        "Senior Citizen Area"
+      ],
+      "description": "Spread across gentle elevated terrain along Hyderabad’s western foothills corridor, this gated plotted estate pairs clear-title land ownership with completed resort-grade infrastructure. Wide avenue-planted stone boulevards encircle a serene central park and natural water retention pond.\n\nAll underground electrical cabling, municipal water lines, and perimeter security systems are operational, enabling immediate villa construction or long-term capital appreciation.",
+      "nearbyPlaces": [
+        {
+          "id": "np-401",
+          "category": "Highways",
+          "genericLabel": "Outer Ring Expressway Exit",
+          "distanceText": "2.9 km (6 mins)"
+        },
+        {
+          "id": "np-402",
+          "category": "Schools",
+          "genericLabel": "Residential Boarding & Day School",
+          "distanceText": "3.4 km (9 mins)"
+        },
+        {
+          "id": "np-403",
+          "category": "Hospitals",
+          "genericLabel": "Regional Multi-Specialty Hospital",
+          "distanceText": "4.1 km (11 mins)"
+        },
+        {
+          "id": "np-404",
+          "category": "Colleges",
+          "genericLabel": "Higher Education & Tech University",
+          "distanceText": "5.2 km (13 mins)"
+        },
+        {
+          "id": "np-405",
+          "category": "Temples",
+          "genericLabel": "Hilltop Community Temple Complex",
+          "distanceText": "2.1 km (6 mins)"
+        }
+      ],
+      "realtorBadge": {
+        "city": "Hyderabad",
+        "yearsOfExperience": 9,
+        "reraVerified": true
+      },
+      "privateAdminData": {
+        "originalDeveloperName": "[Confidential Internal Developer D]",
+        "originalProjectName": "[Confidential Project Code HYD-307]",
+        "propertyAddress": "Mokila–Shankarpally Corridor, Hyderabad 501203",
+        "mapCoordinates": "17.4482, 78.1879",
+        "assignedRealtorId": "rel-102",
+        "assignedRealtorName": "Ananya Rao",
+        "brandAlertTriggered": false,
+        "latitude": 17.4482,
+        "longitude": 78.1879,
+        "postalCode": "501203"
+      },
+      "postalCode": "501203"
+    },
+    {
+      "id": "lst-1005",
+      "slug": "sandstone-pavilion-duplex-penthouse-pune",
+      "title": "Architectural Sandstone Pavilion Duplex with Private Poolside Deck",
+      "cityId": "city-pune",
+      "cityName": "Pune",
+      "stateName": "Maharashtra",
+      "categoryId": "cat-penthouse",
+      "categoryName": "Penthouse",
+      "mainImage": "/src/assets/images/hero_indian_residence_1796357468619.jpg",
+      "galleryImages": [
+        "/src/assets/images/hero_indian_residence_1796357468619.jpg",
+        "/src/assets/images/listing_sky_apartment_1796357468247.jpg",
+        "/src/assets/images/editorial_interior_guide_1796357470937.jpg"
+      ],
+      "area": "Central Heritage Enclave",
+      "propertyType": "Limited-Edition Sky Duplex",
+      "status": "Published",
+      "publishedAt": "2026-11-30T07:45:00.000Z",
+      "configurations": [
+        {
+          "id": "cfg-501",
+          "configuration": "4 BHK Sky Duplex",
+          "carpetArea": "2,980 Sq. Ft.",
+          "startingPrice": 440,
+          "maxPrice": 495,
+          "unitAvailability": "3 Residences Left",
+          "bookingAmount": "₹15,00,000"
+        }
+      ],
+      "highlights": {
+        "bedrooms": "4 Master Suites + Study",
+        "bathrooms": "4 Full Baths + Powder Room",
+        "balconies": "Wrap-Around Landscaped Verandah",
+        "possessionDate": "September 2027",
+        "loanEligibilityPercentage": 80,
+        "floorInformation": "Single Residence per Floor with Private Lift Lobby",
+        "parkingAvailability": "3 Dedicated EV-Ready Bays",
+        "constructionStatus": "Internal Stonework Underway"
+      },
+      "featuredAmenities": [
+        "Swimming Pool",
+        "Lift",
+        "Gymnasium",
+        "EV Charging",
+        "Security"
+      ],
+      "allAmenities": [
+        "Swimming Pool",
+        "Lift",
+        "Gymnasium",
+        "EV Charging",
+        "Security",
+        "CCTV",
+        "Power Backup",
+        "Clubhouse",
+        "Library"
+      ],
+      "description": "A collector-grade sandstone and teak pavilion duplex offering single-floor exclusivity in Pune’s serene heritage enclave. Double-height glass corners frame private palm terraces while natural stone claddings keep living volumes naturally cool across seasons.\n\nAccessible exclusively by appointment through verified AgentsAdda realtors to preserve resident discretion.",
+      "nearbyPlaces": [
+        {
+          "id": "np-501",
+          "category": "Hospitals",
+          "genericLabel": "Boutique Multi-Specialty Hospital",
+          "distanceText": "1.0 km (4 mins)"
+        },
+        {
+          "id": "np-502",
+          "category": "Restaurants",
+          "genericLabel": "Tree-Lined Gourmet Dining Precinct",
+          "distanceText": "0.6 km (3 mins)"
+        },
+        {
+          "id": "np-503",
+          "category": "Shopping Malls",
+          "genericLabel": "Curated Luxury Retail Gallery",
+          "distanceText": "1.8 km (6 mins)"
+        },
+        {
+          "id": "np-504",
+          "category": "Schools",
+          "genericLabel": "Established Heritage Academy",
+          "distanceText": "1.5 km (5 mins)"
+        }
+      ],
+      "realtorBadge": {
+        "city": "Pune",
+        "yearsOfExperience": 11,
+        "reraVerified": true
+      },
+      "privateAdminData": {
+        "originalDeveloperName": "[Confidential Internal Developer E]",
+        "originalProjectName": "[Confidential Project Code PN-771]",
+        "propertyAddress": "Lane 6, Koregaon Park Enclave, Pune 411001",
+        "mapCoordinates": "18.5362, 73.8939",
+        "assignedRealtorId": "rel-101",
+        "assignedRealtorName": "Rohan Deshmukh",
+        "brandAlertTriggered": false,
+        "latitude": 18.5362,
+        "longitude": 73.8939,
+        "postalCode": "411001"
+      },
+      "postalCode": "411001"
+    },
+    {
+      "id": "lst-1006",
+      "slug": "pending-review-row-house-bengaluru",
+      "title": "Triplex Garden Row Houses near Southern Tech Corridor",
+      "cityId": "city-bengaluru",
+      "cityName": "Bengaluru",
+      "stateName": "Karnataka",
+      "categoryId": "cat-row-houses",
+      "categoryName": "Row Houses",
+      "mainImage": "/src/assets/images/editorial_interior_guide_1796357470937.jpg",
+      "galleryImages": [
+        "/src/assets/images/editorial_interior_guide_1796357470937.jpg",
+        "/src/assets/images/listing_courtyard_villa_1796357468350.jpg"
+      ],
+      "area": "Southern Orbital Belt",
+      "propertyType": "Low-Rise Row Housing",
+      "status": "Submitted",
+      "configurations": [
+        {
+          "id": "cfg-601",
+          "configuration": "3 BHK Triplex Row House",
+          "carpetArea": "1,920 Sq. Ft.",
+          "startingPrice": 195,
+          "maxPrice": 220,
+          "unitAvailability": "Pre-Release",
+          "bookingAmount": "₹4,00,000"
+        }
+      ],
+      "highlights": {
+        "bedrooms": "3 Bedrooms + Terrace Den",
+        "bathrooms": "3 Bathrooms",
+        "balconies": "Private Front Lawn & Sky Terrace",
+        "possessionDate": "March 2028",
+        "loanEligibilityPercentage": 80,
+        "floorInformation": "G + 2 Independent Entry",
+        "parkingAvailability": "2 Covered Car Bays",
+        "constructionStatus": "Foundation Stage"
+      },
+      "featuredAmenities": [
+        "Clubhouse",
+        "Garden",
+        "Children Play Area",
+        "Security",
+        "Power Backup"
+      ],
+      "allAmenities": [
+        "Clubhouse",
+        "Garden",
+        "Children Play Area",
+        "Security",
+        "Power Backup",
+        "Jogging Track"
+      ],
+      "description": "Thoughtfully crafted triplex garden row houses situated along Bengaluru’s emerging southern orbital corridor. Each home combines independent ground-level entry with landscaped community greens and clubhouse conveniences.",
+      "nearbyPlaces": [
+        {
+          "id": "np-601",
+          "category": "Schools",
+          "genericLabel": "CBSE & IB School Belt",
+          "distanceText": "1.9 km (6 mins)"
+        },
+        {
+          "id": "np-602",
+          "category": "Hospitals",
+          "genericLabel": "Nearby Multi-Specialty Hospital",
+          "distanceText": "2.5 km (8 mins)"
+        }
+      ],
+      "realtorBadge": {
+        "city": "Bengaluru",
+        "yearsOfExperience": 9,
+        "reraVerified": true
+      },
+      "privateAdminData": {
+        "originalDeveloperName": "[Confidential Internal Developer F]",
+        "originalProjectName": "[Confidential Project Code BLR-512]",
+        "propertyAddress": "Sarjapur–Attibele Road, Bengaluru 562125",
+        "mapCoordinates": "12.8522, 77.7845",
+        "assignedRealtorId": "rel-102",
+        "assignedRealtorName": "Ananya Rao",
+        "brandAlertTriggered": false,
+        "latitude": 12.8522,
+        "longitude": 77.7845,
+        "postalCode": "562125"
+      },
+      "postalCode": "562125"
+    },
+    {
+      "id": "lst-domb-01",
+      "slug": "cascading-garden-deck-riverside-residences-dombivli-east",
+      "title": "Cascading Garden-Deck 3 & 4 BHK Riverside Residences in Dombivli East",
+      "cityId": "city-dombivli",
+      "cityName": "Dombivli",
+      "stateName": "Maharashtra",
+      "categoryId": "cat-apartments",
+      "categoryName": "Apartments",
+      "mainImage": "https://www.lodhagroup.com/sites/default/files/projects/banner/1928764311_HG---Images-Resize-for-Website_SK_1903-X-800_6.jpg",
+      "galleryImages": [
+        "https://www.lodhagroup.com/sites/default/files/projects/banner/1928764311_HG---Images-Resize-for-Website_SK_1903-X-800_6.jpg",
+        "https://www.lodhagroup.com/sites/default/files/2024-11/LHG_website-image_390x347.jpg",
+        "https://www.lodhagroup.com/sites/default/files/2024-11/USP-3-website-images_390x347_4_0.jpg",
+        "https://www.lodhagroup.com/sites/default/files/2024-11/USP-4-1928764311_HG---Images-Resize-for-Website_SK_390x347_7_0.jpg",
+        "https://www.lodhagroup.com/sites/default/files/projects/gallery/Image-A.jpg",
+        "https://www.lodhagroup.com/sites/default/files/projects/gallery/LHG_New_Tower_374x374_lounge-2.webp",
+        "https://www.lodhagroup.com/sites/default/files/projects/gallery/LHG_New_Tower_374x374_music_room-_3.webp"
+      ],
+      "floorPlanImages": [
+        "https://www.lodhagroup.com/sites/default/files/styles/webp/public/2026-11/Hanging_Gardens_3-BED_RIVERSIDE-Typical-refuge_floor_plan_2000x1111%20.webp?itok=9c00KQsy",
+        "https://www.lodhagroup.com/sites/default/files/styles/webp/public/2026-11/Hanging_Gardens_4-BED_RIVERSIDE-_Typical-refuge_floor_plan_2000x1111.webp?itok=urYtEjl1",
+        "https://www.lodhagroup.com/sites/default/files/styles/webp/public/2026-11/Hanging_Gardens_5-bed-refuge_floor_plan_2000x1111.webp?itok=o3yd7p40"
+      ],
+      "area": "Riverbank Township Corridor, Dombivli East",
+      "postalCode": "421204",
+      "propertyType": "Luxury High-Rise Residences",
+      "status": "Pending Review",
+      "configurations": [
+        {
+          "id": "cfg-domb01-1",
+          "configuration": "3 BHK Residence",
+          "carpetArea": "Pending Verification (Not published on official project page)",
+          "startingPrice": 0,
+          "maxPrice": 0,
+          "unitAvailability": "Pending Verification",
+          "priceNote": "Price not published on official project page"
+        },
+        {
+          "id": "cfg-domb01-2",
+          "configuration": "4 BHK Residence",
+          "carpetArea": "Pending Verification (Not published on official project page)",
+          "startingPrice": 0,
+          "maxPrice": 0,
+          "unitAvailability": "Pending Verification",
+          "priceNote": "Price not published on official project page"
+        },
+        {
+          "id": "cfg-domb01-3",
+          "configuration": "5 BHK Residence (Select Floor Plans)",
+          "carpetArea": "Pending Verification (Not published on official project page)",
+          "startingPrice": 0,
+          "maxPrice": 0,
+          "unitAvailability": "Pending Verification",
+          "priceNote": "Price not published on official project page"
+        }
+      ],
+      "highlights": {
+        "bedrooms": "3, 4 & 5 BHK",
+        "bathrooms": "3 to 5 Bathrooms (Pending exact unit verification)",
+        "balconies": "Grand private viewing decks with cascading tiered gardens",
+        "possessionDate": "Pending Verification",
+        "loanEligibilityPercentage": 0,
+        "totalTowersAndFloors": "Art Deco high-rise towers (Exact tower count & floor height: Pending Verification)",
+        "landParcel": "3-Acre Central Green Park & 10-Acre Riverside Park precinct (Exact project land parcel: Pending Verification)",
+        "floorInformation": "Multi-storey Art Deco residential towers with sky decks",
+        "parkingAvailability": "Covered resident parking (Exact allocation: Pending Verification)",
+        "constructionStatus": "Under Construction (Verify current stage on MahaRERA)"
+      },
+      "featuredAmenities": [
+        "3-Acre Central Green Park",
+        "10-Acre Riverside Park",
+        "Private Clubhouse & Concierge",
+        "Swimming Pool",
+        "24x7 Security"
+      ],
+      "allAmenities": [
+        "3-Acre Central Green Park",
+        "10-Acre Riverside Park",
+        "Private Clubhouse & Concierge",
+        "Swimming Pool",
+        "24x7 Security",
+        "Cascading Tiered Gardens",
+        "Resident Lounge",
+        "Music Room",
+        "Fitness Centre",
+        "Children Play Area"
+      ],
+      "description": "Set along a tranquil green riverbank precinct in Dombivli East, these cascading garden-deck residences bring together Art Deco architectural expression, expansive private viewing decks, and curated hospitality-grade clubhouse living.\n\nResidents benefit from proximity to a 3-acre central green park, a 10-acre riverside park, landscaped terraced gardens, resident lounge spaces, and direct road access toward upcoming metro, bullet train, and freeway corridors. Schedule a verified consultation on BrokersAdda.in for updated RERA carpet areas, possession timelines, and cost sheets.",
+      "nearbyPlaces": [
+        {
+          "id": "np-d1-1",
+          "category": "Schools",
+          "genericLabel": "K-12 Universal & CBSE School Campus",
+          "distanceText": "4 mins"
+        },
+        {
+          "id": "np-d1-2",
+          "category": "Metro Stations",
+          "genericLabel": "Upcoming Hedutane Metro Corridor Station",
+          "distanceText": "5 mins"
+        },
+        {
+          "id": "np-d1-3",
+          "category": "Railway Stations",
+          "genericLabel": "Upcoming High-Speed Rail Station Corridor",
+          "distanceText": "10 mins"
+        },
+        {
+          "id": "np-d1-4",
+          "category": "Highways",
+          "genericLabel": "Airoli–Mulund–Katai Freeway Corridor",
+          "distanceText": "25 mins to Airoli"
+        },
+        {
+          "id": "np-d1-5",
+          "category": "Hospitals",
+          "genericLabel": "Multi-Specialty Regional Hospital",
+          "distanceText": "15–20 mins"
+        },
+        {
+          "id": "np-d1-6",
+          "category": "Highways",
+          "genericLabel": "Navi Mumbai International Airport Corridor",
+          "distanceText": "40 mins"
+        }
+      ],
+      "realtorBadge": {
+        "city": "Dombivli",
+        "yearsOfExperience": 11,
+        "reraVerified": true
+      },
+      "privateAdminData": {
+        "originalDeveloperName": "Macrotech Developers Limited (Lodha Group)",
+        "originalProjectName": "Lodha Hanging Gardens",
+        "propertyAddress": "Palava Phase 2 (Riverbank Precinct), Off Kalyan-Shil Road, Dombivli East, Thane, Maharashtra 421204 (Exact survey/plot address: Pending Verification)",
+        "mapCoordinates": "19.1678, 73.0812",
+        "latitude": 19.1678,
+        "longitude": 73.0812,
+        "postalCode": "421204",
+        "locality": "Palava Riverbank, Dombivli East",
+        "assignedRealtorId": "rel-101",
+        "assignedRealtorName": "Rohan Deshmukh",
+        "brandAlertTriggered": false,
+        "reraNumbers": [
+          "P51700077356"
+        ],
+        "reraVerificationStatus": "Extracted from official developer website and cross-checked with MahaRERA index (P51700077356); exact possession date and inventory pending manual MahaRERA portal certificate review.",
+        "sourceUrl": "https://www.lodhagroup.com/projects/residential-property-in-dombivli/lodha-hanging-gardens",
+        "sourceType": "Official Developer Website",
+        "officialContact": "Pending Verification (Official website uses web enquiry form only)",
+        "missingFields": [
+          "RERA Carpet Area per configuration",
+          "Starting Price & Price Range",
+          "Possession Date",
+          "Exact Total Towers & Floors",
+          "Exact Land Parcel Area",
+          "Exact Plot/Survey Address",
+          "Official Direct Phone/Email"
+        ],
+        "adminNotes": "Imported from official Lodha Group project page. Awaiting Super Admin verification prior to publishing."
+      }
+    },
+    {
+      "id": "lst-domb-02",
+      "slug": "private-courtyard-luxury-villas-dombivli-east",
+      "title": "Private Courtyard Luxury Villas on Landscaped Plots in Dombivli East",
+      "cityId": "city-dombivli",
+      "cityName": "Dombivli",
+      "stateName": "Maharashtra",
+      "categoryId": "cat-villas",
+      "categoryName": "Villas",
+      "mainImage": "https://www.lodhagroup.com/sites/default/files/projects/banner/Lodha-Villa-Royale_Bunglow_1903X800.jpg",
+      "galleryImages": [
+        "https://www.lodhagroup.com/sites/default/files/projects/banner/Lodha-Villa-Royale_Bunglow_1903X800.jpg",
+        "https://www.lodhagroup.com/sites/default/files/2024-09/USP-1_390x347_0.jpg",
+        "https://www.lodhagroup.com/sites/default/files/2024-09/USP-2_390x347_0.jpg",
+        "https://www.lodhagroup.com/sites/default/files/2024-09/USP-3_390x347_1.jpg",
+        "https://www.lodhagroup.com/sites/default/files/projects/gallery/Amenity1_Lodha-Villa-Royale.png",
+        "https://www.lodhagroup.com/sites/default/files/projects/gallery/Amenity2_Lodha-Villa-Royale.png"
+      ],
+      "floorPlanImages": [
+        "https://www.lodhagroup.com/sites/default/files/styles/webp/public/2024-06/250-W-NORTH-GROUND-FLOOR-PLAN-Lodha-Villa-Royale.png.webp?itok=dnRuazrW",
+        "https://www.lodhagroup.com/sites/default/files/styles/webp/public/2024-06/250-W-NORTH-FIRST-FLOOR-PLAN-Lodha-Villa-Royale.png.webp?itok=CQKz-Qsi",
+        "https://www.lodhagroup.com/sites/default/files/styles/webp/public/2024-06/350-W_NORTH-LANDSCAPE-GROUND-FLOOR-PLAN_Lodha-Villa-Royale.png.webp?itok=_kxOTmZ0",
+        "https://www.lodhagroup.com/sites/default/files/styles/webp/public/2024-06/350-W-NORTH-FIRST-FLOOR-PLAN_Lodha-Villa-Royale.png.webp?itok=loI2PPDx",
+        "https://www.lodhagroup.com/sites/default/files/styles/webp/public/2024-06/450-B--villa-ground-floor-plan_Lodha-Villa-Royale.png.webp?itok=JaW4ZO1t"
+      ],
+      "area": "Khoni–Antarli Township Corridor, Dombivli East",
+      "postalCode": "421204",
+      "propertyType": "Independent Gated Luxury Villas",
+      "status": "Pending Review",
+      "configurations": [
+        {
+          "id": "cfg-domb02-1",
+          "configuration": "Grand Villa (250 sq. yds. Plot)",
+          "carpetArea": "250 sq. yds. plot (Exact RERA carpet area in sq. ft.: Pending Verification)",
+          "startingPrice": 0,
+          "maxPrice": 0,
+          "unitAvailability": "Pending Verification",
+          "priceNote": "Price not published on official project page"
+        },
+        {
+          "id": "cfg-domb02-2",
+          "configuration": "Ultimate Villa (350 sq. yds. Plot)",
+          "carpetArea": "350 sq. yds. plot (Exact RERA carpet area in sq. ft.: Pending Verification)",
+          "startingPrice": 0,
+          "maxPrice": 0,
+          "unitAvailability": "Pending Verification",
+          "priceNote": "Price not published on official project page"
+        },
+        {
+          "id": "cfg-domb02-3",
+          "configuration": "Large Estate Villa (450 sq. yds. Plot Plan)",
+          "carpetArea": "450 sq. yds. plot (Exact RERA carpet area in sq. ft.: Pending Verification)",
+          "startingPrice": 0,
+          "maxPrice": 0,
+          "unitAvailability": "Pending Verification",
+          "priceNote": "Price not published on official project page"
+        }
+      ],
+      "highlights": {
+        "bedrooms": "4 & 5 Bedroom Independent Villas",
+        "bathrooms": "4+ Bathrooms (Pending exact unit verification)",
+        "balconies": "Private garden lawns, sit-out verandas & upper terrace decks",
+        "possessionDate": "Pending Verification",
+        "loanEligibilityPercentage": 0,
+        "totalTowersAndFloors": "Low-density G+1 Independent Luxury Villas (Exact total villa count: Pending Verification)",
+        "landParcel": "Integrated green township enclave (Exact villa precinct acreage: Pending Verification)",
+        "floorInformation": "Ground + First Floor independent villa layouts",
+        "parkingAvailability": "Dedicated private in-plot car parking",
+        "constructionStatus": "Phased Development / Under Construction (Verify phase-wise status on MahaRERA)"
+      },
+      "featuredAmenities": [
+        "Exclusive Resident Clubhouse",
+        "Swimming Pool",
+        "Sauna & Wellness Suite",
+        "Badminton & Indoor Sports",
+        "Jogging Track & Landscaped Greens"
+      ],
+      "allAmenities": [
+        "Exclusive Resident Clubhouse",
+        "Swimming Pool",
+        "Sauna & Wellness Suite",
+        "Badminton & Indoor Sports",
+        "Jogging Track & Landscaped Greens",
+        "Gymnasium",
+        "Children Play Area",
+        "Gated Perimeter Security"
+      ],
+      "description": "Nestled amidst expansive open green landscapes off Kalyan-Shil Road in Dombivli East, this low-density gated villa enclave offers independent ground-plus-first-floor residences set on generous private plots with landscaped gardens and upper decks.\n\nThe community combines private villa serenity with access to a dedicated clubhouse, swimming pool, sauna, indoor games, and rapid connectivity to Kalyan-Shil Road, the upcoming Manpada Metro Station, and the Airoli-Katai Naka Freeway. Arrange a private consultation through BrokersAdda.in to review exact carpet statements and phase availability.",
+      "nearbyPlaces": [
+        {
+          "id": "np-d2-1",
+          "category": "Highways",
+          "genericLabel": "Kalyan-Shil Arterial Road Access",
+          "distanceText": "5 mins"
+        },
+        {
+          "id": "np-d2-2",
+          "category": "Metro Stations",
+          "genericLabel": "Upcoming Manpada Metro Station",
+          "distanceText": "5 mins"
+        },
+        {
+          "id": "np-d2-3",
+          "category": "Highways",
+          "genericLabel": "Airoli–Katai Naka Freeway Corridor",
+          "distanceText": "8 mins"
+        },
+        {
+          "id": "np-d2-4",
+          "category": "Schools",
+          "genericLabel": "Township International & CBSE Schools",
+          "distanceText": "5–8 mins"
+        },
+        {
+          "id": "np-d2-5",
+          "category": "Highways",
+          "genericLabel": "Navi Mumbai International Airport Corridor",
+          "distanceText": "35–40 mins"
+        }
+      ],
+      "realtorBadge": {
+        "city": "Dombivli",
+        "yearsOfExperience": 11,
+        "reraVerified": true
+      },
+      "privateAdminData": {
+        "originalDeveloperName": "Macrotech Developers Limited / Lodha Developers Limited",
+        "originalProjectName": "Lodha Villa Royale Palava",
+        "propertyAddress": "Palava, Khoni & Antarli Precinct, Off Kalyan-Shil Road, Dombivli East, Thane, Maharashtra 421204",
+        "mapCoordinates": "19.1636, 73.0894",
+        "latitude": 19.1636,
+        "longitude": 73.0894,
+        "postalCode": "421204",
+        "locality": "Palava (Khoni–Antarli), Dombivli East",
+        "assignedRealtorId": "rel-101",
+        "assignedRealtorName": "Rohan Deshmukh",
+        "brandAlertTriggered": false,
+        "reraNumbers": [
+          "P51700047245",
+          "P51700020155",
+          "P51700020159",
+          "P51700020124",
+          "P51700020253"
+        ],
+        "reraVerificationStatus": "Primary registration P51700047245 and associated phase registrations extracted from official developer website and cross-checked with MahaRERA index; phase-wise possession dates pending manual MahaRERA portal review.",
+        "sourceUrl": "https://www.lodhagroup.com/projects/residential-property-in-dombivli/villa-royale-palava",
+        "sourceType": "Official Developer Website",
+        "officialContact": "Pending Verification (Official website uses web enquiry form only)",
+        "missingFields": [
+          "Exact RERA Carpet Area (sq. ft.) per villa",
+          "Starting Price & Price Range",
+          "Possession Date",
+          "Exact Villa Count & Enclave Land Parcel",
+          "Official Direct Phone/Email"
+        ],
+        "adminNotes": "Imported from official Lodha Group Villa Royale Palava page. Awaiting Super Admin verification prior to publishing."
+      }
+    },
+    {
+      "id": "lst-domb-03",
+      "slug": "contemporary-high-rise-lifestyle-residences-umborli-dombivli-east",
+      "title": "Contemporary 1 & 2 BHK High-Rise Lifestyle Residences in Umborli, Dombivli East",
+      "cityId": "city-dombivli",
+      "cityName": "Dombivli",
+      "stateName": "Maharashtra",
+      "categoryId": "cat-apartments",
+      "categoryName": "Apartments",
+      "mainImage": "https://unimaxlife.com/assets/images/slider/01.jpg",
+      "galleryImages": [
+        "https://unimaxlife.com/assets/images/slider/01.jpg",
+        "https://unimaxlife.com/assets/images/slider/02.jpg",
+        "https://unimaxlife.com/assets/images/slider/03.jpg",
+        "https://unimaxlife.com/assets/images/slider/04.jpg",
+        "https://unimaxlife.com/assets/images/01.jpg"
+      ],
+      "floorPlanImages": [
+        "https://unimaxlife.com/assets/images/plans/master-layout.jpg",
+        "https://unimaxlife.com/assets/images/plans/01.jpg",
+        "https://unimaxlife.com/assets/images/plans/02.jpg",
+        "https://unimaxlife.com/assets/images/plans/03.jpg",
+        "https://unimaxlife.com/assets/images/plans/04.jpg"
+      ],
+      "area": "Mauje Umborli, Dombivli East",
+      "postalCode": "421201",
+      "propertyType": "High-Rise Residential Apartments",
+      "status": "Pending Review",
+      "configurations": [
+        {
+          "id": "cfg-domb03-1",
+          "configuration": "1 BHK Residence",
+          "carpetArea": "496 sq. ft. (per project website; verify exact RERA breakup)",
+          "startingPrice": 0,
+          "maxPrice": 0,
+          "unitAvailability": "Pending Verification",
+          "priceNote": "Price not published on project website"
+        },
+        {
+          "id": "cfg-domb03-2",
+          "configuration": "2 BHK Residence",
+          "carpetArea": "592 sq. ft. (per project website; verify exact RERA breakup)",
+          "startingPrice": 0,
+          "maxPrice": 0,
+          "unitAvailability": "Pending Verification",
+          "priceNote": "Price not published on project website"
+        }
+      ],
+      "highlights": {
+        "bedrooms": "1 & 2 BHK",
+        "bathrooms": "1 to 2 Bathrooms",
+        "balconies": "Scenic city & open-space decks",
+        "possessionDate": "Pending Verification",
+        "loanEligibilityPercentage": 0,
+        "totalTowersAndFloors": "4 Towers of G+28, G+27 & G+19 Storeys",
+        "landParcel": "Pending Verification (Includes 15,500 sq. ft. dedicated amenity zone & 17,500 sq. ft. 4-level clubhouse)",
+        "floorInformation": "Four multi-storey residential towers up to 28 floors",
+        "parkingAvailability": "Structured resident parking (Exact allocation: Pending Verification)",
+        "constructionStatus": "Under Construction (Verify stage on MahaRERA)"
+      },
+      "featuredAmenities": [
+        "17,500 sq.ft. 4-Level Clubhouse",
+        "Infinity Pool & Kids Pool",
+        "Floodlit Box Cricket",
+        "15,500 sq.ft. Amenity Zone",
+        "50+ Lifestyle Amenities"
+      ],
+      "allAmenities": [
+        "17,500 sq.ft. 4-Level Clubhouse",
+        "Infinity Pool & Kids Pool",
+        "Floodlit Box Cricket",
+        "15,500 sq.ft. Amenity Zone",
+        "50+ Lifestyle Amenities",
+        "Oxygen-Rich Landscaped Zones",
+        "Gymnasium",
+        "Indoor Games",
+        "24x7 Security"
+      ],
+      "description": "Located in the fast-developing Mauje Umborli residential pocket of Dombivli East near the upcoming Metro Line 12 and Airoli-Katai Freeway corridor, this four-tower residential community spans G+19 to G+28 storey elevations with thoughtfully planned 1 & 2 BHK apartments.\n\nCommunity highlights include a 17,500 sq. ft. four-level clubhouse, an infinity pool with kids pool, floodlit box cricket, and a 15,500 sq. ft. lifestyle amenity zone. Connect through BrokersAdda.in to obtain verified pricing, payment plans, and possession schedules.",
+      "nearbyPlaces": [
+        {
+          "id": "np-d3-1",
+          "category": "Markets",
+          "genericLabel": "Dombivli East Neighborhood Market",
+          "distanceText": "5 mins"
+        },
+        {
+          "id": "np-d3-2",
+          "category": "Restaurants",
+          "genericLabel": "Fine Dining & Family Restaurants",
+          "distanceText": "10 mins"
+        },
+        {
+          "id": "np-d3-3",
+          "category": "Shopping Malls",
+          "genericLabel": "Regional Shopping Mall Hub",
+          "distanceText": "15 mins"
+        },
+        {
+          "id": "np-d3-4",
+          "category": "Metro Stations",
+          "genericLabel": "Upcoming Metro Line 12 Corridor",
+          "distanceText": "Short drive"
+        },
+        {
+          "id": "np-d3-5",
+          "category": "Highways",
+          "genericLabel": "Airoli–Katai Freeway Access",
+          "distanceText": "Short drive"
+        }
+      ],
+      "realtorBadge": {
+        "city": "Dombivli",
+        "yearsOfExperience": 11,
+        "reraVerified": true
+      },
+      "privateAdminData": {
+        "originalDeveloperName": "Growmore Lifespaces LLP (Unimax World)",
+        "originalProjectName": "Unimax Life Dombivli",
+        "propertyAddress": "Plot A, Survey No. 16, H. No. 1(PT), Mauje Umborli, Dombivli East, District – Thane, Maharashtra",
+        "mapCoordinates": "19.1932, 73.1128",
+        "latitude": 19.1932,
+        "longitude": 73.1128,
+        "postalCode": "421201",
+        "locality": "Mauje Umborli, Dombivli East",
+        "assignedRealtorId": "rel-101",
+        "assignedRealtorName": "Rohan Deshmukh",
+        "brandAlertTriggered": false,
+        "reraNumbers": [
+          "PR1330002502340"
+        ],
+        "reraVerificationStatus": "Extracted from project website (PR1330002502340); live MahaRERA portal certificate & possession date pending manual verification.",
+        "sourceUrl": "https://unimaxlife.com/",
+        "sourceType": "Project Website",
+        "officialContact": "Email: marketing@unimaxworld.com | Phone: 022 4890 5901",
+        "missingFields": [
+          "Starting Price & Price Range",
+          "Possession Date",
+          "Exact Total Land Parcel Area",
+          "Unit Availability / Live Inventory"
+        ],
+        "adminNotes": "Imported from official project website unimaxlife.com. Awaiting Super Admin verification prior to publishing."
+      }
+    },
+    {
+      "id": "lst-domb-04",
+      "slug": "high-rise-balcony-residences-jodi-options-umbharli-dombivli-east",
+      "title": "High-Rise 1 & 2 BHK Balcony Residences with Jodi Options in Umbharli Gaon, Dombivli East",
+      "cityId": "city-dombivli",
+      "cityName": "Dombivli",
+      "stateName": "Maharashtra",
+      "categoryId": "cat-apartments",
+      "categoryName": "Apartments",
+      "mainImage": "https://balajidombivli.in/public/admin/images/Balaji-Dombivli-Hotspot-Elevation-18032026151641.jpg",
+      "galleryImages": [
+        "https://balajidombivli.in/public/admin/images/Balaji-Dombivli-Hotspot-Elevation-18032026151641.jpg",
+        "https://balajidombivli.in/public/admin/images/Balaji-Dombivli-Hotspot-Elevation-Township-view-18032026151658.jpg",
+        "https://balajidombivli.in/public/admin/images/Balaji-Dombivli-Hotspot-Clubhouse-18032026151623.jpg",
+        "https://balajidombivli.in/public/admin/images/Balaji-Dombivli-Hotspot-Yoga-Meditation-zone-18032026151715.jpg",
+        "https://balajidombivli.in/public/admin/images/Balaji-Dombivli-Hotspot-AC-Gymnasium-18032026152556.jpg"
+      ],
+      "floorPlanImages": [
+        "https://balajidombivli.in/public/admin/images/Balaji-Dombivli-Hotspot-1BHK-345sqft-unit-plan_1773846845.jpg",
+        "https://balajidombivli.in/public/admin/images/Balaji-Dombivli-Hotspot-1BHK-395sqft-unit-plan_1773846916.jpg",
+        "https://balajidombivli.in/public/admin/images/Balaji-Dombivli-Hotspot-2BHK-480sqft-unit-plan_1773846928.jpg",
+        "https://balajidombivli.in/public/admin/images/Balaji-Dombivli-Hotspot-2BHK-511sqft-unit-plan_1773846941.jpg"
+      ],
+      "area": "Umbharli Gaon, Dombivli East",
+      "postalCode": "421201",
+      "propertyType": "High-Rise Residential Apartments",
+      "status": "Pending Review",
+      "configurations": [
+        {
+          "id": "cfg-domb04-1",
+          "configuration": "1 BHK (Compact)",
+          "carpetArea": "345 sq. ft. (per secondary reference; verify RERA carpet)",
+          "startingPrice": 32.8,
+          "maxPrice": 0,
+          "unitAvailability": "Pending Verification",
+          "priceNote": "Indicative secondary source — Pending Official Developer Verification"
+        },
+        {
+          "id": "cfg-domb04-2",
+          "configuration": "1 BHK (Spacious)",
+          "carpetArea": "395 sq. ft. (per secondary reference; verify RERA carpet)",
+          "startingPrice": 0,
+          "maxPrice": 0,
+          "unitAvailability": "Pending Verification",
+          "priceNote": "Pending Official Developer Verification"
+        },
+        {
+          "id": "cfg-domb04-3",
+          "configuration": "2 BHK (Compact)",
+          "carpetArea": "480 sq. ft. (per secondary reference; verify RERA carpet)",
+          "startingPrice": 0,
+          "maxPrice": 0,
+          "unitAvailability": "Pending Verification",
+          "priceNote": "Pending Official Developer Verification"
+        },
+        {
+          "id": "cfg-domb04-4",
+          "configuration": "2 BHK (Spacious / Jodi Option)",
+          "carpetArea": "511 sq. ft. (per secondary reference; verify RERA carpet)",
+          "startingPrice": 0,
+          "maxPrice": 0,
+          "unitAvailability": "Pending Verification",
+          "priceNote": "Pending Official Developer Verification"
+        }
+      ],
+      "highlights": {
+        "bedrooms": "1 & 2 BHK (Jodi Apartment Options Available)",
+        "bathrooms": "1 to 2 Bathrooms",
+        "balconies": "Balcony homes across configurations",
+        "possessionDate": "Pending Verification",
+        "loanEligibilityPercentage": 0,
+        "totalTowersAndFloors": "2 Towers of G+24/27 Storeys (per secondary reference; verify on MahaRERA)",
+        "landParcel": "Pending Verification",
+        "floorInformation": "Two high-rise residential towers (G+24 / G+27 Storeys)",
+        "parkingAvailability": "Pending Verification",
+        "constructionStatus": "Under Construction (per secondary reference)"
+      },
+      "featuredAmenities": [
+        "8,000 sq.ft. Separate Clubhouse",
+        "Swimming Pool",
+        "AC Gymnasium",
+        "Yoga & Meditation Zone",
+        "Banquet Hall & Kids Play Area"
+      ],
+      "allAmenities": [
+        "8,000 sq.ft. Separate Clubhouse",
+        "Swimming Pool",
+        "AC Gymnasium",
+        "Yoga & Meditation Zone",
+        "Banquet Hall & Kids Play Area",
+        "Indoor Games"
+      ],
+      "description": "Situated in the emerging Umbharli Gaon residential belt of Dombivli East, this twin-tower residential project offers 1 & 2 BHK balcony apartments along with flexible Jodi residence options.\n\nPlanned amenities include a separate 8,000 sq. ft. clubhouse, swimming pool, air-conditioned gymnasium, yoga and meditation zone, banquet hall, indoor games, and children play areas. Note: Initial specifications are sourced from an independent secondary reference and remain subject to official developer and MahaRERA verification before publication.",
+      "nearbyPlaces": [
+        {
+          "id": "np-d4-1",
+          "category": "Markets",
+          "genericLabel": "Dombivli East Daily Essentials Market",
+          "distanceText": "5–10 mins"
+        },
+        {
+          "id": "np-d4-2",
+          "category": "Schools",
+          "genericLabel": "Neighborhood Schools & Colleges",
+          "distanceText": "5–10 mins"
+        },
+        {
+          "id": "np-d4-3",
+          "category": "Railway Stations",
+          "genericLabel": "Dombivli Suburban Rail Station",
+          "distanceText": "12–15 mins"
+        },
+        {
+          "id": "np-d4-4",
+          "category": "Highways",
+          "genericLabel": "Kalyan-Shil & Katai Road Corridor",
+          "distanceText": "10 mins"
+        },
+        {
+          "id": "np-d4-5",
+          "category": "Hospitals",
+          "genericLabel": "Multi-Specialty Healthcare Centres",
+          "distanceText": "10–12 mins"
+        }
+      ],
+      "realtorBadge": {
+        "city": "Dombivli",
+        "yearsOfExperience": 11,
+        "reraVerified": true
+      },
+      "privateAdminData": {
+        "originalDeveloperName": "Balaji Estate / Dhanveer Enterprises (Verify exact promoter entity on MahaRERA)",
+        "originalProjectName": "Balaji Dombivli Hotspot",
+        "propertyAddress": "Umbharli Gaon, Dombivli East, Thane, Maharashtra (Exact survey/plot address: Pending Official Developer Verification)",
+        "mapCoordinates": "19.1945, 73.1112",
+        "latitude": 19.1945,
+        "longitude": 73.1112,
+        "postalCode": "421201",
+        "locality": "Umbharli Gaon, Dombivli East",
+        "assignedRealtorId": "rel-101",
+        "assignedRealtorName": "Rohan Deshmukh",
+        "brandAlertTriggered": false,
+        "reraNumbers": [
+          "P51700055656"
+        ],
+        "reraVerificationStatus": "Extracted from independent channel-partner reference (P51700055656; agent RERA A51700026634 excluded). Official developer website unavailable — manual MahaRERA portal & developer verification required.",
+        "sourceUrl": "https://balajidombivli.in/",
+        "sourceType": "Secondary Channel Partner Reference",
+        "officialContact": "Channel Partner Contact (Non-Official): +91-9930502720 — Verify official developer contact",
+        "missingFields": [
+          "Official Developer Website & Contact",
+          "Verified Current Pricing across all configurations",
+          "Possession Date",
+          "Total Land Parcel Area",
+          "Exact Plot/Survey Address",
+          "Parking Allocation",
+          "Official MahaRERA Certificate Cross-Check"
+        ],
+        "adminNotes": "SECONDARY REFERENCE WARNING: balajidombivli.in is an independent channel-partner managed website, NOT an official developer site. Verify all details directly with developer & MahaRERA before publishing."
+      }
+    },
+    {
+      "id": "lst-domb-05",
+      "slug": "eight-acre-gated-community-deck-residences-dombivli-east",
+      "title": "8-Acre Gated Community 1, 2 & 3 BHK Deck Residences in Dombivli East",
+      "cityId": "city-dombivli",
+      "cityName": "Dombivli",
+      "stateName": "Maharashtra",
+      "categoryId": "cat-apartments",
+      "categoryName": "Apartments",
+      "mainImage": "https://www.rustomjee.com/publicupload/desktop_banner_90ce16075b_0568c45273.webp",
+      "galleryImages": [
+        "https://www.rustomjee.com/publicupload/desktop_banner_90ce16075b_0568c45273.webp",
+        "https://www.rustomjee.com/publicupload/00_1280x735_302a5b72dc.webp",
+        "https://www.rustomjee.com/publicupload/00_1280x735_f2a3cf78cb.webp",
+        "https://www.rustomjee.com/publicupload/00_1280x735_ffd779f7f6.webp",
+        "https://www.rustomjee.com/publicupload/1771244136896-kbtay5mpby.webp"
+      ],
+      "floorPlanImages": [],
+      "area": "Off Kalyan-Shil & Pipeline Road, Dombivli East",
+      "postalCode": "421201",
+      "propertyType": "Gated Community Apartments",
+      "status": "Pending Review",
+      "configurations": [
+        {
+          "id": "cfg-domb05-1",
+          "configuration": "1 BHK Residence",
+          "carpetArea": "495 – 516 sq. ft. (per official developer website)",
+          "startingPrice": 59.99,
+          "maxPrice": 0,
+          "unitAvailability": "Pending Verification",
+          "priceNote": "Starting ₹59.99 L all-inclusive per official page (verify latest pricing)"
+        },
+        {
+          "id": "cfg-domb05-2",
+          "configuration": "2 BHK Residence",
+          "carpetArea": "589 – 692 sq. ft. (per official developer website)",
+          "startingPrice": 0,
+          "maxPrice": 0,
+          "unitAvailability": "Pending Verification",
+          "priceNote": "Price pending verification"
+        },
+        {
+          "id": "cfg-domb05-3",
+          "configuration": "3 BHK Residence",
+          "carpetArea": "884 – 971 sq. ft. (per official developer website)",
+          "startingPrice": 0,
+          "maxPrice": 0,
+          "unitAvailability": "Pending Verification",
+          "priceNote": "Price pending verification"
+        }
+      ],
+      "highlights": {
+        "bedrooms": "1, 2 & 3 BHK",
+        "bathrooms": "1 to 3 Bathrooms",
+        "balconies": "Sun-lit private decks in every home",
+        "possessionDate": "Pending Verification",
+        "loanEligibilityPercentage": 0,
+        "totalTowersAndFloors": "4 Registered Residential Wings (Exact floor count: Pending Verification)",
+        "landParcel": "8-Acre Gated Community",
+        "floorInformation": "Four residential wings with elevated recreational decks",
+        "parkingAvailability": "Dedicated community parking (Exact allocation: Pending Verification)",
+        "constructionStatus": "Under Construction (Verify wing-wise status on MahaRERA)"
+      },
+      "featuredAmenities": [
+        "Sprawling Clubhouse",
+        "Swimming Pool & Fitness Centre",
+        "Mini Theatre & Banquet Hall",
+        "Landscaped Gardens & Jogging Track",
+        "Creche & Children Play Area"
+      ],
+      "allAmenities": [
+        "Sprawling Clubhouse",
+        "Swimming Pool & Fitness Centre",
+        "Mini Theatre & Banquet Hall",
+        "Landscaped Gardens & Jogging Track",
+        "Creche & Children Play Area",
+        "Indoor Games Lounge",
+        "20+ Lifestyle Amenities",
+        "24x7 Gated Security"
+      ],
+      "description": "Spanning an 8-acre gated residential enclave in Dombivli East, this thoughtfully master-planned community features 1, 2, and 3 BHK homes designed with sun-lit decks in every residence across four distinct residential wings.\n\nOver 20 lifestyle amenities—including a sprawling clubhouse, swimming pool, fitness centre, mini theatre, creche, banquet hall, indoor games lounge, and landscaped jogging tracks—create a balanced neighborhood environment. Floor plans and wing-wise possession schedules are available on request during a verified BrokersAdda.in site visit.",
+      "nearbyPlaces": [
+        {
+          "id": "np-d5-1",
+          "category": "Highways",
+          "genericLabel": "Kalyan-Shil & Pipeline Road Corridor",
+          "distanceText": "5–8 mins"
+        },
+        {
+          "id": "np-d5-2",
+          "category": "Railway Stations",
+          "genericLabel": "Dombivli Suburban Rail Junction",
+          "distanceText": "12–15 mins"
+        },
+        {
+          "id": "np-d5-3",
+          "category": "Metro Stations",
+          "genericLabel": "Upcoming Metro Line 12 Corridor",
+          "distanceText": "5–10 mins"
+        },
+        {
+          "id": "np-d5-4",
+          "category": "Schools",
+          "genericLabel": "Reputed CBSE & ICSE Schools",
+          "distanceText": "5–10 mins"
+        },
+        {
+          "id": "np-d5-5",
+          "category": "Hospitals",
+          "genericLabel": "Multi-Specialty Hospitals & Clinics",
+          "distanceText": "8–12 mins"
+        }
+      ],
+      "realtorBadge": {
+        "city": "Dombivli",
+        "yearsOfExperience": 11,
+        "reraVerified": true
+      },
+      "privateAdminData": {
+        "originalDeveloperName": "Rustomjee Group (Keyblue Realtors Private Limited)",
+        "originalProjectName": "Rustomjee Urban Woods Dombivli East",
+        "propertyAddress": "Dombivli East, Off Kalyan-Shil Road & Pipeline Road, Thane, Maharashtra (Exact survey/plot number: Pending Verification)",
+        "mapCoordinates": "19.2085, 73.1032",
+        "latitude": 19.2085,
+        "longitude": 73.1032,
+        "postalCode": "421201",
+        "locality": "Dombivli East",
+        "assignedRealtorId": "rel-101",
+        "assignedRealtorName": "Rohan Deshmukh",
+        "brandAlertTriggered": false,
+        "reraNumbers": [
+          "Palm - P51700079096",
+          "Oak - P51700079484",
+          "Maple - P51700079209",
+          "Walnut - P51700079483"
+        ],
+        "reraVerificationStatus": "All 4 wing MahaRERA registrations extracted from official Rustomjee project page and cross-checked with MahaRERA index; possession timelines pending manual MahaRERA portal review.",
+        "sourceUrl": "https://www.rustomjee.com/mumbai/new-projects-in-dombivli/",
+        "sourceType": "Official Developer Website",
+        "officialContact": "Pending Verification (Official website uses web enquiry form; detail page: https://www.rustomjee.com/projects/residential/rustomjee-urban-woods/)",
+        "missingFields": [
+          "2 BHK & 3 BHK Pricing",
+          "Possession Date",
+          "Exact Floor Count per Wing",
+          "Floor Plan Images (Not published publicly on official page)",
+          "Exact Plot/Survey Street Address",
+          "Official Direct Phone/Email"
+        ],
+        "adminNotes": "Imported from official Rustomjee Dombivli reference (https://www.rustomjee.com/mumbai/new-projects-in-dombivli/ and linked project page https://www.rustomjee.com/projects/residential/rustomjee-urban-woods/). Floor plans not publicly published on site."
+      }
+    },
+    {
+      "id": "lst-domb-06",
+      "slug": "thirty-five-storey-sky-tower-themed-community-dombivli-east",
+      "title": "35-Storey Sky-Tower 1, 2, 2.5 & 3 BHK Themed Community Residences in Dombivli East",
+      "cityId": "city-dombivli",
+      "cityName": "Dombivli",
+      "stateName": "Maharashtra",
+      "categoryId": "cat-apartments",
+      "categoryName": "Apartments",
+      "mainImage": "https://www.paradisegroup.co.in/assets/img/slider/sai-world-dreams-01.webp",
+      "galleryImages": [
+        "https://www.paradisegroup.co.in/assets/img/slider/sai-world-dreams-01.webp",
+        "https://www.paradisegroup.co.in/assets/img/slider/sai-world-dreams-02.webp",
+        "https://www.paradisegroup.co.in/assets/img/slider/sai-world-dreams-03.webp",
+        "https://www.paradisegroup.co.in/assets/img/Sai-World-Dreams/Overview/01.jpg",
+        "https://www.paradisegroup.co.in/assets/img/Sai-World-Dreams/Overview/02.jpg",
+        "https://www.paradisegroup.co.in/assets/img/Sai-World-Dreams/Amenities/01/3_LEISURE-POOL-AND-LAP-POOL-WITH-SUNKEN-POOL-BAR.jpg"
+      ],
+      "floorPlanImages": [
+        "https://www.paradisegroup.co.in/assets/img/Sai-World-Dreams/Plans/Popup/01-MASTER-PLAN.jpg",
+        "https://www.paradisegroup.co.in/assets/img/Sai-World-Dreams/Plans/Popup/02-MASTER-LAYOUT.jpg",
+        "https://www.paradisegroup.co.in/assets/img/Sai-World-Dreams/Plans/Popup/05_TOWER-1-CASTLE_2-BHK-UNIT-PLAN.jpg",
+        "https://www.paradisegroup.co.in/assets/img/Sai-World-Dreams/Plans/Popup/06_TOWER-1-CASTLE_3-BHK-UNIT-PLAN.jpg"
+      ],
+      "area": "Kalyan-Shil Road, Dombivli East",
+      "postalCode": "421204",
+      "propertyType": "Mixed-Use Sky-Tower Township Apartments",
+      "status": "Pending Review",
+      "configurations": [
+        {
+          "id": "cfg-domb06-1",
+          "configuration": "1 BHK Residence",
+          "carpetArea": "Pending Verification (Not published on official project page)",
+          "startingPrice": 0,
+          "maxPrice": 0,
+          "unitAvailability": "Pending Verification",
+          "priceNote": "Price not published on official project page"
+        },
+        {
+          "id": "cfg-domb06-2",
+          "configuration": "2 BHK Residence",
+          "carpetArea": "Pending Verification (Not published on official project page)",
+          "startingPrice": 0,
+          "maxPrice": 0,
+          "unitAvailability": "Pending Verification",
+          "priceNote": "Price not published on official project page"
+        },
+        {
+          "id": "cfg-domb06-3",
+          "configuration": "2.5 BHK Residence",
+          "carpetArea": "Pending Verification (Not published on official project page)",
+          "startingPrice": 0,
+          "maxPrice": 0,
+          "unitAvailability": "Pending Verification",
+          "priceNote": "Price not published on official project page"
+        },
+        {
+          "id": "cfg-domb06-4",
+          "configuration": "3 BHK Residence",
+          "carpetArea": "Pending Verification (Not published on official project page)",
+          "startingPrice": 0,
+          "maxPrice": 0,
+          "unitAvailability": "Pending Verification",
+          "priceNote": "Price not published on official project page"
+        }
+      ],
+      "highlights": {
+        "bedrooms": "1, 2, 2.5 & 3 BHK",
+        "bathrooms": "1 to 3 Bathrooms",
+        "balconies": "Elevated sky-tower viewing balconies",
+        "possessionDate": "Pending Verification",
+        "loanEligibilityPercentage": 0,
+        "totalTowersAndFloors": "8 G+35 Storey Residential Towers (+ G+33 Business Complex & G+3 High-Street Retail Plaza)",
+        "landParcel": "6 Acres Themed Landscaping (Total mixed-use township land parcel: Pending Verification)",
+        "floorInformation": "Eight G+35 storey residential towers",
+        "parkingAvailability": "Multi-level covered parking (Exact allocation: Pending Verification)",
+        "constructionStatus": "Under Construction — Work in Full Swing (per official website; verify phase-wise status on MahaRERA)"
+      },
+      "featuredAmenities": [
+        "Leisure & Lap Pool with Sunken Pool Bar",
+        "6-Acre Themed Landscaping",
+        "Lavish Club Life & Open-Air Gym",
+        "Floodlit Futsal & Lawn Tennis Courts",
+        "High-Street Retail Plaza"
+      ],
+      "allAmenities": [
+        "Leisure & Lap Pool with Sunken Pool Bar",
+        "6-Acre Themed Landscaping",
+        "Lavish Club Life & Open-Air Gym",
+        "Floodlit Futsal & Lawn Tennis Courts",
+        "High-Street Retail Plaza",
+        "Kids Play Area with Rubber Flooring",
+        "Business Complex",
+        "24x7 Multi-Tier Security"
+      ],
+      "description": "Positioned directly on Kalyan-Shil Road in Dombivli East, this integrated mixed-use community features eight G+35 storey residential towers alongside a G+33 storey business complex and G+3 high-street retail plaza framed by 6 acres of themed landscaping.\n\nOffering 1, 2, 2.5, and 3 BHK layouts, the development delivers leisure and lap pools with a sunken pool bar, floodlit futsal and lawn tennis courts, an open-air gymnasium, and seamless connectivity to upcoming metro, freeway, bullet train, and airport corridors. Request a private BrokersAdda.in site consultation for phase-wise carpet areas, cost sheets, and possession dates.",
+      "nearbyPlaces": [
+        {
+          "id": "np-d6-1",
+          "category": "Highways",
+          "genericLabel": "Kalyan-Shil Arterial Road",
+          "distanceText": "0 min"
+        },
+        {
+          "id": "np-d6-2",
+          "category": "Metro Stations",
+          "genericLabel": "Upcoming Kalyan–Taloja Metro Corridor",
+          "distanceText": "2 mins"
+        },
+        {
+          "id": "np-d6-3",
+          "category": "Highways",
+          "genericLabel": "Airoli–Katai Naka Freeway Access",
+          "distanceText": "3 mins"
+        },
+        {
+          "id": "np-d6-4",
+          "category": "Schools",
+          "genericLabel": "High Schools & Junior Colleges",
+          "distanceText": "5–6 mins"
+        },
+        {
+          "id": "np-d6-5",
+          "category": "Railway Stations",
+          "genericLabel": "Upcoming Bullet Train Station Corridor",
+          "distanceText": "7 mins"
+        },
+        {
+          "id": "np-d6-6",
+          "category": "Railway Stations",
+          "genericLabel": "Dombivli Suburban Railway Station",
+          "distanceText": "12 mins"
+        },
+        {
+          "id": "np-d6-7",
+          "category": "Highways",
+          "genericLabel": "Navi Mumbai International Airport & Samruddhi Highway",
+          "distanceText": "30 mins"
+        }
+      ],
+      "realtorBadge": {
+        "city": "Dombivli",
+        "yearsOfExperience": 11,
+        "reraVerified": true
+      },
+      "privateAdminData": {
+        "originalDeveloperName": "Paradise Group (Paradise Infra-Con Private Limited)",
+        "originalProjectName": "Paradise Sai World Dreams",
+        "propertyAddress": "Kalyan-Shil Road, Dombivli East, Thane, Maharashtra (Exact survey/plot number: Pending Verification)",
+        "mapCoordinates": "19.1816, 73.0954",
+        "latitude": 19.1816,
+        "longitude": 73.0954,
+        "postalCode": "421204",
+        "locality": "Kalyan-Shil Road, Dombivli East",
+        "assignedRealtorId": "rel-101",
+        "assignedRealtorName": "Rohan Deshmukh",
+        "brandAlertTriggered": false,
+        "reraNumbers": [
+          "Phase I - P51700035191",
+          "Phase II - P51700052710",
+          "Phase III - P51700080658",
+          "Commercial - P51700080118"
+        ],
+        "reraVerificationStatus": "All 4 phase/commercial MahaRERA registrations extracted from official developer website and cross-checked with MahaRERA index; phase-wise possession dates pending manual MahaRERA portal review.",
+        "sourceUrl": "https://www.paradisegroup.co.in/sai-world-dreams.php",
+        "sourceType": "Official Developer Website",
+        "officialContact": "Phone: +91 98330 90000 | Email: sales@paradisegroup.co.in",
+        "missingFields": [
+          "RERA Carpet Area per configuration",
+          "Starting Price & Price Range",
+          "Phase-wise Possession Dates",
+          "Total Township Land Parcel Area",
+          "Exact Survey/Plot Street Address"
+        ],
+        "adminNotes": "Imported from official Paradise Group Sai World Dreams page. Awaiting Super Admin verification prior to publishing."
+      }
+    }
+  ],
+  "leads": [
+    {
+      "id": "lead-501",
+      "listingId": "lst-1001",
+      "listingTitle": "Sunlit Canopy 3 & 4 BHK Residences Overlooking Botanical Greens",
+      "cityName": "Pune",
+      "assignedRealtorId": "rel-101",
+      "assignedRealtorName": "Rohan Deshmukh",
+      "clientName": "Siddharth Kulkarni",
+      "verifiedMobile": "9876543210",
+      "email": "siddharth.k@example.in",
+      "preferredVisitDate": "2026-12-10",
+      "remark": "Looking for a 3 BHK higher-floor east-facing unit for self-use.",
+      "status": "Visit Scheduled",
+      "createdAt": "2026-12-01T10:12:00.000Z"
+    },
+    {
+      "id": "lead-502",
+      "listingId": "lst-1002",
+      "listingTitle": "Private Courtyard Villas with Teak Screens & Reflecting Lap Pool",
+      "cityName": "Bengaluru",
+      "assignedRealtorId": "rel-102",
+      "assignedRealtorName": "Ananya Rao",
+      "clientName": "Meera Nair",
+      "verifiedMobile": "9880123456",
+      "email": "meera.nair@example.in",
+      "preferredVisitDate": "2026-12-12",
+      "remark": "Interested in the 4 BHK courtyard villa configuration. Weekend morning preferred.",
+      "status": "New",
+      "createdAt": "2026-12-02T16:40:00.000Z"
+    }
+  ],
+  "emailLogs": [
+    {
+      "id": "eml-1",
+      "leadId": "lead-501",
+      "recipientRole": "Admin",
+      "recipientEmail": "rectangleproperties@gmail.com",
+      "subject": "New Verified Site Visit Request — Sunlit Canopy Residences (Pune)",
+      "payloadSummary": "Client: Siddharth Kulkarni | Mobile: 9876543210 | Visit Date: 2026-12-10",
+      "deliveryMode": "Demo Mode (SMTP Not Configured)",
+      "createdAt": "2026-12-01T10:12:05.000Z"
+    },
+    {
+      "id": "eml-2",
+      "leadId": "lead-501",
+      "recipientRole": "Realtor",
+      "recipientEmail": "rohan.deshmukh@example-realtor.in",
+      "subject": "Assigned Site Visit Lead — Sunlit Canopy Residences (Pune)",
+      "payloadSummary": "Client: Siddharth Kulkarni | Verified Mobile: 9876543210 | Visit Date: 2026-12-10",
+      "deliveryMode": "Demo Mode (SMTP Not Configured)",
+      "createdAt": "2026-12-01T10:12:06.000Z"
+    }
+  ],
+  "advertisements": [
+    {
+      "id": "ad-1",
+      "title": "Bespoke Architectural Interior Execution — Pan India Studios",
+      "imageUrl": "/src/assets/images/editorial_interior_guide_1796357470937.jpg",
+      "landingUrl": "https://example.com/interior-design-partner",
+      "altText": "Contemporary travertine and fluted oak modular kitchen design studio showcase",
+      "position": "Homepage Leaderboard",
+      "startDate": "2026-11-01",
+      "endDate": "2027-06-30",
+      "active": true,
+      "priority": 1,
+      "impressions": 1250,
+      "clicks": 64
+    },
+    {
+      "id": "ad-2",
+      "title": "Private Home Loan Concierge — Compare Scheduled Bank Rates",
+      "imageUrl": "/src/assets/images/listing_commercial_tower_1796357469431.jpg",
+      "landingUrl": "https://example.com/home-finance-partner",
+      "altText": "Commercial architecture financing advisory banner",
+      "position": "Sidebar Advertisement",
+      "startDate": "2026-11-01",
+      "endDate": "2027-06-30",
+      "active": true,
+      "priority": 1,
+      "impressions": 842,
+      "clicks": 39
+    },
+    {
+      "id": "ad-3",
+      "title": "Turnkey Modular Kitchen & Custom Furniture Installations",
+      "imageUrl": "/src/assets/images/listing_courtyard_villa_1796357468350.jpg",
+      "landingUrl": "https://example.com/modular-kitchen-partner",
+      "altText": "Turnkey modular kitchen and villa furniture studio banner",
+      "position": "Listing Page Banner",
+      "startDate": "2026-11-01",
+      "endDate": "2027-06-30",
+      "active": true,
+      "priority": 1,
+      "impressions": 617,
+      "clicks": 28
+    }
+  ],
+  "articles": [
+    {
+      "id": "art-1",
+      "slug": "evaluating-carpet-area-and-ventilation-in-indian-apartments",
+      "title": "Beyond Brochure Numbers: Evaluating True Carpet Efficiency & Natural Light",
+      "category": "Buying Guides",
+      "featuredImage": "/src/assets/images/listing_sky_apartment_1796357468247.jpg",
+      "shortSummary": "Why discerning Indian homebuyers are shifting focus from super built-up claims to RERA carpet geometry, daylight orientation, and floor-plate density.",
+      "content": [
+        "Across India’s major residential markets, the gap between headline marketing specifications and everyday livability has never been sharper. Experienced realtors increasingly guide families to inspect net usable carpet geometry, column placement, and cross-ventilation corridors before comparing per-square-foot quotes.",
+        "Low-density towers with four or fewer residences per floor typically preserve dual-aspect daylighting—reducing daytime cooling loads while maintaining acoustic privacy between neighboring units. East and north-east balconies remain preferred across western and southern Indian climates for gentle morning sun without harsh late-afternoon heat gain.",
+        "When reviewing a property during a verified site visit, ask your realtor for the approved RERA carpet area breakdown, sanctioned floor plan dimensions, and realistic timeline milestones rather than relying solely on brochure renderings."
+      ],
+      "author": "AgentsAdda Editorial Desk",
+      "publicationDate": "2026-11-24",
+      "status": "Published",
+      "seoTitle": "Evaluating Carpet Area & Natural Light in Indian Apartments | AgentsAdda",
+      "seoDescription": "A practical editorial guide to assessing carpet area efficiency, floor-plate density, and daylighting in Indian homes.",
+      "relatedListingIds": [
+        "lst-1001",
+        "lst-1005"
+      ]
+    },
+    {
+      "id": "art-2",
+      "slug": "plotted-estates-vs-gated-villas-ten-year-capital-outlook",
+      "title": "Plotted Estates vs. Gated Villas: A 10-Year Pan-India Ownership Perspective",
+      "category": "Investment Insights",
+      "featuredImage": "/src/assets/images/listing_plotted_estate_1796357469542.jpg",
+      "shortSummary": "Comparing land appreciation, recurring maintenance, infrastructure readiness, and custom build flexibility across emerging metropolitan corridors.",
+      "content": [
+        "Over the past decade, clear-title plotted developments along expressway corridors in Hyderabad, Bengaluru, and Pune have quietly outperformed several high-density vertical micro-markets on net capital retention. The primary driver is simple: land scarcity intensifies as ring roads and metro links mature.",
+        "Gated villas, on the other hand, eliminate construction oversight risk and deliver immediate lifestyle cohesion—landscaped avenues, operational clubhouses, and architectural harmony across the entire enclave. For families seeking turnkey residency within 12 to 24 months, ready or near-completion villas remain compelling.",
+        "Regardless of format, title diligence, municipal layout approvals, and working through an accredited local realtor who knows the micro-market’s genuine transaction benchmarks are indispensable."
+      ],
+      "author": "Priya Subramanian, Market Research",
+      "publicationDate": "2026-11-19",
+      "status": "Published",
+      "seoTitle": "Plotted Estates vs Gated Villas in India | AgentsAdda Insights",
+      "seoDescription": "Editorial comparison of plotted residential estates and gated villas across Indian metro growth corridors.",
+      "relatedListingIds": [
+        "lst-1002",
+        "lst-1004"
+      ]
+    },
+    {
+      "id": "art-3",
+      "slug": "quiet-luxury-material-palette-for-contemporary-indian-homes",
+      "title": "Warm Travertine & Fluted Oak: Material Palettes Built for Indian Climates",
+      "category": "Home Interior Ideas",
+      "featuredImage": "/src/assets/images/editorial_interior_guide_1796357470937.jpg",
+      "shortSummary": "How contemporary architects are pairing honed natural stones, cane accents, and matte timber cabinetry for timeless, low-maintenance residences.",
+      "content": [
+        "Modern Indian residential interiors are moving gracefully past high-gloss laminates toward tactile, climate-responsive materials. Honed travertine, Kota stone, and matte lime plasters age with patina while keeping interior micro-climates noticeably cooler.",
+        "In modular kitchens, fluted natural oak veneers combined with concealed quartz worktops and brushed brass hardware deliver architectural warmth without visual clutter. Thoughtful utility zoning—separating wet prep areas from open dining islands—ensures editorial serenity even in active family households."
+      ],
+      "author": "Studio Design Notes",
+      "publicationDate": "2026-11-12",
+      "status": "Published",
+      "seoTitle": "Warm Travertine & Fluted Oak Interiors for Indian Homes | AgentsAdda",
+      "seoDescription": "Design ideas for contemporary Indian kitchens, living rooms, and bespoke furniture palettes.",
+      "relatedListingIds": [
+        "lst-1001",
+        "lst-1002"
+      ]
+    }
+  ],
+  "serviceLinks": [
+    {
+      "id": "srv-interior",
+      "title": "Interior Design",
+      "description": "End-to-end architectural interior planning, space styling, and turnkey execution solutions.",
+      "url": "https://example.com/agentsadda-interiors",
+      "icon": "Palette",
+      "enabled": true,
+      "displayOrder": 1
+    },
+    {
+      "id": "srv-kitchen",
+      "title": "Modular Kitchen",
+      "description": "Precision-engineered contemporary modular kitchens tailored for Indian cooking workflows.",
+      "url": "https://example.com/agentsadda-modular-kitchen",
+      "icon": "ChefHat",
+      "enabled": true,
+      "displayOrder": 2
+    },
+    {
+      "id": "srv-furniture",
+      "title": "Furniture Solutions",
+      "description": "Curated solid-wood furniture, bespoke cabinetry, and residential soft furnishings.",
+      "url": "https://example.com/agentsadda-furniture",
+      "icon": "Armchair",
+      "enabled": true,
+      "displayOrder": 3
+    }
+  ],
+  "siteSettings": {
+    "websiteName": "AgentsAdda",
+    "tagline": "Discover Properties. Connect with Realtors.",
+    "adminEmail": "rectangleproperties@gmail.com",
+    "defaultCountry": "India",
+    "defaultCurrency": "INR (₹)",
+    "timezone": "Asia/Kolkata (IST)",
+    "maintenanceMode": false,
+    "globalMetaTitle": "AgentsAdda — Discover Properties. Connect with Realtors.",
+    "globalMetaDescription": "Brand-neutral Pan-India real estate discovery platform connecting verified homebuyers with approved local realtors.",
+    "canonicalBaseUrl": "https://agentsadda.in",
+    "robotsTxt": "User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /realtor\nSitemap: https://agentsadda.in/sitemap.xml",
+    "noindexUnpublished": true,
+    "adsenseEnabled": false,
+    "adsenseClientId": ""
+  },
+  "otpSettings": {
+    "enabled": true,
+    "provider": "Demo OTP (Development)",
+    "senderId": "AGADDA",
+    "otpLength": 6,
+    "otpExpiryMinutes": 5,
+    "resendTimerSeconds": 30,
+    "maxAttempts": 5,
+    "dailyOtpLimit": 10,
+    "rateLimitPerHour": 5,
+    "hasApiKeyConfigured": false,
+    "maskedApiKey": "Not configured (Demo Mode)"
+  },
+  "credentials": [],
+  "clients": [
+    {
+      "id": "cli-a3aa038a",
+      "name": "Verified Buyer (3212)",
+      "mobile": "9876543212",
+      "mobileVerified": true,
+      "createdAt": "2026-12-04T05:06:39.696Z",
+      "lastLoginAt": "2026-12-04T05:06:39.696Z"
+    },
+    {
+      "id": "cli-1",
+      "name": "Siddharth Kulkarni",
+      "mobile": "9876543210",
+      "email": "siddharth.k@example.in",
+      "mobileVerified": true,
+      "createdAt": "2026-11-29T09:00:00.000Z",
+      "lastLoginAt": "2026-12-01T10:05:00.000Z"
+    }
+  ],
+  "auditLogs": [
+    {
+      "id": "aud-1",
+      "actorName": "Platform Admin",
+      "actorRole": "super_admin",
+      "action": "Published brand-neutral listing after verification",
+      "targetType": "Listing",
+      "targetId": "lst-1001",
+      "timestamp": "2026-11-18T08:00:00.000Z"
+    },
+    {
+      "id": "aud-2",
+      "actorName": "Platform Admin",
+      "actorRole": "super_admin",
+      "action": "Approved realtor registration & assigned Pune, Mumbai",
+      "targetType": "Realtor",
+      "targetId": "rel-101",
+      "timestamp": "2026-08-14T11:00:00.000Z"
+    }
+  ],
+  "adminTwoFactorEnabled": false,
+  "privacyRequests": []
+}

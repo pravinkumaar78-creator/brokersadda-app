@@ -1,0 +1,1172 @@
+{
+  "project": {
+    "name": "AgentsAdda",
+    "type": "Real Estate Discovery, Realtor Networking and Lead Generation Platform",
+    "tagline": "Discover Properties. Connect with Realtors.",
+    "market": "Pan India",
+    "primary_objective": "Create a realtor-centric real estate platform where property listings are displayed without revealing developer brands or project identities publicly. Visitors must connect through an approved realtor to access complete property information.",
+    "design_philosophy": "Minimal, premium, light, clean, editorial-style website combining a real estate listing portal with a property discovery blog."
+  },
+  "development_instructions": {
+    "mode": "Build a complete responsive full-stack web application, not just a static landing page.",
+    "requirements": [
+      "Create functional frontend, backend architecture, database models, authentication, admin dashboard and realtor dashboard.",
+      "Use reusable components and a scalable architecture.",
+      "Use secure environment variables for all API keys and credentials.",
+      "Do not expose private information in frontend source code.",
+      "Create sample listings for demonstration.",
+      "All important buttons, forms, filters and dashboard functions must work.",
+      "Provide proper loading, empty, success and error states.",
+      "If an external integration is not configured, provide a clearly labelled configuration screen and demo mode instead of pretending it works.",
+      "Keep the application ready for future expansion across India."
+    ]
+  },
+  "branding": {
+    "brand_name": "AgentsAdda",
+    "logo_direction": "Modern minimal typographic logo with a subtle property or connection symbol.",
+    "theme": "Light",
+    "colors": {
+      "background": "#FFFFFF",
+      "secondary_background": "#F7F8FA",
+      "primary": "#263B59",
+      "secondary": "#8295A9",
+      "accent": "#C8A96B",
+      "text": "#252B33",
+      "muted_text": "#78818C",
+      "border": "#E8EBEF",
+      "success": "#26845B",
+      "warning": "#D99A37"
+    },
+    "typography": {
+      "primary_font": "Poppins",
+      "body_font": "Poppins",
+      "headings": "Poppins SemiBold"
+    },
+    "ui_rules": [
+      "Use generous white space.",
+      "Avoid unnecessary animations.",
+      "Avoid dark backgrounds.",
+      "Use subtle shadows and thin borders.",
+      "Use premium editorial-style layouts.",
+      "No cluttered property cards.",
+      "No public mobile numbers anywhere on the website.",
+      "No developer branding or project brand names on public listing pages.",
+      "Ensure excellent mobile responsiveness."
+    ]
+  },
+  "public_website": {
+    "header": {
+      "logo": "AgentsAdda",
+      "navigation": [
+        "Home",
+        "Explore Properties",
+        "Property Categories",
+        "Cities",
+        "Property Insights",
+        "About Us",
+        "Login / Register"
+      ],
+      "sticky": true,
+      "mobile_menu": true
+    },
+    "homepage": {
+      "hero_section": {
+        "headline": "Find Your Next Property. Connect With The Right Realtor.",
+        "subheadline": "Explore residential and commercial opportunities across India.",
+        "search_fields": [
+          "City",
+          "Property Category",
+          "Configuration",
+          "Budget Range"
+        ],
+        "cta": "Explore Properties"
+      },
+      "featured_categories": [
+        "Plots",
+        "Apartments",
+        "Duplex",
+        "Penthouse",
+        "Villas",
+        "Bungalows",
+        "Row Houses",
+        "Office Space",
+        "Shops",
+        "Showrooms",
+        "Commercial Properties",
+        "Industrial Properties",
+        "Warehouses",
+        "Agricultural Land",
+        "Other Properties"
+      ],
+      "featured_cities": "Display cities dynamically based on approved published inventory.",
+      "latest_listings": "Display the latest approved property listings in an editorial layout.",
+      "property_insights": "Display property-related articles, location guides and real estate information.",
+      "advertisement_slots": "Display admin-managed promotional image banners.",
+      "service_links": [
+        "Interior Design",
+        "Modular Kitchen",
+        "Furniture Solutions"
+      ]
+    },
+    "listing_visibility": {
+      "public_access": {
+        "visible_fields": [
+          "Listing Title",
+          "City Name",
+          "Property Category"
+        ],
+        "hidden_fields": [
+          "Developer Name",
+          "Original Project Name",
+          "Complete Project Description",
+          "Configurations",
+          "Carpet Area",
+          "Price",
+          "Amenities",
+          "Possession",
+          "Loan Percentage",
+          "Project Images",
+          "Project Video",
+          "Location Details",
+          "Realtor Details",
+          "Contact Details"
+        ],
+        "message": "Login to discover complete property information.",
+        "login_cta": "Unlock Property Details"
+      },
+      "authenticated_access": {
+        "require_verified_mobile_otp": true,
+        "display_complete_listing": true,
+        "display_project_video": true,
+        "display_top_amenities": true,
+        "display_property_description": true,
+        "display_nearby_location_categories": true,
+        "display_site_visit_form": true,
+        "display_realtor_contact_options": false
+      },
+      "security": "Never send hidden project data to an unauthenticated browser. Enforce access permissions on the backend, not only through frontend visibility controls."
+    }
+  },
+  "property_listing_design": {
+    "layout": "Editorial blog-style property detail page with a clean listing presentation.",
+    "listing_card": {
+      "image_count": 1,
+      "fields": [
+        "Single Main Property Image",
+        "Listing Title",
+        "City",
+        "Property Category",
+        "Login to View Details"
+      ]
+    },
+    "full_listing_page": {
+      "section_1": {
+        "name": "Property Introduction",
+        "fields": [
+          "Listing Title",
+          "One Main Image",
+          "City",
+          "Property Category"
+        ]
+      },
+      "section_2": {
+        "name": "Configurations and Carpet Area",
+        "dynamic_configuration": true,
+        "examples": [
+          {
+            "configuration": "1 BHK",
+            "carpet_area": "450 Sq. Ft."
+          },
+          {
+            "configuration": "2 BHK",
+            "carpet_area": "650 Sq. Ft."
+          },
+          {
+            "configuration": "3 BHK",
+            "carpet_area": "950 Sq. Ft."
+          }
+        ],
+        "fields": [
+          "Configuration",
+          "Carpet Area",
+          "Starting Price",
+          "Maximum Price",
+          "Unit Availability"
+        ],
+        "allow_multiple_configurations": true
+      },
+      "section_3": {
+        "name": "Property Highlights",
+        "fields": [
+          "Balcony",
+          "Bedrooms",
+          "Bathrooms",
+          "Possession Date",
+          "Loan Eligibility Percentage",
+          "Floor Information",
+          "Parking Availability"
+        ],
+        "allow_dynamic_fields": true
+      },
+      "section_4": {
+        "name": "Top Features and Amenities",
+        "description": "Display only five amenities selected and star-marked by the realtor.",
+        "selection_rule": "Realtor can add multiple amenities but must mark their five most important amenities with a star.",
+        "admin_can_override": true,
+        "display_limit": 5,
+        "amenities_master": [
+          "Swimming Pool",
+          "Gymnasium",
+          "Clubhouse",
+          "Garden",
+          "Children Play Area",
+          "Jogging Track",
+          "Indoor Games",
+          "Sports Court",
+          "Security",
+          "CCTV",
+          "Power Backup",
+          "Lift",
+          "Parking",
+          "Rainwater Harvesting",
+          "EV Charging",
+          "Senior Citizen Area",
+          "Yoga Area",
+          "Multipurpose Hall",
+          "Fire Safety",
+          "Library",
+          "Other"
+        ]
+      },
+      "section_5": {
+        "name": "Project Description",
+        "description": "Automatically generate a professional, brand-neutral project description using the information entered by the realtor.",
+        "auto_generation": true,
+        "manual_editing": true,
+        "draft_before_publication": true,
+        "regenerate_option": true,
+        "brand_name_detection": {
+          "enabled": true,
+          "check_fields": [
+            "Listing Title",
+            "Project Description",
+            "Amenities",
+            "Highlights",
+            "SEO Title",
+            "SEO Description",
+            "Image Text",
+            "Video Title"
+          ],
+          "action": "If a developer name, branded project name or identifiable project brand is detected, display an alert popup.",
+          "popup_message": "Please avoid mentioning developer names or original project names. AgentsAdda uses brand-neutral property listings.",
+          "allow_admin_override": true,
+          "review_required_for_suspicious_content": true
+        }
+      },
+      "section_6": {
+        "name": "Nearby Places and Location Advantages",
+        "auto_generation": true,
+        "generation_source": "Use project address or coordinates with a configured Places API.",
+        "categories": [
+          "Hospitals",
+          "Schools",
+          "Colleges",
+          "Temples",
+          "Banks",
+          "Markets",
+          "Shopping Malls",
+          "Railway Stations",
+          "Metro Stations",
+          "Bus Stops",
+          "Highways",
+          "Restaurants"
+        ],
+        "display_rules": [
+          "Display nearby location categories and useful distances.",
+          "Do not show business names.",
+          "Do not show developer or branded project names.",
+          "Do not expose Google Maps source links.",
+          "Do not expose the original project URL.",
+          "Use generic descriptions such as Nearby Hospital or Shopping Centre.",
+          "Allow admin and realtor to review generated information."
+        ],
+        "api_configuration": "Google Places API or another configurable location service."
+      },
+      "section_7": {
+        "name": "Property Video",
+        "fields": [
+          "Video URL",
+          "Video Platform",
+          "Optional Video Thumbnail"
+        ],
+        "supported_platforms": [
+          "YouTube",
+          "Vimeo",
+          "Direct Video URL"
+        ],
+        "visibility": "Verified login only",
+        "hide_original_video_title_if_brand_detected": true
+      },
+      "section_8": {
+        "name": "Request a Site Visit",
+        "fields": [
+          "Name",
+          "Mobile Number",
+          "Email Address (Optional)",
+          "Preferred Site Visit Date",
+          "Remark / Message",
+          "Submit Request"
+        ],
+        "validation": {
+          "name": "Required",
+          "mobile": "Required, valid Indian mobile number",
+          "email": "Optional, validate if provided",
+          "date": "Required, must be a valid future date",
+          "otp": "Required, mobile number must be verified"
+        },
+        "otp_flow": [
+          "User enters mobile number.",
+          "System sends OTP.",
+          "User verifies OTP.",
+          "User completes the site visit form.",
+          "System validates and submits the request.",
+          "System saves the lead in the database.",
+          "System emails the admin and allotted realtor using their registered email addresses.",
+          "Show successful submission confirmation.",
+          "Open WhatsApp with a prefilled site visit enquiry message using the assigned realtor's privately configured WhatsApp number."
+        ],
+        "whatsapp": {
+          "enabled": true,
+          "number_source": "Private realtor profile configuration",
+          "public_number_display": false,
+          "message_template": "Hello, I have submitted a site visit request through AgentsAdda. I would like to discuss this property."
+        },
+        "email_notifications": {
+          "admin_email": "Use configured admin email.",
+          "realtor_email": "Use assigned realtor profile email.",
+          "include": [
+            "Client Name",
+            "Verified Mobile Number",
+            "Email",
+            "Property Listing Reference",
+            "Requested Site Visit Date",
+            "Client Remark",
+            "Submission Date and Time"
+          ]
+        }
+      }
+    }
+  },
+  "authentication": {
+    "login_method": "Mobile OTP",
+    "registration": [
+      "Client Registration",
+      "Realtor Registration"
+    ],
+    "client_login": {
+      "fields": [
+        "Mobile Number",
+        "OTP"
+      ],
+      "allow_google_login_later": true,
+      "verified_mobile_required": true
+    },
+    "otp_configuration": {
+      "admin_controlled": true,
+      "provider_options": [
+        "SMS OTP Gateway",
+        "WhatsApp OTP Gateway",
+        "Future Provider Integration"
+      ],
+      "settings": [
+        "Provider Selection",
+        "API Credentials",
+        "Sender ID",
+        "OTP Length",
+        "OTP Expiry",
+        "Resend Timer",
+        "Maximum Attempts",
+        "Daily OTP Limit",
+        "Rate Limiting",
+        "Enable or Disable OTP"
+      ],
+      "security": [
+        "Hash OTP before database storage.",
+        "Set OTP expiry.",
+        "Limit repeated requests.",
+        "Prevent brute-force attempts.",
+        "Never expose OTP in frontend or production logs.",
+        "Use server-side OTP verification."
+      ],
+      "default_mode": "Demo OTP only during development; production authentication must use a configured provider."
+    }
+  },
+  "realtor_registration": {
+    "availability": "Open to real estate agents and brokers across India.",
+    "registration_fields": [
+      "Full Name",
+      "Business Name (Private Profile Field)",
+      "Email Address",
+      "Mobile Number",
+      "WhatsApp Number",
+      "City",
+      "State",
+      "Operating Areas",
+      "RERA Registration Number (where applicable)",
+      "RERA Certificate Upload (Optional)",
+      "Profile Photo",
+      "Office Address",
+      "Years of Experience",
+      "Short Introduction",
+      "Password Creation or OTP Login"
+    ],
+    "city_selection": {
+      "source": "Admin-controlled open city master",
+      "only_show_open_cities": true,
+      "hide_closed_cities": true,
+      "allow_multiple_cities": true,
+      "allow_admin_to_open_or_close_city": true,
+      "allow_state_and_city_management": true
+    },
+    "approval_workflow": [
+      "Realtor submits registration.",
+      "Account status becomes Pending Approval.",
+      "Admin receives notification.",
+      "Admin reviews documents and profile.",
+      "Admin approves, rejects or requests corrections.",
+      "Approved realtor receives account access.",
+      "Only approved realtors can submit listings."
+    ],
+    "statuses": [
+      "Pending",
+      "Approved",
+      "Rejected",
+      "Suspended",
+      "Inactive"
+    ]
+  },
+  "realtor_dashboard": {
+    "dashboard_menu": [
+      "Overview",
+      "My Profile",
+      "My Listings",
+      "Add New Listing",
+      "Pending Approvals",
+      "Published Listings",
+      "Rejected Listings",
+      "Client Enquiries",
+      "Site Visit Requests",
+      "Lead History",
+      "Service Links",
+      "Account Settings"
+    ],
+    "listing_permissions": [
+      "Create property listing.",
+      "Edit own draft listings.",
+      "Submit listing for approval.",
+      "View listing approval status.",
+      "Edit listings when admin permits.",
+      "Add property video links.",
+      "Upload property images.",
+      "Add multiple configurations.",
+      "Add and star-mark top five amenities.",
+      "Generate and edit project description.",
+      "Add location details.",
+      "View leads assigned to their listings."
+    ],
+    "listing_statuses": [
+      "Draft",
+      "Submitted",
+      "Under Review",
+      "Approved",
+      "Published",
+      "Changes Requested",
+      "Rejected",
+      "Suspended"
+    ],
+    "lead_management": {
+      "fields": [
+        "Lead Name",
+        "Mobile",
+        "Email",
+        "Property",
+        "Visit Date",
+        "Remark",
+        "Lead Status",
+        "Date Received"
+      ],
+      "statuses": [
+        "New",
+        "Contacted",
+        "Visit Scheduled",
+        "Visit Completed",
+        "Interested",
+        "Converted",
+        "Not Interested",
+        "Closed"
+      ]
+    }
+  },
+  "listing_submission_form": {
+    "steps": [
+      {
+        "step": 1,
+        "title": "Basic Information",
+        "fields": [
+          "Listing Title",
+          "City",
+          "Area",
+          "Property Category",
+          "Property Type",
+          "Property Address",
+          "Map Coordinates"
+        ]
+      },
+      {
+        "step": 2,
+        "title": "Configurations and Pricing",
+        "fields": [
+          "Configuration",
+          "Carpet Area",
+          "Price",
+          "Price Range",
+          "Available Units",
+          "Loan Eligibility Percentage",
+          "Booking Amount"
+        ],
+        "multiple_entries": true
+      },
+      {
+        "step": 3,
+        "title": "Highlights",
+        "fields": [
+          "Bedrooms",
+          "Bathrooms",
+          "Balconies",
+          "Possession",
+          "Parking",
+          "Floor Information",
+          "Construction Status"
+        ]
+      },
+      {
+        "step": 4,
+        "title": "Amenities",
+        "fields": [
+          "Select Amenities",
+          "Star Mark Top Five Amenities"
+        ]
+      },
+      {
+        "step": 5,
+        "title": "Description",
+        "fields": [
+          "Auto Generate Description",
+          "Edit Description",
+          "Brand Name Validation"
+        ]
+      },
+      {
+        "step": 6,
+        "title": "Location Advantages",
+        "fields": [
+          "Project Location",
+          "Auto Generate Nearby Places",
+          "Review Generated Results"
+        ]
+      },
+      {
+        "step": 7,
+        "title": "Media",
+        "fields": [
+          "Upload One Main Listing Image",
+          "Additional Gallery Images (Private Details Page)",
+          "Video URL",
+          "Video Thumbnail"
+        ]
+      },
+      {
+        "step": 8,
+        "title": "Review and Submit",
+        "fields": [
+          "Preview Listing",
+          "Save Draft",
+          "Submit for Admin Approval"
+        ]
+      }
+    ],
+    "validation": [
+      "Listing title must not reveal the original developer or branded project name.",
+      "City must be selected from the approved city master.",
+      "Main image is mandatory.",
+      "At least one configuration is required where applicable.",
+      "Exactly five featured amenities should be selected if amenities are available.",
+      "Project description must pass brand-name validation.",
+      "Video link is optional.",
+      "Original developer name and project name should be stored only in private admin fields when required for internal identification."
+    ]
+  },
+  "admin_panel": {
+    "access": "Super Admin authentication with strong security.",
+    "dashboard_overview": [
+      "Total Realtors",
+      "Pending Realtor Approvals",
+      "Approved Realtors",
+      "Total Listings",
+      "Pending Listing Approvals",
+      "Published Listings",
+      "Rejected Listings",
+      "Total Client Leads",
+      "Site Visit Requests",
+      "Active Cities",
+      "Advertisement Performance"
+    ],
+    "modules": {
+      "realtor_management": [
+        "View All Realtors",
+        "Approve Realtor",
+        "Reject Realtor",
+        "Suspend Realtor",
+        "Edit Realtor Profile",
+        "View Documents",
+        "Assign Cities",
+        "Search and Filter Realtors",
+        "View Realtor Listing History",
+        "View Realtor Lead History"
+      ],
+      "listing_management": [
+        "View All Listings",
+        "Approve Listing",
+        "Reject Listing",
+        "Request Changes",
+        "Edit Listing",
+        "Publish Listing",
+        "Unpublish Listing",
+        "Delete Listing",
+        "Suspend Listing",
+        "Assign or Reassign Realtor",
+        "View Original Project Details Privately",
+        "Brand Name Detection Review"
+      ],
+      "city_management": {
+        "functions": [
+          "Add State",
+          "Add City",
+          "Edit City",
+          "Open City for Realtor Registration",
+          "Close City for Realtor Registration",
+          "Open or Close Listing Submission",
+          "Set City Priority",
+          "Manage City SEO Pages",
+          "View City-wise Listings"
+        ],
+        "important_rule": "Only cities explicitly opened by admin should appear during realtor registration."
+      },
+      "category_management": [
+        "Add Category",
+        "Edit Category",
+        "Delete Category",
+        "Manage Subcategories",
+        "Set Category Order",
+        "Enable or Disable Category"
+      ],
+      "amenities_management": [
+        "Add Amenities",
+        "Edit Amenities",
+        "Delete Amenities",
+        "Set Icons",
+        "Enable or Disable Amenities"
+      ],
+      "profile_management": [
+        "Admin Profile",
+        "Realtor Profiles",
+        "Broker Profiles",
+        "Client Profiles",
+        "Edit Profile Information",
+        "Profile Approval",
+        "Account Status"
+      ],
+      "lead_management": [
+        "All Enquiries",
+        "Site Visit Requests",
+        "Assign Leads",
+        "Reassign Leads",
+        "Lead Status",
+        "Export Leads",
+        "Email Notification History"
+      ],
+      "site_settings": [
+        "Website Name",
+        "Logo",
+        "Favicon",
+        "Tagline",
+        "Theme Settings",
+        "Header Settings",
+        "Footer Settings",
+        "Social Media Links",
+        "Admin Email",
+        "Default Country",
+        "Default Currency",
+        "Timezone",
+        "Maintenance Mode"
+      ],
+      "seo_management": [
+        "Global Meta Title",
+        "Global Meta Description",
+        "Canonical URLs",
+        "Robots.txt",
+        "XML Sitemap",
+        "Open Graph Settings",
+        "Schema Markup",
+        "City SEO Pages",
+        "Category SEO Pages",
+        "Blog SEO",
+        "Image Alt Text",
+        "Noindex Controls"
+      ],
+      "otp_management": [
+        "SMS Provider",
+        "WhatsApp Provider",
+        "API Credentials",
+        "OTP Expiry",
+        "Resend Limits",
+        "Verification Logs",
+        "Usage Statistics",
+        "Enable or Disable Provider"
+      ],
+      "password_and_security": [
+        "Admin Password Change",
+        "Realtor Password Reset",
+        "Client Session Management",
+        "Two-Factor Authentication for Admin",
+        "Login History",
+        "Failed Login Attempts",
+        "Password Reset Requests",
+        "Role-Based Access Control",
+        "Audit Logs"
+      ],
+      "credential_management": {
+        "name": "Secure Credential Vault",
+        "fields": [
+          "Service Name",
+          "Username",
+          "API Key or Credential",
+          "Provider",
+          "Notes"
+        ],
+        "security": [
+          "Encrypt sensitive credentials.",
+          "Restrict access to authorized administrators.",
+          "Never store plaintext passwords.",
+          "Never display complete API secrets after saving."
+        ]
+      },
+      "advertisement_management": [
+        "Add Advertisement Image",
+        "Upload Image",
+        "Advertisement Title",
+        "Landing Page URL",
+        "Alternative Text",
+        "Advertisement Position",
+        "Start Date",
+        "End Date",
+        "Active or Inactive",
+        "Display Priority",
+        "Click Tracking",
+        "Impression Tracking"
+      ],
+      "service_link_management": [
+        "Interior Design Website URL",
+        "Furniture Website URL",
+        "Modular Kitchen Website URL",
+        "Custom External Links",
+        "Link Title",
+        "Link Description",
+        "Link Icon",
+        "Enable or Disable",
+        "Display Order"
+      ],
+      "blog_management": [
+        "Create Article",
+        "Edit Article",
+        "Delete Article",
+        "Categories",
+        "Featured Image",
+        "SEO Settings",
+        "Draft",
+        "Publish",
+        "Schedule Publication"
+      ],
+      "system_management": [
+        "Database Backup",
+        "System Logs",
+        "API Integration Settings",
+        "Email Configuration",
+        "Storage Management",
+        "Error Logs",
+        "Data Export",
+        "Privacy Settings",
+        "Terms and Conditions",
+        "Privacy Policy",
+        "Cookie Policy"
+      ]
+    }
+  },
+  "advertisement_system": {
+    "purpose": "Reserve promotional spaces for manually uploaded advertisements now and Google AdSense integration in the future.",
+    "positions": [
+      {
+        "name": "Homepage Leaderboard",
+        "desktop_size": "970 x 250 px",
+        "mobile_size": "320 x 100 px"
+      },
+      {
+        "name": "Listing Page Banner",
+        "desktop_size": "728 x 90 px",
+        "mobile_size": "320 x 100 px"
+      },
+      {
+        "name": "Sidebar Advertisement",
+        "desktop_size": "300 x 250 px",
+        "mobile_size": "300 x 250 px"
+      },
+      {
+        "name": "In-Article Advertisement",
+        "desktop_size": "336 x 280 px",
+        "mobile_size": "300 x 250 px"
+      },
+      {
+        "name": "Footer Advertisement",
+        "desktop_size": "970 x 90 px",
+        "mobile_size": "320 x 100 px"
+      }
+    ],
+    "admin_upload": {
+      "image_formats": [
+        "JPG",
+        "PNG",
+        "WEBP"
+      ],
+      "fields": [
+        "Advertisement Image",
+        "External Landing URL",
+        "Alt Text",
+        "Position",
+        "Start Date",
+        "End Date",
+        "Status"
+      ],
+      "open_external_links_in_new_tab": true,
+      "label_advertisements": true
+    },
+    "future_adsense": {
+      "integration_ready": true,
+      "reserve_ad_container": true,
+      "avoid_layout_shifts": true,
+      "never_click_or_manipulate_ads": true
+    }
+  },
+  "services_after_login": {
+    "section_title": "More Services for Your Property",
+    "services": [
+      {
+        "name": "Interior Design",
+        "description": "Interior planning and execution solutions.",
+        "url": "ADMIN_CONFIGURABLE_INTERIOR_URL"
+      },
+      {
+        "name": "Modular Kitchen",
+        "description": "Modern modular kitchen solutions.",
+        "url": "ADMIN_CONFIGURABLE_KITCHEN_URL"
+      },
+      {
+        "name": "Furniture",
+        "description": "Furniture and home furnishing solutions.",
+        "url": "ADMIN_CONFIGURABLE_FURNITURE_URL"
+      }
+    ],
+    "visibility": "Logged-in users only",
+    "admin_can_add_more_links": true,
+    "open_external_links_in_new_tab": true
+  },
+  "footer": {
+    "columns": [
+      {
+        "title": "Explore",
+        "links": [
+          "All Properties",
+          "Plots",
+          "Apartments",
+          "Villas",
+          "Commercial Properties",
+          "Browse Cities"
+        ]
+      },
+      {
+        "title": "For Realtors",
+        "links": [
+          "Register as Realtor",
+          "Realtor Login",
+          "Submit a Listing",
+          "Realtor Guidelines"
+        ]
+      },
+      {
+        "title": "Services",
+        "links": [
+          "Interior Design",
+          "Modular Kitchen",
+          "Furniture Solutions"
+        ]
+      },
+      {
+        "title": "Information",
+        "links": [
+          "About AgentsAdda",
+          "Contact Us",
+          "Property Insights",
+          "FAQs",
+          "Privacy Policy",
+          "Terms and Conditions",
+          "Disclaimer",
+          "Cookie Policy",
+          "Grievance Policy"
+        ]
+      }
+    ],
+    "bottom_bar": [
+      "Copyright",
+      "All Rights Reserved",
+      "Privacy Policy",
+      "Terms and Conditions"
+    ],
+    "rules": [
+      "Do not display any mobile number.",
+      "Do not display realtor personal contact details.",
+      "All footer links should be configurable through admin.",
+      "Do not show dummy social media links."
+    ]
+  },
+  "blog_and_content": {
+    "style": "Editorial magazine layout.",
+    "categories": [
+      "Real Estate News",
+      "City Guides",
+      "Buying Guides",
+      "Investment Insights",
+      "Home Buying Tips",
+      "Property Market Updates",
+      "Home Interior Ideas"
+    ],
+    "article_fields": [
+      "Title",
+      "Featured Image",
+      "Short Summary",
+      "Article Content",
+      "Author",
+      "Category",
+      "Publication Date",
+      "SEO Title",
+      "SEO Description",
+      "Related Listings"
+    ]
+  },
+  "database_architecture": {
+    "recommended": "Use a secure relational database such as PostgreSQL with Supabase or an equivalent managed backend.",
+    "tables": [
+      "users",
+      "client_profiles",
+      "realtor_profiles",
+      "broker_profiles",
+      "states",
+      "cities",
+      "city_registration_settings",
+      "property_categories",
+      "listings",
+      "listing_configurations",
+      "listing_amenities",
+      "amenities_master",
+      "listing_media",
+      "listing_nearby_places",
+      "listing_approvals",
+      "leads",
+      "site_visits",
+      "otp_verifications",
+      "email_notifications",
+      "advertisements",
+      "blog_posts",
+      "service_links",
+      "site_settings",
+      "api_credentials",
+      "admin_roles",
+      "audit_logs"
+    ],
+    "important_relations": [
+      "Every listing must have an assigned realtor ID.",
+      "Every lead must reference its listing and assigned realtor.",
+      "Every listing must have a city ID.",
+      "Every listing approval must record the admin ID.",
+      "Every realtor must have an approval status.",
+      "Every city must have separate registration and listing submission availability settings."
+    ]
+  },
+  "user_roles_and_permissions": {
+    "roles": [
+      {
+        "role": "Super Admin",
+        "permissions": "Full control over the entire platform."
+      },
+      {
+        "role": "Admin",
+        "permissions": "Manage approved modules, listings, realtors, leads and content."
+      },
+      {
+        "role": "Realtor",
+        "permissions": "Manage own profile, submit listings and access assigned leads."
+      },
+      {
+        "role": "Client",
+        "permissions": "Access complete listing details after verified OTP login and submit enquiries."
+      }
+    ],
+    "enforcement": "Use server-side role-based access control and database-level row security. Realtors must never access another realtor's private leads or unpublished listings."
+  },
+  "technical_requirements": {
+    "frontend": "Modern React or Next.js application with TypeScript.",
+    "styling": "Responsive CSS or Tailwind CSS.",
+    "backend": "Secure server-side API and authentication.",
+    "database": "PostgreSQL or Supabase.",
+    "storage": "Secure image and video thumbnail storage.",
+    "email": "Configurable transactional email service.",
+    "otp": "Configurable Indian SMS OTP provider with optional WhatsApp OTP integration.",
+    "maps": "Configurable Google Maps and Places API.",
+    "seo": "Server-rendered or statically generated public listing title and city pages.",
+    "performance": [
+      "Optimize images using WebP and responsive image sizes.",
+      "Lazy-load below-the-fold images.",
+      "Use pagination.",
+      "Add database indexes.",
+      "Use caching for public content.",
+      "Keep mobile loading fast.",
+      "Prevent cumulative layout shifts.",
+      "Use accessible forms and navigation."
+    ],
+    "security": [
+      "HTTPS only.",
+      "Secure password hashing.",
+      "OTP rate limiting.",
+      "CSRF protection where applicable.",
+      "Input validation and sanitization.",
+      "SQL injection protection.",
+      "XSS protection.",
+      "Secure session cookies.",
+      "API authorization checks.",
+      "Admin audit logs.",
+      "Protect original developer and project information.",
+      "Do not expose private listing data through APIs, page source, metadata or network responses.",
+      "Do not expose realtor contact details publicly."
+    ]
+  },
+  "important_business_rules": [
+    "The primary purpose is to protect realtor investment in property marketing and client acquisition.",
+    "Public visitors must not be able to identify original developer brands or project names from listing content.",
+    "Public listing pages must reveal only the listing title, city and category.",
+    "Complete property information must be protected by verified OTP authentication.",
+    "Every listing must be associated with an approved realtor.",
+    "Every realtor registration must be approved by admin.",
+    "Realtor registration must show only admin-opened cities.",
+    "Listing publication requires admin approval.",
+    "All public descriptions must be brand-neutral.",
+    "Top five amenities must be selected using the star feature.",
+    "Nearby places should be automatically generated and presented without exposing business names.",
+    "Site visit requests must be OTP verified.",
+    "Enquiry notifications must reach both admin and assigned realtor.",
+    "No public mobile number should appear anywhere on the website.",
+    "Interior, furniture and kitchen links should be visible after login.",
+    "Admin must have full control over advertisements, cities, categories, SEO, service links and platform settings."
+  ],
+  "legal_and_compliance": {
+    "requirements": [
+      "Create Privacy Policy, Terms and Conditions, Cookie Policy and Disclaimer pages.",
+      "Include consent for personal data collection and communications.",
+      "Implement data access and deletion request workflows.",
+      "Store personal data securely.",
+      "Provide appropriate RERA-related fields and disclaimers where applicable.",
+      "Do not claim RERA approval unless verified.",
+      "Do not publish misleading property prices, loan claims or possession information.",
+      "Comply with applicable Indian data protection and messaging regulations."
+    ]
+  },
+  "development_phases": {
+    "phase_1": [
+      "Build complete visual website.",
+      "Build homepage and editorial listing cards.",
+      "Build category and city browsing.",
+      "Build OTP login interface.",
+      "Build authenticated property detail pages.",
+      "Build realtor registration.",
+      "Build realtor dashboard.",
+      "Build listing submission workflow.",
+      "Build admin dashboard.",
+      "Build listing approval workflow.",
+      "Build city management.",
+      "Build lead and site visit forms.",
+      "Build advertisement management.",
+      "Build footer and SEO settings."
+    ],
+    "phase_2": [
+      "Configure production SMS OTP.",
+      "Configure email notifications.",
+      "Configure Google Places API.",
+      "Configure WhatsApp enquiry flow.",
+      "Connect Interior, Furniture and Modular Kitchen websites.",
+      "Enable advanced reporting."
+    ],
+    "phase_3": [
+      "Google AdSense integration.",
+      "Advanced analytics.",
+      "Realtor performance reports.",
+      "City-wise property market insights.",
+      "Advanced lead tracking.",
+      "Future mobile application."
+    ]
+  },
+  "final_build_instruction": {
+    "priority": "Build Phase 1 as a functional, integrated application with all major screens and workflows.",
+    "design_priority": "The listing presentation is the most important design element. It must look like a premium property editorial or real estate magazine, not a conventional property portal.",
+    "admin_priority": "Admin must be able to manage cities, realtor approvals, listing approvals, advertisements, site content, SEO and OTP settings without editing code.",
+    "demo_data": "Create realistic Indian real estate sample data without using real developer brands or actual project names.",
+    "deliverables": [
+      "Complete responsive website",
+      "Homepage",
+      "Property category pages",
+      "Property detail page",
+      "OTP authentication",
+      "Realtor registration",
+      "Realtor dashboard",
+      "Listing management",
+      "Admin dashboard",
+      "Lead management",
+      "Advertisement management",
+      "Blog management",
+      "Site settings",
+      "Database schema",
+      "Backend APIs",
+      "Deployment instructions"
+    ],
+    "testing": [
+      "Test unauthenticated property access.",
+      "Test OTP verification.",
+      "Test that hidden listing data is not returned to logged-out users.",
+      "Test realtor registration city restrictions.",
+      "Test realtor approval.",
+      "Test listing submission and admin approval.",
+      "Test brand-name detection.",
+      "Test top five amenities.",
+      "Test site visit form and notifications.",
+      "Test lead privacy between realtors.",
+      "Test mobile and desktop layouts."
+    ],
+    "instruction": "Do not stop after generating the homepage. Build the complete application structure, all dashboards, database integration and workflows. If credentials or external services are missing, create the integration configuration screens and clearly identify what needs to be connected before production deployment."
+  }
+}

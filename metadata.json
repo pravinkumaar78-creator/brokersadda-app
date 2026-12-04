@@ -1,0 +1,6 @@
+{
+  "name": "AgentsAdda",
+  "description": "Discover Properties. Connect with Realtors. Pan-India brand-neutral real estate discovery, realtor networking, and verified lead platform.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
