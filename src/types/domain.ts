@@ -11,17 +11,94 @@ export type ListingStatus =
   | 'Published'
   | 'Changes Requested'
   | 'Rejected'
-  | 'Suspended';
+  | 'Suspended'
+  | 'Archived'
+  | 'Deleted';
+
+export type ListingTransactionType = 'Primary' | 'Resale' | 'Rental';
+
+export type ListingApprovalAction =
+  | 'Submitted'
+  | 'Resubmitted'
+  | 'Approved'
+  | 'Published Live'
+  | 'Rejected'
+  | 'Changes Requested'
+  | 'Returned to Realtor'
+  | 'Archived'
+  | 'Re-Review Triggered';
+
+export interface ListingApprovalHistoryEntry {
+  id: string;
+  action: ListingApprovalAction;
+  fromStatus?: ListingStatus;
+  toStatus: ListingStatus;
+  actorId: string;
+  actorName: string;
+  actorRole: UserRole;
+  remarks?: string;
+  createdAt: string;
+}
+
+export interface ResaleRentalPricing {
+  sellingPriceInr?: number;
+  monthlyRentInr?: number;
+  securityDepositInr?: number;
+  maintenanceChargesInr?: number;
+  furnishingStatus?: 'Unfurnished' | 'Semi-Furnished' | 'Fully Furnished';
+  availableFrom?: string;
+  ownershipType?: string;
+}
+
+export interface PlatformNotificationItem {
+  id: string;
+  recipientRole: 'admin' | 'realtor';
+  recipientRealtorId?: string;
+  listingId?: string;
+  listingTitle?: string;
+  listingType?: ListingTransactionType;
+  title: string;
+  message: string;
+  read: boolean;
+  createdAt: string;
+}
+
+export interface RealtorInventorySummary {
+  used: number;
+  limit: number;
+  remaining: number;
+  resaleCount: number;
+  rentalCount: number;
+}
 
 export type LeadStatus =
   | 'New'
   | 'Contacted'
+  | 'Follow-up'
+  | 'Interested'
+  | 'Site Visit Scheduled'
+  | 'Negotiation'
+  | 'Converted'
+  | 'Lost'
   | 'Visit Scheduled'
   | 'Visit Completed'
-  | 'Interested'
-  | 'Converted'
   | 'Not Interested'
   | 'Closed';
+
+export type LeadSource =
+  | 'Website Enquiry'
+  | 'Property Details Enquiry'
+  | 'WhatsApp'
+  | 'Phone Call'
+  | 'Google Ads'
+  | 'Facebook'
+  | 'Instagram'
+  | 'Realtor'
+  | 'Other';
+
+export type ClientStatus = 'Active' | 'Blocked' | 'Deactivated';
+
+export type SiteVisitStatus = 'Requested' | 'Confirmed' | 'Rescheduled' | 'Completed' | 'Cancelled';
 
 export interface StateItem {
   id: string;
@@ -60,11 +137,14 @@ export interface SubLocationItem {
   active: boolean;
 }
 
+export type SketchStyle = 'pencil_sketch' | 'line_drawing' | 'blueprint';
+
 export interface PropertySketchItem {
   id: string;
   sourceImageUrl: string;
   sketchUrl: string;
   status: 'Pending' | 'Approved' | 'Rejected';
+  style?: SketchStyle;
   modelUsed: string;
   createdAt: string;
   approvedAt?: string;
@@ -79,6 +159,7 @@ export interface CategoryItem {
   enabled: boolean;
   seoTitle?: string;
   seoDescription?: string;
+  publishedCount?: number;
 }
 
 export interface AmenityItem {
@@ -175,6 +256,14 @@ export interface ListingPublicSummary {
   categoryName: string;
   mainImage: string;
   status: ListingStatus;
+  listingType?: ListingTransactionType;
+  resaleRentalPricing?: ResaleRentalPricing;
+  submittedAt?: string;
+  approvedAt?: string;
+  approvedBy?: string;
+  lastRejectionReason?: string;
+  lastCorrectionNote?: string;
+  approvalHistory?: ListingApprovalHistoryEntry[];
   publishedAt?: string;
   isLocked: boolean;
   featured?: boolean;
@@ -185,6 +274,30 @@ export interface ListingPublicSummary {
   /** Stored map coordinates for interactive Map View plotting (omitted if listing has no stored coordinates) */
   latitude?: number;
   longitude?: number;
+}
+
+export interface UnitPlanItem {
+  id: string;
+  configuration: string;
+  imageUrl: string;
+  carpetArea?: string;
+}
+
+export interface UnitPlanPreviewItem {
+  id: string;
+  index: number;
+  configuration: string;
+  carpetArea?: string;
+  previewUrl: string;
+  whatsappRedirectUrl?: string;
+}
+
+export interface UnitPlanWhatsAppAvailability {
+  available: boolean;
+  realtorAssigned: boolean;
+  fallbackMessage?: string;
+  fallbackContactEmail?: string;
+  fallbackContactPhone?: string;
 }
 
 export interface ListingFullDetail extends ListingPublicSummary {
@@ -200,6 +313,9 @@ export interface ListingFullDetail extends ListingPublicSummary {
   nearbyPlaces: NearbyPlaceItem[];
   galleryImages: string[];
   floorPlanImages?: string[];
+  unitPlans?: UnitPlanItem[];
+  unitPlanPreviews?: UnitPlanPreviewItem[];
+  unitPlanWhatsApp?: UnitPlanWhatsAppAvailability;
   propertyDocuments?: PropertyDocumentItem[];
   sketches?: PropertySketchItem[];
   reraVerificationStatus?: string;
@@ -214,6 +330,14 @@ export interface ListingFullDetail extends ListingPublicSummary {
     yearsOfExperience: number;
     reraVerified: boolean;
   };
+  /** Internal moderation & retention metadata (Admin/Realtor only, never sent to public summaries) */
+  isDemo?: boolean;
+  deletedAt?: string;
+  deletedBy?: string;
+  previousStatus?: ListingStatus;
+  purgeAt?: string;
+  archivedAt?: string;
+  statusUpdatedAt?: string;
   // Admin-only & Realtor-own private fields (NEVER sent to clients or public)
   privateAdminData?: {
     originalDeveloperName: string;
@@ -261,23 +385,214 @@ export interface RealtorProfile {
   shortIntroduction: string;
   status: RealtorStatus;
   adminNote?: string;
+  hasPassword?: boolean;
   createdAt: string;
+}
+
+export interface LeadPropertyInterest {
+  listingId: string;
+  listingTitle: string;
+  cityName: string;
+  locality?: string;
+  configuration?: string;
+  budget?: string;
+  source?: LeadSource;
+  enquiryType?: 'Enquiry' | 'Site Visit';
+  preferredVisitDate?: string;
+  remark?: string;
+  enquiredAt: string;
+}
+
+export interface LeadAssignmentEvent {
+  id: string;
+  fromRealtorId?: string;
+  fromRealtorName?: string;
+  toRealtorId: string;
+  toRealtorName: string;
+  assignedBy: string;
+  reason?: string;
+  timestamp: string;
+}
+
+export interface LeadStatusEvent {
+  id: string;
+  fromStatus?: LeadStatus;
+  toStatus: LeadStatus;
+  changedBy: string;
+  note?: string;
+  timestamp: string;
+}
+
+export interface LeadCommunicationEntry {
+  id: string;
+  channel: 'Phone Call' | 'WhatsApp' | 'Email' | 'Site Visit' | 'Website Enquiry' | 'Internal Note';
+  summary: string;
+  outcome?: string;
+  nextFollowUpAt?: string;
+  loggedBy: string;
+  timestamp: string;
 }
 
 export interface LeadRecord {
   id: string;
+  clientId?: string;
   listingId: string;
   listingTitle: string;
   cityName: string;
+  subLocationName?: string;
+  locality?: string;
+  budget?: string;
+  configuration?: string;
+  source?: LeadSource;
+  enquiryDate?: string;
   assignedRealtorId: string;
   assignedRealtorName: string;
   clientName: string;
   verifiedMobile: string;
   email?: string;
+  enquiryType?: 'Enquiry' | 'Site Visit';
   preferredVisitDate: string;
+  preferredVisitTime?: string;
+  visitStatus?: SiteVisitStatus;
+  nextFollowUpAt?: string;
   remark: string;
+  adminNotes?: string;
   status: LeadStatus;
+  realtorNotes?: string;
+  interestedProperties?: LeadPropertyInterest[];
+  assignmentHistory?: LeadAssignmentEvent[];
+  statusHistory?: LeadStatusEvent[];
+  communications?: LeadCommunicationEntry[];
+  duplicateEnquiryCount?: number;
   createdAt: string;
+  updatedAt?: string;
+}
+
+export interface ClientNotificationItem {
+  id: string;
+  clientId: string;
+  type: 'enquiry' | 'realtor' | 'site_visit' | 'property' | 'account';
+  title: string;
+  message: string;
+  listingId?: string;
+  leadId?: string;
+  read: boolean;
+  createdAt: string;
+}
+
+export interface ClientProfile {
+  id: string;
+  name: string;
+  mobile: string;
+  email?: string;
+  mobileVerified: boolean;
+  status: ClientStatus;
+  googleLinked?: boolean;
+  profilePhoto?: string;
+  preferredCityId?: string;
+  preferredCityName?: string;
+  preferredLocalityIds: string[];
+  preferredLocalityNames: string[];
+  preferredPropertyType?: string;
+  budgetRange?: string;
+  preferredConfiguration?: string;
+  savedListingIds: string[];
+  createdAt: string;
+  lastLoginAt: string;
+}
+
+export interface ClientPropertySummary {
+  id: string;
+  slug: string;
+  title: string;
+  cityId: string;
+  cityName: string;
+  stateName: string;
+  subLocationName?: string;
+  area?: string;
+  categoryName: string;
+  propertyType?: string;
+  mainImage: string;
+  status: ListingStatus;
+  availabilityLabel: string;
+  maskedReraNumbers?: string[];
+  viewedAt?: string;
+  // Unlocked comparison details (present when client mobileVerified is true)
+  startingPriceLakhs?: number;
+  maxPriceLakhs?: number;
+  configurations?: ListingConfiguration[];
+  possessionDate?: string;
+  constructionStatus?: string;
+  loanEligibilityPercentage?: number;
+  featuredAmenities?: string[];
+  parkingAvailability?: string;
+}
+
+export interface ClientEnquiryItem extends LeadRecord {
+  listingImage?: string;
+  listingAvailability?: string;
+  realtorCity?: string;
+  realtorExperience?: number;
+  realtorReraVerified?: boolean;
+  whatsappUrl?: string | null;
+}
+
+export interface ContactedRealtorSummary {
+  id: string;
+  fullName: string;
+  operatingCities: string[];
+  yearsOfExperience: number;
+  reraVerified: boolean;
+  enquiriesCount: number;
+  lastContactedAt: string;
+  whatsappUrl: string | null;
+}
+
+export interface ClientProfileCompletion {
+  percentage: number;
+  completedCount: number;
+  totalCount: number;
+  missingFields: string[];
+}
+
+export interface ClientDashboardPayload {
+  profile: ClientProfile;
+  profileCompletion: ClientProfileCompletion;
+  savedProperties: ClientPropertySummary[];
+  recentlyViewed: ClientPropertySummary[];
+  enquiries: ClientEnquiryItem[];
+  siteVisits: ClientEnquiryItem[];
+  contactedRealtors: ContactedRealtorSummary[];
+  notifications: ClientNotificationItem[];
+  unreadNotificationsCount: number;
+}
+
+export interface AdminClientSummary {
+  id: string;
+  name: string;
+  mobile: string;
+  email?: string;
+  mobileVerified: boolean;
+  status: ClientStatus;
+  googleLinked: boolean;
+  profilePhoto?: string;
+  preferredCityName?: string;
+  preferredLocalityNames: string[];
+  preferredPropertyType?: string;
+  budgetRange?: string;
+  savedCount: number;
+  enquiriesCount: number;
+  siteVisitsCount: number;
+  createdAt: string;
+  lastLoginAt: string;
+}
+
+export interface AdminClientDossier {
+  client: ClientProfile;
+  savedProperties: ClientPropertySummary[];
+  enquiries: LeadRecord[];
+  siteVisits: LeadRecord[];
+  notifications: ClientNotificationItem[];
 }
 
 export interface EmailNotificationLog {
@@ -397,6 +712,19 @@ export interface AuditLogEntry {
   timestamp: string;
 }
 
+export interface ContactEnquiryRecord {
+  id: string;
+  fullName: string;
+  mobile: string;
+  email: string;
+  subject: string;
+  message: string;
+  status: 'New' | 'In Progress' | 'Resolved';
+  adminNotes?: string;
+  createdAt: string;
+  updatedAt?: string;
+}
+
 export interface SessionUser {
   id: string;
   role: UserRole;
@@ -404,6 +732,8 @@ export interface SessionUser {
   email?: string;
   mobile?: string;
   mobileVerified: boolean;
+  status?: ClientStatus;
+  profilePhoto?: string;
   realtorId?: string;
   realtorStatus?: RealtorStatus;
 }

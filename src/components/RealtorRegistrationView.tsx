@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from 'react';
-import { CheckCircle2, MapPin, ShieldAlert, ShieldCheck, Smartphone, Upload } from 'lucide-react';
+import React, { useState } from 'react';
+import { CheckCircle2, MapPin, ShieldAlert, Upload } from 'lucide-react';
 import { CityItem, StateItem, SubLocationItem } from '../types/domain.ts';
 import { apiRequest } from '../lib/api.ts';
 import { AppRoute } from './Header.tsx';
@@ -37,6 +37,8 @@ export function RealtorRegistrationView({
   const [email, setEmail] = useState('');
   const [mobile, setMobile] = useState('');
   const [whatsappNumber, setWhatsappNumber] = useState('');
+  const [password, setPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
   const [stateId, setStateId] = useState(defaultStateId);
   const [selectedCityIds, setSelectedCityIds] = useState<string[]>(
     openRegistrationCities[0] ? [openRegistrationCities[0].id] : []
@@ -50,110 +52,11 @@ export function RealtorRegistrationView({
   const [shortIntroduction, setShortIntroduction] = useState('');
   const [consent, setConsent] = useState(true);
 
-  // Mobile OTP verification state (required BEFORE completing realtor registration)
-  const [otpSent, setOtpSent] = useState(false);
-  const [otpCode, setOtpCode] = useState('');
-  const [otpLoading, setOtpLoading] = useState(false);
-  const [otpResendTimer, setOtpResendTimer] = useState(0);
-  const [otpDemoHint, setOtpDemoHint] = useState<string | null>(null);
-  const [otpInfo, setOtpInfo] = useState<string | null>(null);
-  const [otpError, setOtpError] = useState<string | null>(null);
-  const [otpVerificationToken, setOtpVerificationToken] = useState<string | null>(null);
-  const [verifiedMobile, setVerifiedMobile] = useState<string | null>(null);
-
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [successMsg, setSuccessMsg] = useState<string | null>(null);
 
-  useEffect(() => {
-    if (otpResendTimer <= 0) return;
-    const t = window.setInterval(() => setOtpResendTimer((s) => Math.max(0, s - 1)), 1000);
-    return () => window.clearInterval(t);
-  }, [otpResendTimer]);
-
   const isMobileValid = /^[6-9]\d{9}$/.test(mobile);
-  const isMobileVerified = Boolean(otpVerificationToken && verifiedMobile === mobile);
-
-  const handleMobileChange = (val: string) => {
-    const cleaned = sanitizeIndianMobileInput(val);
-    setMobile(cleaned);
-    if (verifiedMobile && cleaned !== verifiedMobile) {
-      setOtpVerificationToken(null);
-      setVerifiedMobile(null);
-      setOtpSent(false);
-      setOtpCode('');
-      setOtpInfo(null);
-    }
-  };
-
-  const handleSendRegistrationOtp = async () => {
-    setOtpError(null);
-    setOtpInfo(null);
-    if (!isMobileValid) {
-      setOtpError('Please enter a valid 10-digit Indian (+91) mobile number starting with 6–9.');
-      return;
-    }
-    setOtpLoading(true);
-    try {
-      const resp = await apiRequest<{
-        ok: boolean;
-        phone: string;
-        resendAfterSeconds: number;
-        expiryMinutes: number;
-        demoMode: boolean;
-        demoOtpHint?: string;
-        message?: string;
-      }>('/api/auth/otp/send', {
-        method: 'POST',
-        body: { mobile: `+91${mobile}`, purpose: 'realtor_register' },
-      });
-      setOtpSent(true);
-      setOtpCode('');
-      setOtpResendTimer(resp.resendAfterSeconds || 30);
-      setOtpDemoHint(resp.demoMode && resp.demoOtpHint ? resp.demoOtpHint : null);
-      setOtpInfo(
-        resp.message || `Verification OTP sent to +91${mobile} (valid ${resp.expiryMinutes} mins).`
-      );
-    } catch (err) {
-      setOtpError(err instanceof Error ? err.message : 'Unable to send OTP.');
-    } finally {
-      setOtpLoading(false);
-    }
-  };
-
-  const handleVerifyRegistrationOtp = async () => {
-    setOtpError(null);
-    setOtpInfo(null);
-    if (otpCode.length < 4) {
-      setOtpError('Please enter the verification OTP sent to your mobile.');
-      return;
-    }
-    setOtpLoading(true);
-    try {
-      const resp = await apiRequest<{
-        ok: boolean;
-        verified: boolean;
-        verificationToken: string;
-        message?: string;
-      }>('/api/auth/otp/verify', {
-        method: 'POST',
-        body: {
-          mobile: `+91${mobile}`,
-          otp: otpCode,
-          purpose: 'realtor_register',
-        },
-      });
-      setOtpVerificationToken(resp.verificationToken);
-      setVerifiedMobile(mobile);
-      setOtpSent(false);
-      setOtpDemoHint(null);
-      setOtpInfo(resp.message || `Mobile +91${mobile} verified successfully.`);
-    } catch (err) {
-      setOtpError(err instanceof Error ? err.message : 'OTP verification failed.');
-    } finally {
-      setOtpLoading(false);
-    }
-  };
 
   const statesWithOpenCities = states.filter((st) =>
     openRegistrationCities.some((c) => c.stateId === st.id)
@@ -208,8 +111,16 @@ export function RealtorRegistrationView({
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
-    if (!isMobileVerified || !otpVerificationToken) {
-      setError('Please verify your +91 mobile number via OTP in Section 01 before completing registration.');
+    if (!isMobileValid) {
+      setError('Please enter a valid 10-digit Indian (+91) mobile number starting with 6–9.');
+      return;
+    }
+    if (password.length < 8) {
+      setError('Account password must be at least 8 characters long.');
+      return;
+    }
+    if (password !== confirmPassword) {
+      setError('Account password and confirmation do not match.');
       return;
     }
     if (selectedCityIds.length === 0) {
@@ -242,7 +153,7 @@ export function RealtorRegistrationView({
           email,
           mobile: `+91${mobile}`,
           whatsappNumber: whatsappNumber || mobile,
-          otpVerificationToken,
+          password,
           stateId,
           cityIds: selectedCityIds,
           subLocationIds: selectedSubLocationIds,
@@ -254,6 +165,8 @@ export function RealtorRegistrationView({
           shortIntroduction,
         },
       });
+      setPassword('');
+      setConfirmPassword('');
       setSuccessMsg(res.message);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Unable to submit registration.');
@@ -272,8 +185,8 @@ export function RealtorRegistrationView({
           </h1>
           <p className="text-sm text-[#78818C] leading-relaxed">{successMsg}</p>
           <p className="text-xs text-[#78818C]">
-            Once approved by a BrokersAdda.in administrator, sign in via Realtor Mobile OTP using{' '}
-            <span className="font-mono text-[#263B59]">+91 {mobile}</span> to access your dashboard and submit listings.
+            Once approved by a BrokersAdda.in administrator, sign in to the Realtor Portal using{' '}
+            <span className="font-mono text-[#263B59]">+91 {mobile}</span> (or your email) and your password to access your dashboard and submit listings.
           </p>
           <div className="pt-3 flex flex-wrap justify-center gap-3">
             <button
@@ -326,10 +239,10 @@ export function RealtorRegistrationView({
             </div>
           )}
 
-          {/* Personal & Private Contact */}
+          {/* Personal & Account Credentials */}
           <div className="border border-[#E8EBEF] bg-white p-6 md:p-8 space-y-5">
             <h2 className="text-base font-semibold text-[#263B59] border-b border-[#E8EBEF] pb-3">
-              01. Realtor Identity & Mobile OTP Verification
+              01. Realtor Identity & Account Credentials
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
@@ -381,7 +294,7 @@ export function RealtorRegistrationView({
               </div>
               <div>
                 <label className="block text-xs font-medium text-[#252B33] mb-1">
-                  Mobile Number (+91, OTP Required) *
+                  Mobile Number (+91) *
                 </label>
                 <div className="flex">
                   <span className="inline-flex items-center px-3 text-sm font-medium text-[#263B59] bg-[#F7F8FA] border border-r-0 border-[#E8EBEF] tabular-nums">
@@ -391,7 +304,7 @@ export function RealtorRegistrationView({
                     type="tel"
                     required
                     value={mobile}
-                    onChange={(e) => handleMobileChange(e.target.value)}
+                    onChange={(e) => setMobile(sanitizeIndianMobileInput(e.target.value))}
                     placeholder="10-digit Indian mobile"
                     className="w-full px-3.5 py-2.5 text-sm border border-[#E8EBEF] focus:outline-none focus:border-[#263B59] tabular-nums"
                   />
@@ -415,84 +328,36 @@ export function RealtorRegistrationView({
                   />
                 </div>
               </div>
-            </div>
-
-            {/* Inline Mobile OTP Verification Bar */}
-            <div className="border border-[#E8EBEF] bg-[#F7F8FA] p-4 space-y-3">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="flex items-center gap-2 text-xs font-semibold text-[#263B59]">
-                  <Smartphone className="w-4 h-4 text-[#C8A96B]" />
-                  <span>Step 1B: Verify +91 Mobile Number Before Registration</span>
-                </div>
-                {isMobileVerified ? (
-                  <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#26845B]">
-                    <ShieldCheck className="w-4 h-4" /> +91 {verifiedMobile} Verified
-                  </span>
-                ) : (
-                  <button
-                    type="button"
-                    disabled={otpLoading || !isMobileValid || otpResendTimer > 0}
-                    onClick={() => void handleSendRegistrationOtp()}
-                    className="px-3.5 py-1.5 bg-[#263B59] text-white text-xs font-medium hover:bg-[#1c2d45] disabled:opacity-50"
-                  >
-                    {otpLoading && !otpSent
-                      ? 'Sending OTP...'
-                      : otpResendTimer > 0
-                      ? `Resend in ${otpResendTimer}s`
-                      : otpSent
-                      ? 'Resend OTP'
-                      : 'Send Mobile OTP'}
-                  </button>
-                )}
+              <div>
+                <label className="block text-xs font-medium text-[#252B33] mb-1">
+                  Account Password (min 8 characters) *
+                </label>
+                <input
+                  type="password"
+                  required
+                  minLength={8}
+                  autoComplete="new-password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="Create a secure password"
+                  className="w-full px-3.5 py-2.5 text-sm border border-[#E8EBEF] focus:outline-none focus:border-[#263B59]"
+                />
               </div>
-
-              {otpError && (
-                <p className="text-xs text-red-700 bg-red-50 border border-red-200 px-3 py-2" role="alert">
-                  {otpError}
-                </p>
-              )}
-
-              {otpInfo && (
-                <p className="text-xs text-[#26845B] bg-[#26845B]/5 border border-[#26845B]/30 px-3 py-2">
-                  {otpInfo}
-                </p>
-              )}
-
-              {otpDemoHint && !isMobileVerified && (
-                <div className="border border-[#C8A96B]/60 bg-[#C8A96B]/10 px-3 py-2 flex items-center justify-between text-xs">
-                  <span className="text-[#263B59]">Development fallback OTP (click to fill):</span>
-                  <button
-                    type="button"
-                    onClick={() => setOtpCode(otpDemoHint)}
-                    className="font-mono font-semibold tracking-widest bg-white px-2.5 py-0.5 border border-[#C8A96B] text-[#263B59]"
-                  >
-                    {otpDemoHint}
-                  </button>
-                </div>
-              )}
-
-              {otpSent && !isMobileVerified && (
-                <div className="flex flex-wrap items-center gap-2.5">
-                  <input
-                    type="text"
-                    inputMode="numeric"
-                    autoComplete="one-time-code"
-                    maxLength={8}
-                    value={otpCode}
-                    onChange={(e) => setOtpCode(e.target.value.replace(/\D/g, '').slice(0, 8))}
-                    placeholder="Enter 6-digit SMS OTP"
-                    className="flex-1 min-w-[180px] px-3.5 py-2 text-sm bg-white border border-[#E8EBEF] font-mono tracking-[0.2em] focus:outline-none focus:border-[#263B59]"
-                  />
-                  <button
-                    type="button"
-                    disabled={otpLoading || otpCode.length < 4}
-                    onClick={() => void handleVerifyRegistrationOtp()}
-                    className="px-4 py-2 bg-[#26845B] text-white text-xs font-medium hover:bg-[#1f6f4c] disabled:opacity-50"
-                  >
-                    {otpLoading ? 'Verifying...' : 'Verify OTP'}
-                  </button>
-                </div>
-              )}
+              <div>
+                <label className="block text-xs font-medium text-[#252B33] mb-1">
+                  Confirm Account Password *
+                </label>
+                <input
+                  type="password"
+                  required
+                  minLength={8}
+                  autoComplete="new-password"
+                  value={confirmPassword}
+                  onChange={(e) => setConfirmPassword(e.target.value)}
+                  placeholder="Re-enter your password"
+                  className="w-full px-3.5 py-2.5 text-sm border border-[#E8EBEF] focus:outline-none focus:border-[#263B59]"
+                />
+              </div>
             </div>
           </div>
 
@@ -686,21 +551,17 @@ export function RealtorRegistrationView({
             <div className="pt-2 flex flex-wrap items-center justify-between gap-4">
               <button
                 type="submit"
-                disabled={submitting || !isMobileVerified}
+                disabled={submitting}
                 className="px-7 py-3 bg-[#263B59] text-white text-sm font-medium hover:bg-[#1c2d45] disabled:opacity-50 transition-colors"
               >
-                {submitting
-                  ? 'Submitting Application...'
-                  : !isMobileVerified
-                  ? 'Verify Mobile OTP Above to Submit'
-                  : 'Submit Realtor Registration'}
+                {submitting ? 'Submitting Application...' : 'Submit Realtor Registration'}
               </button>
               <button
                 type="button"
                 onClick={() => onOpenAuth('realtor')}
                 className="text-xs font-medium text-[#263B59] hover:text-[#C8A96B]"
               >
-                Already registered? Login with Mobile OTP &rarr;
+                Already registered? Sign in to Realtor Portal &rarr;
               </button>
             </div>
           </div>

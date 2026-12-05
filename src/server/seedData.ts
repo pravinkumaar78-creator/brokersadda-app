@@ -5,16 +5,29 @@ import type {
   BlogArticle,
   CategoryItem,
   CityItem,
+  ClientNotificationItem,
+  ClientStatus,
+  ContactEnquiryRecord,
   EmailNotificationLog,
   LeadRecord,
   ListingFullDetail,
   OtpSettings,
+  PlatformNotificationItem,
   RealtorProfile,
   ServiceLinkItem,
   SiteSettings,
   StateItem,
   SubLocationItem,
 } from '../types/domain.ts';
+
+export const DEMO_SEED_LISTING_IDS = [
+  'lst-1001',
+  'lst-1002',
+  'lst-1003',
+  'lst-1004',
+  'lst-1005',
+  'lst-1006',
+] as const;
 
 export const IMAGES = {
   hero: '/src/assets/images/hero_indian_residence_1796357468619.jpg',
@@ -56,8 +69,29 @@ export interface InternalClientRecord {
   mobile: string;
   email?: string;
   mobileVerified: boolean;
+  status: ClientStatus;
+  passwordHash?: string;
+  passwordSalt?: string;
+  passwordUpdatedAt?: string;
+  googleUid?: string;
+  profilePhoto?: string;
+  preferredCityId?: string;
+  preferredCityName?: string;
+  preferredLocalityIds: string[];
+  preferredLocalityNames: string[];
+  preferredPropertyType?: string;
+  budgetRange?: string;
+  preferredConfiguration?: string;
+  savedListingIds: string[];
+  recentlyViewed: { listingId: string; viewedAt: string }[];
   createdAt: string;
   lastLoginAt: string;
+}
+
+export interface InternalRealtorRecord extends RealtorProfile {
+  passwordHash?: string;
+  passwordSalt?: string;
+  passwordUpdatedAt?: string;
 }
 
 export interface EncryptedCredentialRecord {
@@ -79,7 +113,7 @@ export interface DatabaseState {
   subLocations: SubLocationItem[];
   categories: CategoryItem[];
   amenities: AmenityItem[];
-  realtors: RealtorProfile[];
+  realtors: InternalRealtorRecord[];
   listings: InternalListingRecord[];
   leads: LeadRecord[];
   emailLogs: EmailNotificationLog[];
@@ -90,6 +124,7 @@ export interface DatabaseState {
   otpSettings: OtpSettings;
   credentials: EncryptedCredentialRecord[];
   clients: InternalClientRecord[];
+  clientNotifications: ClientNotificationItem[];
   auditLogs: AuditLogEntry[];
   adminPasswordHash?: string;
   adminPasswordSalt?: string;
@@ -103,6 +138,15 @@ export interface DatabaseState {
     status: 'Received' | 'Processed';
     createdAt: string;
   }[];
+  contactEnquiries?: ContactEnquiryRecord[];
+  platformNotifications?: PlatformNotificationItem[];
+  migrations?: {
+    demoSeeded?: boolean;
+    demoMigrationDone?: boolean;
+    dombivliImported?: boolean;
+    locationMasterVersion?: number;
+    suppressedListingIds?: string[];
+  };
 }
 
 export function createInitialSeedData(): DatabaseState {
@@ -334,8 +378,9 @@ export function createInitialSeedData(): DatabaseState {
       galleryImages: [IMAGES.apartment, IMAGES.hero, IMAGES.editorial],
       area: 'West Parkland Corridor',
       propertyType: 'High-Rise Residential',
-      status: 'Published',
-      publishedAt: '2026-11-18T08:00:00.000Z',
+      status: 'Archived',
+      isDemo: true,
+      archivedAt: '2026-12-01T00:00:00.000Z',
       configurations: [
         { id: 'cfg-1', configuration: '2 BHK', carpetArea: '820 Sq. Ft.', startingPrice: 98, maxPrice: 112, unitAvailability: 'Limited Inventory', bookingAmount: '₹2,00,000' },
         { id: 'cfg-2', configuration: '3 BHK', carpetArea: '1,180 Sq. Ft.', startingPrice: 142, maxPrice: 165, unitAvailability: 'Available', bookingAmount: '₹3,00,000' },
@@ -395,8 +440,9 @@ export function createInitialSeedData(): DatabaseState {
       galleryImages: [IMAGES.villa, IMAGES.hero, IMAGES.editorial],
       area: 'Eastern Lakefront Precinct',
       propertyType: 'Gated Luxury Villa Enclave',
-      status: 'Published',
-      publishedAt: '2026-11-22T11:30:00.000Z',
+      status: 'Archived',
+      isDemo: true,
+      archivedAt: '2026-12-01T00:00:00.000Z',
       configurations: [
         { id: 'cfg-201', configuration: '4 BHK Courtyard Villa', carpetArea: '2,850 Sq. Ft.', startingPrice: 360, maxPrice: 410, unitAvailability: '6 Villas Remaining', bookingAmount: '₹10,00,000' },
         { id: 'cfg-202', configuration: '5 BHK Corner Estate Villa', carpetArea: '3,620 Sq. Ft.', startingPrice: 465, maxPrice: 520, unitAvailability: '2 Corner Units', bookingAmount: '₹15,00,000' },
@@ -450,8 +496,9 @@ export function createInitialSeedData(): DatabaseState {
       galleryImages: [IMAGES.commercial, IMAGES.apartment],
       area: 'Central Business Corridor',
       propertyType: 'Grade-A Boutique Commercial',
-      status: 'Published',
-      publishedAt: '2026-11-25T09:00:00.000Z',
+      status: 'Archived',
+      isDemo: true,
+      archivedAt: '2026-12-01T00:00:00.000Z',
       configurations: [
         { id: 'cfg-301', configuration: 'Executive Office Suite', carpetArea: '940 Sq. Ft.', startingPrice: 280, maxPrice: 315, unitAvailability: 'Available', bookingAmount: '₹5,00,000' },
         { id: 'cfg-302', configuration: 'Half Floor Plate', carpetArea: '2,450 Sq. Ft.', startingPrice: 710, maxPrice: 790, unitAvailability: '2 Floors Open', bookingAmount: '₹15,00,000' },
@@ -505,8 +552,9 @@ export function createInitialSeedData(): DatabaseState {
       galleryImages: [IMAGES.plots, IMAGES.hero],
       area: 'Western Foothills Growth Belt',
       propertyType: 'Clear-Title Gated Plotted Community',
-      status: 'Published',
-      publishedAt: '2026-11-27T10:00:00.000Z',
+      status: 'Archived',
+      isDemo: true,
+      archivedAt: '2026-12-01T00:00:00.000Z',
       configurations: [
         { id: 'cfg-401', configuration: 'East-Facing Villa Plot', carpetArea: '2,400 Sq. Ft. (267 Sq. Yds)', startingPrice: 135, maxPrice: 158, unitAvailability: '14 Plots Available', bookingAmount: '₹2,50,000' },
         { id: 'cfg-402', configuration: 'Park-Facing Corner Plot', carpetArea: '3,600 Sq. Ft. (400 Sq. Yds)', startingPrice: 210, maxPrice: 245, unitAvailability: '4 Corner Plots', bookingAmount: '₹5,00,000' },
@@ -560,8 +608,9 @@ export function createInitialSeedData(): DatabaseState {
       galleryImages: [IMAGES.hero, IMAGES.apartment, IMAGES.editorial],
       area: 'Central Heritage Enclave',
       propertyType: 'Limited-Edition Sky Duplex',
-      status: 'Published',
-      publishedAt: '2026-11-30T07:45:00.000Z',
+      status: 'Archived',
+      isDemo: true,
+      archivedAt: '2026-12-01T00:00:00.000Z',
       configurations: [
         { id: 'cfg-501', configuration: '4 BHK Sky Duplex', carpetArea: '2,980 Sq. Ft.', startingPrice: 440, maxPrice: 495, unitAvailability: '3 Residences Left', bookingAmount: '₹15,00,000' },
       ],
@@ -613,7 +662,9 @@ export function createInitialSeedData(): DatabaseState {
       galleryImages: [IMAGES.editorial, IMAGES.villa],
       area: 'Southern Orbital Belt',
       propertyType: 'Low-Rise Row Housing',
-      status: 'Submitted',
+      status: 'Archived',
+      isDemo: true,
+      archivedAt: '2026-12-01T00:00:00.000Z',
       configurations: [
         { id: 'cfg-601', configuration: '3 BHK Triplex Row House', carpetArea: '1,920 Sq. Ft.', startingPrice: 195, maxPrice: 220, unitAvailability: 'Pre-Release', bookingAmount: '₹4,00,000' },
       ],
@@ -881,8 +932,32 @@ export function createInitialSeedData(): DatabaseState {
       mobile: '9876543210',
       email: 'siddharth.k@example.in',
       mobileVerified: true,
+      status: 'Active',
+      preferredCityId: 'city-pune',
+      preferredCityName: 'Pune',
+      preferredLocalityIds: [],
+      preferredLocalityNames: [],
+      preferredPropertyType: 'Residential Apartments',
+      budgetRange: '₹75 Lakh – ₹1.5 Cr',
+      preferredConfiguration: '3 BHK',
+      savedListingIds: ['lst-1001'],
+      recentlyViewed: [{ listingId: 'lst-1001', viewedAt: '2026-12-01T10:05:00.000Z' }],
       createdAt: '2026-11-29T09:00:00.000Z',
       lastLoginAt: '2026-12-01T10:05:00.000Z',
+    },
+  ];
+
+  const clientNotifications: ClientNotificationItem[] = [
+    {
+      id: 'cnot-1',
+      clientId: 'cli-1',
+      type: 'site_visit',
+      title: 'Site Visit Request Logged',
+      message: 'Your site visit request for Premium 3 BHK & 4 BHK High-Rise Residences in Baner, Pune has been received and assigned to a verified realtor.',
+      listingId: 'lst-1001',
+      leadId: 'lead-1',
+      read: false,
+      createdAt: '2026-12-01T10:15:00.000Z',
     },
   ];
 
@@ -924,8 +999,16 @@ export function createInitialSeedData(): DatabaseState {
     otpSettings,
     credentials: [],
     clients,
+    clientNotifications,
     auditLogs,
     adminTwoFactorEnabled: false,
     privacyRequests: [],
+    contactEnquiries: [],
+    migrations: {
+      demoSeeded: true,
+      demoMigrationDone: true,
+      dombivliImported: false,
+      suppressedListingIds: [],
+    },
   };
 }

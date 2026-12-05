@@ -14,7 +14,17 @@ import {
   XCircle,
 } from 'lucide-react';
 import { apiRequest } from '../lib/api.ts';
-import type { PropertySketchItem } from '../types/domain.ts';
+import type { PropertySketchItem, SketchStyle } from '../types/domain.ts';
+
+const SKETCH_STYLE_OPTIONS: { key: SketchStyle; label: string; desc: string }[] = [
+  { key: 'pencil_sketch', label: 'Architectural Pencil Sketch', desc: 'Graphite hand-drawn sketch with subtle shading' },
+  { key: 'line_drawing', label: 'Clean Line Drawing', desc: 'Crisp black ink technical elevation lines on white' },
+  { key: 'blueprint', label: 'Blueprint Style', desc: 'Navy technical blueprint with white drafting lines' },
+];
+
+function getStyleLabel(style?: SketchStyle): string {
+  return SKETCH_STYLE_OPTIONS.find((s) => s.key === style)?.label || 'Architectural Pencil Sketch';
+}
 
 interface SketchConversionModalProps {
   listingId: string;
@@ -41,6 +51,7 @@ export const SketchConversionModal: React.FC<SketchConversionModalProps> = ({
   const [eligibleImages, setEligibleImages] = useState<string[]>([]);
   const [sketches, setSketches] = useState<PropertySketchItem[]>([]);
   const [configured, setConfigured] = useState(true);
+  const [selectedStyle, setSelectedStyle] = useState<SketchStyle>('pencil_sketch');
   const [selectedUrls, setSelectedUrls] = useState<string[]>([]);
   const [convertingUrls, setConvertingUrls] = useState<string[]>([]);
   const [bulkProgress, setBulkProgress] = useState<{ current: number; total: number } | null>(null);
@@ -111,7 +122,7 @@ export const SketchConversionModal: React.FC<SketchConversionModalProps> = ({
           results?: { sourceImageUrl: string; ok: boolean; error?: string; code?: string }[];
         }>(`/api/admin/listings/${listingId}/sketches/convert`, {
           method: 'POST',
-          body: { sourceImageUrl: targetUrl },
+          body: { sourceImageUrl: targetUrl, style: selectedStyle },
         });
         if (Array.isArray(res.sketches)) {
           setSketches(res.sketches);
@@ -169,6 +180,28 @@ export const SketchConversionModal: React.FC<SketchConversionModalProps> = ({
       onUpdated();
     } catch (err) {
       setBannerError(err instanceof Error ? err.message : 'Unable to update sketch status.');
+    } finally {
+      setActionBusyId(null);
+    }
+  };
+
+  const handleRegenerateSketch = async (sk: PropertySketchItem) => {
+    setActionBusyId(sk.id);
+    setBannerError('');
+    setBannerSuccess('');
+    try {
+      const res = await apiRequest<{ ok: boolean; sketches: PropertySketchItem[] }>(
+        `/api/admin/listings/${listingId}/sketches/${sk.id}/regenerate`,
+        {
+          method: 'POST',
+          body: { style: selectedStyle },
+        }
+      );
+      setSketches(res.sketches || []);
+      setBannerSuccess(`Regenerated ${getStyleLabel(selectedStyle)}. Review and approve below.`);
+      onUpdated();
+    } catch (err) {
+      setBannerError(err instanceof Error ? err.message : 'Unable to regenerate sketch.');
     } finally {
       setActionBusyId(null);
     }
@@ -288,15 +321,15 @@ export const SketchConversionModal: React.FC<SketchConversionModalProps> = ({
             </div>
           ) : (
             <>
-              {/* Section 1: Eligible Original Photographs */}
-              <div className="bg-white border border-[#E7E2DA] rounded-2xl p-5">
-                <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
+              {/* Section 1: Eligible Original Photographs & Style Selector */}
+              <div className="bg-white border border-[#E7E2DA] rounded-2xl p-5 space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-3">
                   <div>
                     <h4 className="font-serif text-lg font-semibold text-[#1B1917]">
-                      1. Select Eligible Original Project Images
+                      1. Select Style &amp; Original Project Images
                     </h4>
                     <p className="text-xs text-[#78716C]">
-                      Choose individual photographs or convert all project images into matching 2D architectural line drawings.
+                      Choose a sketch style and convert individual photographs or bulk-convert all original images.
                     </p>
                   </div>
                   <div className="flex flex-wrap items-center gap-2">
@@ -319,7 +352,39 @@ export const SketchConversionModal: React.FC<SketchConversionModalProps> = ({
                       {isBusy ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <PenTool className="w-3.5 h-3.5" />}
                       Convert Selected ({selectedUrls.length})
                     </button>
+                    <button
+                      type="button"
+                      disabled={eligibleImages.length === 0 || isBusy}
+                      onClick={() => void convertImages(eligibleImages)}
+                      className="px-4 py-1.5 rounded-lg bg-[#263B59] hover:bg-[#1c2d45] text-white text-xs font-semibold flex items-center gap-1.5 disabled:opacity-50 transition-colors"
+                    >
+                      <PenTool className="w-3.5 h-3.5" />
+                      Convert All ({eligibleImages.length})
+                    </button>
                   </div>
+                </div>
+
+                {/* Sketch Style Selector */}
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                  {SKETCH_STYLE_OPTIONS.map((opt) => {
+                    const active = selectedStyle === opt.key;
+                    return (
+                      <button
+                        key={opt.key}
+                        type="button"
+                        disabled={isBusy}
+                        onClick={() => setSelectedStyle(opt.key)}
+                        className={`text-left p-3 rounded-xl border transition-colors ${
+                          active
+                            ? 'border-[#263B59] bg-[#263B59]/5 ring-1 ring-[#263B59]'
+                            : 'border-[#E7E2DA] bg-[#FAF8F5] hover:border-[#263B59]/40'
+                        }`}
+                      >
+                        <div className="text-xs font-semibold text-[#1B1917]">{opt.label}</div>
+                        <div className="text-[11px] text-[#78716C] mt-0.5">{opt.desc}</div>
+                      </button>
+                    );
+                  })}
                 </div>
 
                 {eligibleImages.length === 0 ? (
@@ -450,9 +515,9 @@ export const SketchConversionModal: React.FC<SketchConversionModalProps> = ({
                               className="bg-white border border-[#E7E2DA] rounded-lg overflow-hidden cursor-zoom-in group"
                               title="Click to inspect full 2D architectural sketch"
                             >
-                              <div className="px-2.5 py-1.5 bg-[#1B1917] text-[10px] font-semibold uppercase tracking-wider text-amber-300 flex items-center justify-between">
-                                <span>2D Architectural Sketch</span>
-                                <span className="text-[9px] text-white/70 group-hover:text-white">Click to enlarge</span>
+                              <div className="px-2.5 py-1.5 bg-[#1B1917] text-[10px] font-semibold uppercase tracking-wider text-amber-300 flex items-center justify-between gap-2">
+                                <span className="truncate">{getStyleLabel(sk.style)}</span>
+                                <span className="text-[9px] text-white/70 group-hover:text-white shrink-0">Click to enlarge</span>
                               </div>
                               <img
                                 src={sk.sketchUrl}
@@ -507,7 +572,7 @@ export const SketchConversionModal: React.FC<SketchConversionModalProps> = ({
                               <button
                                 type="button"
                                 disabled={busy}
-                                onClick={() => void convertImages([sk.sourceImageUrl])}
+                                onClick={() => void handleRegenerateSketch(sk)}
                                 className="px-3 py-2 rounded-lg border border-[#D6D0C7] bg-white hover:bg-[#F3EFE9] text-[#1B1917] text-xs font-semibold flex items-center justify-center gap-1.5 disabled:opacity-45"
                               >
                                 <RefreshCw className="w-3.5 h-3.5" />

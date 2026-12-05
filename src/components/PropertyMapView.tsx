@@ -1,13 +1,14 @@
 /// <reference types="google.maps" />
 import React, { useEffect, useMemo, useState } from 'react';
 import {
-  APIProvider,
   Map as GoogleMap,
   AdvancedMarker,
   Pin,
   InfoWindow,
   useMap,
   useAdvancedMarkerRef,
+  useApiLoadingStatus,
+  APILoadingStatus,
 } from '@vis.gl/react-google-maps';
 import { ArrowUpRight, List, Lock, MapPin, Navigation } from 'lucide-react';
 import type { ListingPublicSummary } from '../types/domain.ts';
@@ -218,6 +219,28 @@ export function PropertyMapView({
 }: PropertyMapViewProps) {
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [mapLoadError, setMapLoadError] = useState<string | null>(null);
+  const apiStatus = useApiLoadingStatus();
+
+  useEffect(() => {
+    const onMapsError = (evt: Event) => {
+      const detail = (evt as CustomEvent<{ code?: string; message?: string }>).detail;
+      if (detail?.message) {
+        setMapLoadError(detail.message);
+      }
+    };
+    window.addEventListener('gmp-maps-error', onMapsError);
+    return () => window.removeEventListener('gmp-maps-error', onMapsError);
+  }, []);
+
+  useEffect(() => {
+    if (apiStatus === APILoadingStatus.FAILED || apiStatus === APILoadingStatus.AUTH_FAILURE) {
+      setMapLoadError(
+        apiStatus === APILoadingStatus.AUTH_FAILURE
+          ? 'Google Maps JavaScript API authentication failed. Verify HTTP referrer restrictions and billing.'
+          : 'Unable to load Google Maps JavaScript API right now. Please try again or switch to List View.'
+      );
+    }
+  }, [apiStatus]);
 
   const mappableListings = useMemo(() => listings.filter(hasValidCoordinates), [listings]);
   const unmappedCount = listings.length - mappableListings.length;
@@ -289,51 +312,41 @@ export function PropertyMapView({
         </div>
       ) : (
         <div className="relative h-[520px] md:h-[600px] w-full">
-          <APIProvider
-            apiKey={MAPS_API_KEY}
-            libraries={['marker']}
-            language="en"
-            region="IN"
-            onError={() => {
-              setMapLoadError('Unable to load Google Maps tiles right now. Please try again or switch to List View.');
-            }}
+          <GoogleMap
+            mapId="DEMO_MAP_ID"
+            defaultCenter={initialCenter}
+            defaultZoom={mappableListings.length > 0 ? 12 : INDIA_DEFAULT_ZOOM}
+            gestureHandling="greedy"
+            streetViewControl={false}
+            mapTypeControl={true}
+            fullscreenControl={true}
+            internalUsageAttributionIds={['gmp_mcp_codeassist_v1_aistudio']}
+            onClick={() => setSelectedId(null)}
+            style={{ width: '100%', height: '100%' }}
           >
-            <GoogleMap
-              mapId="DEMO_MAP_ID"
-              defaultCenter={initialCenter}
-              defaultZoom={mappableListings.length > 0 ? 12 : INDIA_DEFAULT_ZOOM}
-              gestureHandling="greedy"
-              streetViewControl={false}
-              mapTypeControl={true}
-              fullscreenControl={true}
-              internalUsageAttributionIds={['gmp_mcp_codeassist_v1_aistudio']}
-              onClick={() => setSelectedId(null)}
-              style={{ width: '100%', height: '100%' }}
-            >
-              <MapBoundsController markers={mappableListings} searchCenter={searchCenter} />
+            <MapBoundsController markers={mappableListings} searchCenter={searchCenter} />
 
-              {searchCenter && (
-                <AdvancedMarker
-                  position={{ lat: searchCenter.lat, lng: searchCenter.lng }}
-                  title={searchCenter.label || 'Searched Location'}
-                  zIndex={5}
-                >
-                  <div className="w-4 h-4 rounded-full bg-[#C8A96B] border-2 border-white shadow-md" />
-                </AdvancedMarker>
-              )}
+            {searchCenter && (
+              <AdvancedMarker
+                position={{ lat: searchCenter.lat, lng: searchCenter.lng }}
+                title={searchCenter.label || 'Searched Location'}
+                zIndex={5}
+              >
+                <div className="w-4 h-4 rounded-full bg-[#C8A96B] border-2 border-white shadow-md" />
+              </AdvancedMarker>
+            )}
 
-              {mappableListings.map((item) => (
-                <PropertyMarkerWithInfo
-                  key={item.id}
-                  item={item}
-                  isSelected={selectedId === item.id}
-                  onSelectMarker={() => setSelectedId(item.id)}
-                  onCloseInfo={() => setSelectedId(null)}
-                  onOpenDetail={() => onSelectListing(item.id)}
-                />
-              ))}
-            </GoogleMap>
-          </APIProvider>
+            {mappableListings.map((item) => (
+              <PropertyMarkerWithInfo
+                key={item.id}
+                item={item}
+                isSelected={selectedId === item.id}
+                onSelectMarker={() => setSelectedId(item.id)}
+                onCloseInfo={() => setSelectedId(null)}
+                onOpenDetail={() => onSelectListing(item.id)}
+              />
+            ))}
+          </GoogleMap>
 
           {mappableListings.length === 0 && (
             <div className="pointer-events-auto absolute top-4 left-1/2 -translate-x-1/2 bg-white/95 border border-[#E8EBEF] shadow-md px-4 py-2.5 text-xs text-[#252B33] flex items-center gap-3 max-w-[90%]">

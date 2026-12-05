@@ -105,6 +105,302 @@
         }
       },
       "required": ["uid", "grantedAt"]
+    },
+    "PublicListingRecord": {
+      "title": "PublicListingRecord",
+      "description": "Brand-neutral public listing projection persisted durably across deployments. Contains zero PII or private admin fields. Demo listings are strictly forbidden from Published status.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Immutable listing identifier matching document ID."
+        },
+        "slug": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 180,
+          "description": "URL-safe listing slug."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "description": "Brand-neutral property title."
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "Draft",
+            "Pending Review",
+            "Submitted",
+            "Under Review",
+            "Approved",
+            "Published",
+            "Unpublished",
+            "Changes Requested",
+            "Rejected",
+            "Suspended",
+            "Archived",
+            "Deleted"
+          ],
+          "description": "Authoritative listing status."
+        },
+        "isDemo": {
+          "type": "boolean",
+          "description": "Explicit demo/test flag. Must be false for any Published listing."
+        },
+        "listingType": {
+          "type": "string",
+          "enum": ["Primary", "Resale", "Rental"],
+          "description": "Listing transaction category."
+        },
+        "cityId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "City identifier."
+        },
+        "cityName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "City display name."
+        },
+        "stateName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "State display name."
+        },
+        "categoryId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Category identifier."
+        },
+        "categoryName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Category display name."
+        },
+        "area": {
+          "type": "string",
+          "maxLength": 180,
+          "description": "Locality or micro-market area."
+        },
+        "mainImage": {
+          "type": "string",
+          "maxLength": 1000,
+          "description": "Primary listing image URL."
+        },
+        "featured": {
+          "type": "boolean",
+          "description": "Featured listing flag."
+        },
+        "publicData": {
+          "type": "object",
+          "description": "Structured brand-neutral listing details without any PII or private admin fields."
+        },
+        "statusUpdatedAt": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "ISO timestamp of last status change."
+        },
+        "publishedAt": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "ISO timestamp when listing was published Live."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last update."
+        }
+      },
+      "required": [
+        "id",
+        "slug",
+        "title",
+        "status",
+        "isDemo",
+        "listingType",
+        "cityId",
+        "cityName",
+        "stateName",
+        "categoryId",
+        "categoryName",
+        "area",
+        "mainImage",
+        "featured",
+        "publicData",
+        "statusUpdatedAt",
+        "updatedAt"
+      ]
+    },
+    "AdminListingRecord": {
+      "title": "AdminListingRecord",
+      "description": "Authoritative full property listing record including private admin metadata. Accessible strictly to verified Admins.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Immutable listing identifier matching document ID."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "description": "Brand-neutral property title."
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "Draft",
+            "Pending Review",
+            "Submitted",
+            "Under Review",
+            "Approved",
+            "Published",
+            "Unpublished",
+            "Changes Requested",
+            "Rejected",
+            "Suspended",
+            "Archived",
+            "Deleted"
+          ],
+          "description": "Authoritative listing status."
+        },
+        "isDemo": {
+          "type": "boolean",
+          "description": "Explicit demo flag. Demo listings are blocked from Published status."
+        },
+        "record": {
+          "type": "object",
+          "description": "Full structured listing object including privateAdminData and approvalHistory."
+        },
+        "statusUpdatedAt": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "ISO timestamp of last status change."
+        },
+        "updatedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Actor UID or Admin identifier."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last update."
+        }
+      },
+      "required": ["id", "title", "status", "isDemo", "record", "statusUpdatedAt", "updatedBy", "updatedAt"]
+    },
+    "PropertyStatusAudit": {
+      "title": "PropertyStatusAudit",
+      "description": "Immutable append-only audit log recording every property listing status change.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Unique audit entry identifier matching document ID."
+        },
+        "propertyId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Target property listing ID."
+        },
+        "propertyTitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "description": "Title of the target property."
+        },
+        "previousStatus": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "description": "Status before transition."
+        },
+        "newStatus": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "description": "Status after transition."
+        },
+        "actorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "UID or ID of actor."
+        },
+        "actorName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Display name of actor."
+        },
+        "actorRole": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "description": "Role of actor."
+        },
+        "actionSource": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Code path or workflow that initiated the change."
+        },
+        "reason": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Explicit reason for the status transition."
+        },
+        "isDemo": {
+          "type": "boolean",
+          "description": "Whether the target listing is a demo record."
+        },
+        "environment": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32,
+          "description": "Runtime environment identifier."
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the audit event."
+        }
+      },
+      "required": [
+        "id",
+        "propertyId",
+        "propertyTitle",
+        "previousStatus",
+        "newStatus",
+        "actorId",
+        "actorName",
+        "actorRole",
+        "actionSource",
+        "reason",
+        "isDemo",
+        "environment",
+        "timestamp"
+      ]
     }
   },
   "firestore": {
@@ -119,6 +415,18 @@
     "/admins/{adminUid}": {
       "schema": { "$ref": "#/entities/AdminMember" },
       "description": "Admin role registry managed only by bootstrapped or existing admins."
+    },
+    "/public_listings/{listingId}": {
+      "schema": { "$ref": "#/entities/PublicListingRecord" },
+      "description": "Brand-neutral public listing projection readable publicly only when status == Published and isDemo == false; writable strictly by verified Admins."
+    },
+    "/admin_listings/{listingId}": {
+      "schema": { "$ref": "#/entities/AdminListingRecord" },
+      "description": "Complete authoritative property listing state including private metadata; strictly Admin-only."
+    },
+    "/property_status_audit/{auditId}": {
+      "schema": { "$ref": "#/entities/PropertyStatusAudit" },
+      "description": "Append-only immutable audit trail of all property listing status changes; strictly Admin-only."
     }
   }
 }

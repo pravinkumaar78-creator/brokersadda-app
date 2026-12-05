@@ -86,7 +86,7 @@ async function loadImageAsBase64(imageUrl: string): Promise<{ data: string; mime
       path.resolve(process.cwd(), 'public', cleanRel),
     ];
     for (const candidate of candidates) {
-      if (candidate.startsWith(process.cwd()) && fs.existsSync(candidate) && fs.statSync(candidate).isFile()) {
+      if (candidate.startsWith(process.cwd() + path.sep) && fs.existsSync(candidate) && fs.statSync(candidate).isFile()) {
         const buf = fs.readFileSync(candidate);
         return {
           data: buf.toString('base64'),
@@ -147,29 +147,63 @@ async function loadImageAsBase64(imageUrl: string): Promise<{ data: string; mime
   }
 }
 
-const ARCHITECTURAL_SKETCH_PROMPT = [
-  'Convert this exact real estate photograph into a clean, museum-grade 2D black-and-white architectural sketch illustration.',
-  'Style requirements:',
-  '- Crisp black and white technical pen and fine architectural pencil line drawing on a pure clean white background.',
-  '- Precise architectural elevation outlines, subtle fine-line hatching for depth, and crisp drafting clarity suitable for a luxury real estate brochure.',
-  '- Remove photographic noise, heavy sky gradients, watermarks, or distracting background clutter while keeping landscape outlines clean and minimal.',
+export type SketchStyleOption = 'pencil_sketch' | 'line_drawing' | 'blueprint';
+
+export function normalizeSketchStyle(input: unknown): SketchStyleOption {
+  if (input === 'line_drawing' || input === 'blueprint' || input === 'pencil_sketch') {
+    return input;
+  }
+  return 'pencil_sketch';
+}
+
+const STRICT_STRUCTURE_RULES = [
   'Strict structural fidelity rules (CRITICAL):',
   '- Preserve the EXACT building structure, silhouette, massing, and proportions from the source photograph.',
   '- Preserve the EXACT number of floors, towers, balconies, windows, facade grid, roofline, and architectural details.',
   '- Preserve the EXACT camera angle and perspective of the original photograph.',
+  '- Remove distracting people, vehicles, watermarks, developer logos, and messy photographic clutter.',
   '- Do NOT redesign, invent, add, or remove any building structures, floors, or architectural elements.',
   '- Do NOT add any text, labels, watermarks, or logos.',
 ].join('\n');
+
+const SKETCH_PROMPTS_BY_STYLE: Record<SketchStyleOption, string> = {
+  pencil_sketch: [
+    'Convert this exact real estate photograph into a museum-grade architectural pencil sketch illustration.',
+    'Style requirements:',
+    '- Hand-drawn architectural graphite pencil sketch on crisp clean off-white drafting paper.',
+    '- Expressive fine-lead outlines, refined architectural cross-hatching for facade depth and shadows, and clean minimal landscaping outlines.',
+    '- Subtle tonal shading suitable for a luxury Indian real estate brochure.',
+    STRICT_STRUCTURE_RULES,
+  ].join('\n'),
+  line_drawing: [
+    'Convert this exact real estate photograph into a clean 2D architectural technical ink line drawing.',
+    'Style requirements:',
+    '- Crisp black ink technical drafting lines on a pure white background with zero heavy shading or photographic gradients.',
+    '- Ultra-clean architectural elevation and perspective linework highlighting window mullions, balcony railings, and facade geometry.',
+    '- Minimal, uncluttered linework suitable for editorial architectural folios.',
+    STRICT_STRUCTURE_RULES,
+  ].join('\n'),
+  blueprint: [
+    'Convert this exact real estate photograph into a crisp technical architectural blueprint drawing.',
+    'Style requirements:',
+    '- Classic Prussian navy-blue architectural blueprint background with razor-sharp white technical drafting lines and subtle drafting grid cues.',
+    '- Technical architectural elevation/perspective linework clearly depicting every floor, balcony, window bay, and roofline.',
+    '- Clean engineering precision with no photographic color remnants or messy sky gradients.',
+    STRICT_STRUCTURE_RULES,
+  ].join('\n'),
+};
 
 export async function generateArchitecturalSketch(params: {
   listingId: string;
   sourceImageUrl: string;
   listingTitle?: string;
-}): Promise<{ sketchId: string; sketchUrl: string; modelUsed: string }> {
-  const dedupeKey = `${params.listingId}::${params.sourceImageUrl}`;
+  style?: SketchStyleOption;
+}): Promise<{ sketchId: string; sketchUrl: string; modelUsed: string; style: SketchStyleOption }> {
+  const style = normalizeSketchStyle(params.style);
+  const dedupeKey = `${params.listingId}::${style}::${params.sourceImageUrl}`;
   if (inFlightConversions.has(dedupeKey)) {
     throw new SketchServiceError(
-      'A 2D sketch conversion for this image is already in progress. Please wait for it to finish.',
+      'A sketch conversion for this image is already in progress. Please wait for it to finish.',
       409,
       'CONVERSION_IN_PROGRESS'
     );
@@ -179,6 +213,7 @@ export async function generateArchitecturalSketch(params: {
   try {
     const ai = getGeminiClient();
     const { data: base64ImageData, mimeType } = await loadImageAsBase64(params.sourceImageUrl);
+    const promptText = SKETCH_PROMPTS_BY_STYLE[style];
 
     const callModel = async () => {
       const response = await ai.models.generateContent({
@@ -192,7 +227,7 @@ export async function generateArchitecturalSketch(params: {
               },
             },
             {
-              text: ARCHITECTURAL_SKETCH_PROMPT,
+              text: promptText,
             },
           ],
         },
@@ -270,6 +305,7 @@ export async function generateArchitecturalSketch(params: {
       sketchId,
       sketchUrl: `/api/sketches/${filename}`,
       modelUsed: SKETCH_MODEL_ID,
+      style,
     };
   } catch (err) {
     if (err instanceof SketchServiceError) throw err;
@@ -298,8 +334,8 @@ export function deleteSketchFileIfPresent(sketchUrl: string): void {
   if (!sketchUrl.startsWith('/api/sketches/')) return;
   const filename = path.basename(sketchUrl);
   if (!/^[a-zA-Z0-9._-]+$/.test(filename)) return;
-  const fullPath = path.join(SKETCHES_DIR, filename);
-  if (fullPath.startsWith(SKETCHES_DIR) && fs.existsSync(fullPath)) {
+  const fullPath = path.resolve(SKETCHES_DIR, filename);
+  if (fullPath.startsWith(SKETCHES_DIR + path.sep) && fs.existsSync(fullPath)) {
     try {
       fs.unlinkSync(fullPath);
     } catch {

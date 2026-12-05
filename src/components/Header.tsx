@@ -76,9 +76,6 @@ export function Header({ route, onNavigate, user, onOpenAuth, onLogout }: Header
           <button type="button" onClick={() => go({ page: 'explore' })} className={navLinkClass(route.page === 'explore' || route.page === 'property')}>
             Explore Properties
           </button>
-          <button type="button" onClick={() => go({ page: 'categories' })} className={navLinkClass(route.page === 'categories')}>
-            Categories
-          </button>
           <button type="button" onClick={() => go({ page: 'cities' })} className={navLinkClass(route.page === 'cities')}>
             Cities
           </button>
@@ -159,10 +156,9 @@ export function Header({ route, onNavigate, user, onOpenAuth, onLogout }: Header
           <div className="flex flex-col space-y-3 text-sm font-medium">
             <button type="button" onClick={() => go({ page: 'home' })} className="text-left py-1 text-[#252B33]">Home</button>
             <button type="button" onClick={() => go({ page: 'explore' })} className="text-left py-1 text-[#252B33]">Explore Properties</button>
-            <button type="button" onClick={() => go({ page: 'categories' })} className="text-left py-1 text-[#252B33]">Property Categories</button>
             <button type="button" onClick={() => go({ page: 'cities' })} className="text-left py-1 text-[#252B33]">Cities</button>
-            <button type="button" onClick={() => go({ page: 'insights' })} className="text-left py-1 text-[#252B33]">Property Insights</button>
-            <button type="button" onClick={() => go({ page: 'about' })} className="text-left py-1 text-[#252B33]">About Us</button>
+            <button type="button" onClick={() => go({ page: 'insights' })} className="text-left py-1 text-[#252B33]">Insights</button>
+            <button type="button" onClick={() => go({ page: 'about' })} className="text-left py-1 text-[#252B33]">About</button>
             <button type="button" onClick={() => go({ page: 'realtor-register' })} className="text-left py-1 text-[#263B59]">Register as Realtor</button>
           </div>
           <div className="pt-3 border-t border-[#E8EBEF] flex flex-col gap-2">

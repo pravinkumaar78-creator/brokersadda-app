@@ -5,10 +5,11 @@ const GMP_SOLUTION_ID = 'gmp_mcp_codeassist_v1_aistudio';
 const PLACES_API_BASE = 'https://places.googleapis.com/v1';
 
 // Official Place Details (New) Essentials SKU field mask — minimizes cost while returning
-// full address, structured address components (city, locality, state, PIN), and lat/lng.
+// full address, display name, structured address components (city, locality, state, PIN), and lat/lng.
 // Ref: https://developers.google.com/maps/documentation/places/web-service/place-details?utm_campaign=gmp_mcp_codeassist_v1_aistudio
 const PLACE_DETAILS_ESSENTIALS_FIELDS = [
   'id',
+  'displayName',
   'formattedAddress',
   'shortFormattedAddress',
   'addressComponents',
@@ -23,12 +24,75 @@ const AUTOCOMPLETE_FIELDS = [
   'suggestions.placePrediction.types',
 ].join(',');
 
+interface CandidateKey {
+  source: 'PLACES_API_KEY' | 'VITE_GOOGLE_MAPS_API_KEY' | 'GOOGLE_MAPS_API_KEY';
+  key: string;
+}
+
+/**
+ * Returns configured Google Maps / Places API keys in priority order without hardcoding.
+ * Supports both dedicated PLACES_API_KEY (e.g., production domain key) and
+ * VITE_GOOGLE_MAPS_API_KEY (AI Studio provisioned Maps & Places key).
+ */
+function getCandidateApiKeys(referer?: string): CandidateKey[] {
+  const placesKey = (process.env.PLACES_API_KEY || '').trim();
+  const mapsKey = (process.env.VITE_GOOGLE_MAPS_API_KEY || '').trim();
+  const serverMapsKey = (process.env.GOOGLE_MAPS_API_KEY || '').trim();
+
+  const isProdReferer = Boolean(referer && /^https:\/\/([a-z0-9-]+\.)?brokersadda\.in(\/|$)/i.test(referer));
+  const raw: CandidateKey[] = [];
+
+  if (isProdReferer) {
+    if (placesKey) raw.push({ source: 'PLACES_API_KEY', key: placesKey });
+    if (mapsKey) raw.push({ source: 'VITE_GOOGLE_MAPS_API_KEY', key: mapsKey });
+    if (serverMapsKey) raw.push({ source: 'GOOGLE_MAPS_API_KEY', key: serverMapsKey });
+  } else {
+    // On preview/server calls where PLACES_API_KEY may have production-only HTTP referrer restrictions,
+    // prefer PLACES_API_KEY only when no fallback key exists, or try VITE_GOOGLE_MAPS_API_KEY first and fall back to PLACES_API_KEY.
+    if (mapsKey) raw.push({ source: 'VITE_GOOGLE_MAPS_API_KEY', key: mapsKey });
+    if (serverMapsKey) raw.push({ source: 'GOOGLE_MAPS_API_KEY', key: serverMapsKey });
+    if (placesKey) raw.push({ source: 'PLACES_API_KEY', key: placesKey });
+  }
+
+  // Deduplicate identical keys
+  const seen = new Set<string>();
+  return raw.filter((entry) => {
+    if (seen.has(entry.key)) return false;
+    seen.add(entry.key);
+    return true;
+  });
+}
+
 export function getPlacesApiKey(): string {
-  return (process.env.PLACES_API_KEY || '').trim();
+  const candidates = getCandidateApiKeys();
+  return candidates[0]?.key || '';
 }
 
 export function isPlacesApiConfigured(): boolean {
-  return getPlacesApiKey().length > 0;
+  return getCandidateApiKeys().length > 0;
+}
+
+export function getPlacesKeyDiagnostics(): {
+  configured: boolean;
+  hasPlacesApiKey: boolean;
+  hasMapsJsKey: boolean;
+} {
+  return {
+    configured: isPlacesApiConfigured(),
+    hasPlacesApiKey: Boolean((process.env.PLACES_API_KEY || '').trim()),
+    hasMapsJsKey: Boolean((process.env.VITE_GOOGLE_MAPS_API_KEY || '').trim()),
+  };
+}
+
+export function sanitizeSafeReferer(rawReferer?: string): string | undefined {
+  if (!rawReferer) return undefined;
+  try {
+    const parsed = new URL(rawReferer);
+    if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') return undefined;
+    return `${parsed.origin}/`;
+  } catch {
+    return undefined;
+  }
 }
 
 export function isValidPlaceId(placeId: string): boolean {
@@ -97,6 +161,85 @@ export class PlacesApiError extends Error {
   }
 }
 
+interface GoogleErrorDetail {
+  reason?: string;
+  domain?: string;
+  metadata?: Record<string, string>;
+}
+
+interface GoogleErrorPayload {
+  message?: string;
+  status?: string;
+  code?: number;
+  details?: GoogleErrorDetail[];
+}
+
+function classifyGooglePlacesError(
+  status: number,
+  errPayload: GoogleErrorPayload | undefined,
+  keySource: string
+): PlacesApiError {
+  const reason = errPayload?.details?.find((d) => d.reason)?.reason || '';
+  const apiStatus = errPayload?.status || '';
+  const rawMessage = errPayload?.message || '';
+
+  if (status === 429 || apiStatus === 'RESOURCE_EXHAUSTED' || reason === 'RATE_LIMIT_EXCEEDED') {
+    return new PlacesApiError(
+      'Google Places API quota or rate limit reached. Please wait a moment and try again.',
+      429,
+      'RESOURCE_EXHAUSTED'
+    );
+  }
+
+  if (reason === 'API_KEY_HTTP_REFERRER_BLOCKED' || /referer|referrer/i.test(rawMessage)) {
+    return new PlacesApiError(
+      `Google Places API key (${keySource}) rejected this domain due to HTTP referrer restrictions. Allow both the preview URL and https://brokersadda.in/* in Google Cloud Console.`,
+      403,
+      'API_KEY_HTTP_REFERRER_BLOCKED'
+    );
+  }
+
+  if (reason === 'BILLING_DISABLED' || /billing/i.test(rawMessage)) {
+    return new PlacesApiError(
+      `Google Cloud billing is not enabled for ${keySource}. Enable billing on the Google Cloud project to use Places API (New).`,
+      403,
+      'BILLING_DISABLED'
+    );
+  }
+
+  if (reason === 'SERVICE_DISABLED' || /has not been used|is disabled/i.test(rawMessage)) {
+    return new PlacesApiError(
+      `Places API (New) is not enabled for ${keySource}. Enable "Places API (New)" in Google Cloud Console.`,
+      403,
+      'SERVICE_DISABLED'
+    );
+  }
+
+  if (reason === 'API_KEY_INVALID' || /API key not valid/i.test(rawMessage)) {
+    return new PlacesApiError(
+      `Configured API key (${keySource}) is invalid or revoked.`,
+      400,
+      'API_KEY_INVALID'
+    );
+  }
+
+  if (status === 403 || apiStatus === 'PERMISSION_DENIED') {
+    return new PlacesApiError(
+      `Google Places API (New) permission denied on ${keySource} (${reason || apiStatus || '403'}): ${
+        rawMessage || 'Verify Places API (New) is enabled and domain HTTP referrers include this host.'
+      }`,
+      403,
+      reason || 'PERMISSION_DENIED'
+    );
+  }
+
+  return new PlacesApiError(
+    rawMessage || `Google Places API returned HTTP ${status}.`,
+    status >= 400 && status < 600 ? status : 502,
+    reason || apiStatus || 'UPSTREAM_ERROR'
+  );
+}
+
 interface GoogleAutocompleteResponse {
   suggestions?: Array<{
     placePrediction?: {
@@ -109,18 +252,20 @@ interface GoogleAutocompleteResponse {
       types?: string[];
     };
   }>;
-  error?: { message?: string; status?: string; code?: number };
+  error?: GoogleErrorPayload;
 }
 
 export async function fetchIndiaPlaceAutocomplete(params: {
   input: string;
   sessionToken?: string;
   biasCenter?: { latitude: number; longitude: number; radiusMeters?: number };
+  referer?: string;
 }): Promise<PlaceSuggestion[]> {
-  const apiKey = getPlacesApiKey();
-  if (!apiKey) {
+  const safeReferer = sanitizeSafeReferer(params.referer);
+  const candidates = getCandidateApiKeys(safeReferer);
+  if (candidates.length === 0) {
     throw new PlacesApiError(
-      'Google Places API key (PLACES_API_KEY) is not configured on the server.',
+      'Google Places API key (PLACES_API_KEY / VITE_GOOGLE_MAPS_API_KEY) is not configured on the server.',
       503,
       'PLACES_NOT_CONFIGURED'
     );
@@ -154,58 +299,71 @@ export async function fetchIndiaPlaceAutocomplete(params: {
     };
   }
 
-  // Places API (New) Autocomplete endpoint (no automatic retry on 429/403/400)
-  // Ref: https://developers.google.com/maps/documentation/places/web-service/place-autocomplete?utm_campaign=gmp_mcp_codeassist_v1_aistudio
-  const response = await fetch(`${PLACES_API_BASE}/places:autocomplete`, {
-    method: 'POST',
-    headers: {
+  let lastError: PlacesApiError | null = null;
+
+  for (let i = 0; i < candidates.length; i += 1) {
+    const candidate = candidates[i];
+    const headers: Record<string, string> = {
       'Content-Type': 'application/json',
-      'X-Goog-Api-Key': apiKey,
+      'X-Goog-Api-Key': candidate.key,
       'X-Goog-Maps-Solution-ID': GMP_SOLUTION_ID,
       'X-Goog-FieldMask': AUTOCOMPLETE_FIELDS,
-    },
-    body: JSON.stringify(body),
-  });
-
-  const data = (await response.json().catch(() => ({}))) as GoogleAutocompleteResponse;
-
-  if (!response.ok) {
-    const status = response.status;
-    if (status === 429) {
-      throw new PlacesApiError('Location search rate limit reached. Please wait a moment and try again.', 429, 'RESOURCE_EXHAUSTED');
+    };
+    if (safeReferer) {
+      headers.Referer = safeReferer;
     }
-    if (status === 403) {
-      throw new PlacesApiError(
-        'Google Places API (New) permission denied. Verify that Places API (New) is enabled for PLACES_API_KEY.',
-        403,
-        'PERMISSION_DENIED'
+
+    // Places API (New) Autocomplete endpoint (no retry on same key; only tries alternate configured key on 403 restriction)
+    // Ref: https://developers.google.com/maps/documentation/places/web-service/place-autocomplete?utm_campaign=gmp_mcp_codeassist_v1_aistudio
+    let response: globalThis.Response;
+    try {
+      response = await fetch(`${PLACES_API_BASE}/places:autocomplete`, {
+        method: 'POST',
+        headers,
+        body: JSON.stringify(body),
+      });
+    } catch (networkErr) {
+      lastError = new PlacesApiError(
+        `Network error reaching Google Places API (${networkErr instanceof Error ? networkErr.message : 'connection failed'}).`,
+        502,
+        'NETWORK_ERROR'
       );
+      break;
     }
-    throw new PlacesApiError(
-      data.error?.message || 'Unable to fetch location suggestions right now.',
-      status >= 400 && status < 600 ? status : 502,
-      data.error?.status || 'UPSTREAM_ERROR'
-    );
+
+    const data = (await response.json().catch(() => ({}))) as GoogleAutocompleteResponse;
+
+    if (!response.ok) {
+      const classified = classifyGooglePlacesError(response.status, data.error, candidate.source);
+      lastError = classified;
+      // Only fall through to a second configured key when the first key is blocked by 403/domain restriction
+      if (response.status === 403 && i < candidates.length - 1) {
+        continue;
+      }
+      throw classified;
+    }
+
+    const suggestions = data.suggestions || [];
+    return suggestions
+      .filter((s) => Boolean(s.placePrediction?.placeId))
+      .map((s) => {
+        const pred = s.placePrediction!;
+        const description = pred.text?.text || '';
+        const mainText = pred.structuredFormat?.mainText?.text || description.split(',')[0]?.trim() || description;
+        const secondaryText =
+          pred.structuredFormat?.secondaryText?.text ||
+          description.split(',').slice(1).join(',').trim();
+        return {
+          placeId: pred.placeId!,
+          description,
+          mainText,
+          secondaryText,
+          types: Array.isArray(pred.types) ? pred.types : [],
+        };
+      });
   }
 
-  const suggestions = data.suggestions || [];
-  return suggestions
-    .filter((s) => Boolean(s.placePrediction?.placeId))
-    .map((s) => {
-      const pred = s.placePrediction!;
-      const description = pred.text?.text || '';
-      const mainText = pred.structuredFormat?.mainText?.text || description.split(',')[0]?.trim() || description;
-      const secondaryText =
-        pred.structuredFormat?.secondaryText?.text ||
-        description.split(',').slice(1).join(',').trim();
-      return {
-        placeId: pred.placeId!,
-        description,
-        mainText,
-        secondaryText,
-        types: Array.isArray(pred.types) ? pred.types : [],
-      };
-    });
+  throw lastError || new PlacesApiError('Unable to fetch location suggestions right now.', 502, 'UPSTREAM_ERROR');
 }
 
 interface GoogleAddressComponent {
@@ -216,12 +374,13 @@ interface GoogleAddressComponent {
 
 interface GooglePlaceDetailsResponse {
   id?: string;
+  displayName?: { text?: string };
   formattedAddress?: string;
   shortFormattedAddress?: string;
   addressComponents?: GoogleAddressComponent[];
   location?: { latitude?: number; longitude?: number };
   types?: string[];
-  error?: { message?: string; status?: string; code?: number };
+  error?: GoogleErrorPayload;
 }
 
 function findAddressComponent(components: GoogleAddressComponent[], preferredTypes: string[]): string {
@@ -234,12 +393,14 @@ function findAddressComponent(components: GoogleAddressComponent[], preferredTyp
 
 export async function fetchIndiaPlaceDetails(
   placeId: string,
-  sessionToken?: string
+  sessionToken?: string,
+  referer?: string
 ): Promise<ResolvedPlaceLocation> {
-  const apiKey = getPlacesApiKey();
-  if (!apiKey) {
+  const safeReferer = sanitizeSafeReferer(referer);
+  const candidates = getCandidateApiKeys(safeReferer);
+  if (candidates.length === 0) {
     throw new PlacesApiError(
-      'Google Places API key (PLACES_API_KEY) is not configured on the server.',
+      'Google Places API key (PLACES_API_KEY / VITE_GOOGLE_MAPS_API_KEY) is not configured on the server.',
       503,
       'PLACES_NOT_CONFIGURED'
     );
@@ -255,76 +416,90 @@ export async function fetchIndiaPlaceDetails(
     url.searchParams.set('sessionToken', sessionToken);
   }
 
-  // Places API (New) Place Details endpoint using Essentials SKU field mask
-  const response = await fetch(url.toString(), {
-    method: 'GET',
-    headers: {
+  let lastError: PlacesApiError | null = null;
+
+  for (let i = 0; i < candidates.length; i += 1) {
+    const candidate = candidates[i];
+    const headers: Record<string, string> = {
       'Content-Type': 'application/json',
-      'X-Goog-Api-Key': apiKey,
+      'X-Goog-Api-Key': candidate.key,
       'X-Goog-Maps-Solution-ID': GMP_SOLUTION_ID,
       'X-Goog-FieldMask': PLACE_DETAILS_ESSENTIALS_FIELDS,
-    },
-  });
-
-  const data = (await response.json().catch(() => ({}))) as GooglePlaceDetailsResponse;
-
-  if (!response.ok) {
-    const status = response.status;
-    if (status === 429) {
-      throw new PlacesApiError('Location details rate limit reached. Please retry shortly.', 429, 'RESOURCE_EXHAUSTED');
+    };
+    if (safeReferer) {
+      headers.Referer = safeReferer;
     }
-    if (status === 403) {
-      throw new PlacesApiError(
-        'Google Places API (New) permission denied. Verify Places API (New) is enabled for PLACES_API_KEY.',
-        403,
-        'PERMISSION_DENIED'
+
+    let response: globalThis.Response;
+    try {
+      response = await fetch(url.toString(), {
+        method: 'GET',
+        headers,
+      });
+    } catch (networkErr) {
+      lastError = new PlacesApiError(
+        `Network error retrieving Google Place details (${networkErr instanceof Error ? networkErr.message : 'connection failed'}).`,
+        502,
+        'NETWORK_ERROR'
       );
+      break;
     }
-    throw new PlacesApiError(
-      data.error?.message || 'Unable to retrieve place details.',
-      status >= 400 && status < 600 ? status : 502,
-      data.error?.status || 'UPSTREAM_ERROR'
-    );
-  }
 
-  const components = Array.isArray(data.addressComponents) ? data.addressComponents : [];
-  const fullAddress = data.formattedAddress || data.shortFormattedAddress || '';
-  const shortAddress = data.shortFormattedAddress || fullAddress;
+    const data = (await response.json().catch(() => ({}))) as GooglePlaceDetailsResponse;
 
-  const city = findAddressComponent(components, [
-    'locality',
-    'administrative_area_level_2',
-    'administrative_area_level_3',
-  ]);
-  const state = findAddressComponent(components, ['administrative_area_level_1']);
-  const postalCode =
-    findAddressComponent(components, ['postal_code']) || extractIndianPinCode(fullAddress);
-  const locality =
-    findAddressComponent(components, [
+    if (!response.ok) {
+      const classified = classifyGooglePlacesError(response.status, data.error, candidate.source);
+      lastError = classified;
+      if (response.status === 403 && i < candidates.length - 1) {
+        continue;
+      }
+      throw classified;
+    }
+
+    const components = Array.isArray(data.addressComponents) ? data.addressComponents : [];
+    const fullAddress = data.formattedAddress || data.shortFormattedAddress || '';
+    const shortAddress = data.shortFormattedAddress || fullAddress;
+    const displayName = (data.displayName?.text || '').trim();
+
+    const city = findAddressComponent(components, [
+      'locality',
+      'administrative_area_level_2',
+      'administrative_area_level_3',
+    ]);
+    const state = findAddressComponent(components, ['administrative_area_level_1']);
+    const postalCode =
+      findAddressComponent(components, ['postal_code']) || extractIndianPinCode(fullAddress);
+    const subLocalityComp = findAddressComponent(components, [
       'sublocality_level_1',
       'sublocality',
       'neighborhood',
       'sublocality_level_2',
       'sublocality_level_3',
       'route',
-      'locality',
-    ]) || city;
+    ]);
+    const locality =
+      subLocalityComp ||
+      (displayName && displayName.toLowerCase() !== city.toLowerCase() ? displayName : '') ||
+      city;
 
-  const latitude = typeof data.location?.latitude === 'number' ? data.location.latitude : 0;
-  const longitude = typeof data.location?.longitude === 'number' ? data.location.longitude : 0;
+    const latitude = typeof data.location?.latitude === 'number' ? data.location.latitude : 0;
+    const longitude = typeof data.location?.longitude === 'number' ? data.location.longitude : 0;
 
-  return {
-    placeId: data.id || placeId,
-    fullAddress,
-    shortAddress,
-    locality,
-    city,
-    state,
-    postalCode,
-    latitude: Number(latitude.toFixed(6)),
-    longitude: Number(longitude.toFixed(6)),
-    types: Array.isArray(data.types) ? data.types : [],
-  };
+    return {
+      placeId: data.id || placeId,
+      fullAddress,
+      shortAddress,
+      locality,
+      city,
+      state,
+      postalCode,
+      latitude: Number(latitude.toFixed(6)),
+      longitude: Number(longitude.toFixed(6)),
+      types: Array.isArray(data.types) ? data.types : [],
+    };
+  }
+
+  throw lastError || new PlacesApiError('Unable to retrieve place details.', 502, 'UPSTREAM_ERROR');
 }
 
 interface GoogleNearbyResponse {

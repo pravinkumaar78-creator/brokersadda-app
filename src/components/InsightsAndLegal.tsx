@@ -209,9 +209,9 @@ export function AboutAndLegalView({
             </p>
           </div>
           <div className="border border-[#E8EBEF] p-6 bg-[#F7F8FA]">
-            <h2 className="text-base font-semibold text-[#263B59] mb-2">Verified Mobile Discovery</h2>
+            <h2 className="text-base font-semibold text-[#263B59] mb-2">Authenticated Discovery</h2>
             <p className="text-xs text-[#78818C] leading-relaxed">
-              Full property dossiers—configurations, carpet areas, top five amenities, and videos—are unlocked server-side only after verified Mobile OTP login.
+              Full property dossiers—configurations, carpet areas, top five amenities, and videos—are unlocked server-side only for signed-in BrokersAdda.in members.
             </p>
           </div>
           <div className="border border-[#E8EBEF] p-6 bg-[#F7F8FA]">
@@ -253,13 +253,71 @@ export function AboutAndLegalView({
     contact: 'Contact Platform Desk',
   };
 
+  const [contactName, setContactName] = useState('');
+  const [contactMobile, setContactMobile] = useState('');
+  const [contactEmail, setContactEmail] = useState('');
+  const [contactSubject, setContactSubject] = useState('Property Enquiry');
+  const [contactMessage, setContactMessage] = useState('');
+  const [contactSubmitting, setContactSubmitting] = useState(false);
+  const [contactDone, setContactDone] = useState<string | null>(null);
+  const [contactErr, setContactErr] = useState<string | null>(null);
+
+  const submitContactForm = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setContactErr(null);
+    const cleanedMobile = contactMobile.replace(/\D/g, '');
+    const tenDigit = cleanedMobile.length === 12 && cleanedMobile.startsWith('91')
+      ? cleanedMobile.slice(2)
+      : cleanedMobile;
+    if (contactName.trim().length < 2) {
+      setContactErr('Please enter your full name.');
+      return;
+    }
+    if (!/^[6-9]\d{9}$/.test(tenDigit)) {
+      setContactErr('Please enter a valid 10-digit Indian mobile number starting with 6-9.');
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contactEmail.trim())) {
+      setContactErr('Please enter a valid email address.');
+      return;
+    }
+    if (contactMessage.trim().length < 10) {
+      setContactErr('Please enter a brief message (at least 10 characters).');
+      return;
+    }
+
+    setContactSubmitting(true);
+    try {
+      const res = await apiRequest<{ ok: boolean; message: string; referenceId: string }>('/api/contact', {
+        method: 'POST',
+        body: {
+          fullName: contactName.trim(),
+          mobile: tenDigit,
+          email: contactEmail.trim(),
+          subject: contactSubject,
+          message: contactMessage.trim(),
+        },
+      });
+      setContactDone(res.message);
+      setContactName('');
+      setContactMobile('');
+      setContactEmail('');
+      setContactSubject('Property Enquiry');
+      setContactMessage('');
+    } catch (err) {
+      setContactErr(err instanceof Error ? err.message : 'Unable to submit your enquiry. Please try again.');
+    } finally {
+      setContactSubmitting(false);
+    }
+  };
+
   const docKey = legalDoc || 'privacy';
 
   return (
     <section className="max-w-[880px] mx-auto px-5 md:px-8 py-14 md:py-16 space-y-8">
       <header className="border-b border-[#E8EBEF] pb-6">
         <p className="text-xs font-medium tracking-widest uppercase text-[#C8A96B] mb-2">
-          Compliance & Governance
+          {docKey === 'contact' ? 'BrokersAdda.in Desk' : 'Compliance & Governance'}
         </p>
         <h1 className="text-3xl font-semibold text-[#263B59]">{titles[docKey]}</h1>
       </header>
@@ -268,10 +326,10 @@ export function AboutAndLegalView({
         {docKey === 'privacy' && (
           <>
             <p>
-              BrokersAdda.in collects only minimal personal details required to verify your mobile number via one-time OTP and connect you with the allotted realtor when you explicitly submit a site visit request.
+              BrokersAdda.in collects only minimal personal details required to authenticate your account securely and connect you with the allotted realtor when you explicitly submit a site visit request.
             </p>
             <p>
-              We never display client or realtor mobile numbers publicly on any page. One-time verification codes are stored strictly as cryptographic hashes with automatic expiry and rate limits. Your data is never resold to competing brokers.
+              We never display client or realtor mobile numbers publicly on any page. Account passwords are stored strictly as salted cryptographic hashes (scrypt), and login endpoints enforce server-side rate limits. Your data is never resold to competing brokers.
             </p>
             <p>
               Under applicable Indian digital personal data protection regulations, you may request access to or deletion of your personal records using the verified workflow below.
@@ -332,81 +390,218 @@ export function AboutAndLegalView({
             </div>
           </div>
         )}
-        {(docKey === 'grievance' || docKey === 'contact') && (
+        {docKey === 'grievance' && (
           <p>
-            To protect privacy across the platform, BrokersAdda.in does not publish public mobile numbers. Use the structured Grievance, Privacy & Platform Desk form below—every submission is logged directly for our Compliance & Admin Team.
+            To protect privacy across the platform, BrokersAdda.in does not publish public mobile numbers. Use the structured Grievance & Data Protection form below—every submission is logged directly for our Compliance & Admin Team.
+          </p>
+        )}
+        {docKey === 'contact' && (
+          <p>
+            Reach out to the BrokersAdda.in Platform Desk for property discovery assistance, realtor partnerships, or listing support. Your contact details remain strictly private and are reviewed only by our authorized Admin Team.
           </p>
         )}
       </div>
 
-      {/* Data Access / Deletion / Grievance Request Workflow */}
-      <div className="border border-[#E8EBEF] bg-[#F7F8FA] p-6 md:p-8 max-w-2xl">
-        <div className="flex items-center gap-2 text-sm font-semibold text-[#263B59] mb-2">
-          <ShieldCheck className="w-4 h-4 text-[#C8A96B]" />
-          Personal Data Access, Deletion & Grievance Desk
-        </div>
-        <p className="text-xs text-[#78818C] mb-5">
-          Submit a verified request to access your stored records, erase your account data, or raise a platform compliance query.
-        </p>
-
-        {reqDone ? (
-          <div className="border border-[#26845B]/30 bg-white p-4 text-xs text-[#26845B] flex items-center gap-2">
-            <CheckCircle2 className="w-4 h-4 shrink-0" /> {reqDone}
+      {docKey === 'contact' ? (
+        <div className="border border-[#E8EBEF] bg-[#F7F8FA] p-6 md:p-8 max-w-2xl">
+          <div className="flex items-center gap-2 text-sm font-semibold text-[#263B59] mb-2">
+            <ShieldCheck className="w-4 h-4 text-[#C8A96B]" />
+            Contact Us — BrokersAdda.in Desk
           </div>
-        ) : (
-          <form onSubmit={submitPrivacyRequest} className="space-y-3.5">
-            {reqErr && <p className="text-xs text-red-700">{reqErr}</p>}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <p className="text-xs text-[#78818C] mb-5">
+            All fields marked with * are required. Our team responds to verified enquiries on priority.
+          </p>
+
+          {contactDone ? (
+            <div className="border border-[#26845B]/30 bg-white p-4 text-xs text-[#26845B] space-y-3">
+              <div className="flex items-center gap-2 font-medium">
+                <CheckCircle2 className="w-4 h-4 shrink-0" /> {contactDone}
+              </div>
+              <button
+                type="button"
+                onClick={() => setContactDone(null)}
+                className="text-[#263B59] underline text-xs font-medium"
+              >
+                Send another enquiry
+              </button>
+            </div>
+          ) : (
+            <form onSubmit={submitContactForm} className="space-y-4">
+              {contactErr && (
+                <div className="border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs text-red-700">
+                  {contactErr}
+                </div>
+              )}
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div>
+                  <label htmlFor="contact-fullname" className="block text-xs font-medium text-[#252B33] mb-1">
+                    Full Name *
+                  </label>
+                  <input
+                    id="contact-fullname"
+                    type="text"
+                    required
+                    value={contactName}
+                    onChange={(e) => setContactName(e.target.value)}
+                    placeholder="e.g. Rajesh Sharma"
+                    className="w-full px-3 py-2.5 text-sm bg-white border border-[#E8EBEF] focus:outline-none focus:border-[#263B59]"
+                  />
+                </div>
+                <div>
+                  <label htmlFor="contact-mobile" className="block text-xs font-medium text-[#252B33] mb-1">
+                    Mobile Number (+91) *
+                  </label>
+                  <div className="flex">
+                    <span className="inline-flex items-center px-3 text-xs font-medium bg-[#EFECE6] border border-r-0 border-[#E8EBEF] text-[#263B59]">
+                      +91
+                    </span>
+                    <input
+                      id="contact-mobile"
+                      type="tel"
+                      required
+                      inputMode="numeric"
+                      maxLength={10}
+                      value={contactMobile}
+                      onChange={(e) => setContactMobile(e.target.value.replace(/\D/g, '').slice(0, 10))}
+                      placeholder="10-digit mobile number"
+                      className="w-full px-3 py-2.5 text-sm bg-white border border-[#E8EBEF] font-mono tabular-nums focus:outline-none focus:border-[#263B59]"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div>
+                  <label htmlFor="contact-email" className="block text-xs font-medium text-[#252B33] mb-1">
+                    Email Address *
+                  </label>
+                  <input
+                    id="contact-email"
+                    type="email"
+                    required
+                    value={contactEmail}
+                    onChange={(e) => setContactEmail(e.target.value)}
+                    placeholder="name@example.com"
+                    className="w-full px-3 py-2.5 text-sm bg-white border border-[#E8EBEF] focus:outline-none focus:border-[#263B59]"
+                  />
+                </div>
+                <div>
+                  <label htmlFor="contact-subject" className="block text-xs font-medium text-[#252B33] mb-1">
+                    Subject / Enquiry Type *
+                  </label>
+                  <select
+                    id="contact-subject"
+                    required
+                    value={contactSubject}
+                    onChange={(e) => setContactSubject(e.target.value)}
+                    className="w-full px-3 py-2.5 text-sm bg-white border border-[#E8EBEF] focus:outline-none focus:border-[#263B59]"
+                  >
+                    <option value="Property Enquiry">Property Enquiry</option>
+                    <option value="Site Visit & Realtor Assistance">Site Visit &amp; Realtor Assistance</option>
+                    <option value="Realtor Partnership / Onboarding">Realtor Partnership / Onboarding</option>
+                    <option value="Listing Support / Verification">Listing Support / Verification</option>
+                    <option value="Feedback / Grievance">Feedback / Grievance</option>
+                    <option value="General Enquiry">General Enquiry</option>
+                  </select>
+                </div>
+              </div>
+
               <div>
-                <label className="block text-xs font-medium text-[#252B33] mb-1">Request Type</label>
-                <select
-                  value={reqType}
-                  onChange={(e) => setReqType(e.target.value as 'Access' | 'Deletion')}
-                  className="w-full px-3 py-2 text-sm bg-white border border-[#E8EBEF]"
-                >
-                  <option value="Access">Data Access / General Inquiry</option>
-                  <option value="Deletion">Personal Data Deletion Request</option>
-                </select>
+                <label htmlFor="contact-message" className="block text-xs font-medium text-[#252B33] mb-1">
+                  Message *
+                </label>
+                <textarea
+                  id="contact-message"
+                  rows={4}
+                  required
+                  value={contactMessage}
+                  onChange={(e) => setContactMessage(e.target.value)}
+                  placeholder="Share your preferred city, locality, budget, or query details..."
+                  className="w-full px-3 py-2.5 text-sm bg-white border border-[#E8EBEF] focus:outline-none focus:border-[#263B59]"
+                />
+              </div>
+
+              <button
+                type="submit"
+                disabled={contactSubmitting}
+                className="px-6 py-2.5 bg-[#263B59] text-white text-xs font-medium hover:bg-[#1c2d45] disabled:opacity-50"
+              >
+                {contactSubmitting ? 'Submitting...' : 'Submit Enquiry'}
+              </button>
+            </form>
+          )}
+        </div>
+      ) : (
+        /* Data Access / Deletion / Grievance Request Workflow */
+        <div className="border border-[#E8EBEF] bg-[#F7F8FA] p-6 md:p-8 max-w-2xl">
+          <div className="flex items-center gap-2 text-sm font-semibold text-[#263B59] mb-2">
+            <ShieldCheck className="w-4 h-4 text-[#C8A96B]" />
+            Personal Data Access, Deletion &amp; Grievance Desk
+          </div>
+          <p className="text-xs text-[#78818C] mb-5">
+            Submit a verified request to access your stored records, erase your account data, or raise a platform compliance query.
+          </p>
+
+          {reqDone ? (
+            <div className="border border-[#26845B]/30 bg-white p-4 text-xs text-[#26845B] flex items-center gap-2">
+              <CheckCircle2 className="w-4 h-4 shrink-0" /> {reqDone}
+            </div>
+          ) : (
+            <form onSubmit={submitPrivacyRequest} className="space-y-3.5">
+              {reqErr && <p className="text-xs text-red-700">{reqErr}</p>}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-xs font-medium text-[#252B33] mb-1">Request Type</label>
+                  <select
+                    value={reqType}
+                    onChange={(e) => setReqType(e.target.value as 'Access' | 'Deletion')}
+                    className="w-full px-3 py-2 text-sm bg-white border border-[#E8EBEF]"
+                  >
+                    <option value="Access">Data Access / General Inquiry</option>
+                    <option value="Deletion">Personal Data Deletion Request</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="block text-xs font-medium text-[#252B33] mb-1">Full Name *</label>
+                  <input
+                    type="text"
+                    required
+                    value={reqName}
+                    onChange={(e) => setReqName(e.target.value)}
+                    className="w-full px-3 py-2 text-sm bg-white border border-[#E8EBEF]"
+                  />
+                </div>
               </div>
               <div>
-                <label className="block text-xs font-medium text-[#252B33] mb-1">Full Name *</label>
+                <label className="block text-xs font-medium text-[#252B33] mb-1">Registered Email or Mobile *</label>
                 <input
                   type="text"
                   required
-                  value={reqName}
-                  onChange={(e) => setReqName(e.target.value)}
+                  value={reqContact}
+                  onChange={(e) => setReqContact(e.target.value)}
                   className="w-full px-3 py-2 text-sm bg-white border border-[#E8EBEF]"
                 />
               </div>
-            </div>
-            <div>
-              <label className="block text-xs font-medium text-[#252B33] mb-1">Registered Email or Mobile *</label>
-              <input
-                type="text"
-                required
-                value={reqContact}
-                onChange={(e) => setReqContact(e.target.value)}
-                className="w-full px-3 py-2 text-sm bg-white border border-[#E8EBEF]"
-              />
-            </div>
-            <div>
-              <label className="block text-xs font-medium text-[#252B33] mb-1">Details</label>
-              <textarea
-                rows={3}
-                value={reqDetails}
-                onChange={(e) => setReqDetails(e.target.value)}
-                className="w-full px-3 py-2 text-sm bg-white border border-[#E8EBEF]"
-              />
-            </div>
-            <button
-              type="submit"
-              className="px-5 py-2.5 bg-[#263B59] text-white text-xs font-medium hover:bg-[#1c2d45]"
-            >
-              Submit Request
-            </button>
-          </form>
-        )}
-      </div>
+              <div>
+                <label className="block text-xs font-medium text-[#252B33] mb-1">Details</label>
+                <textarea
+                  rows={3}
+                  value={reqDetails}
+                  onChange={(e) => setReqDetails(e.target.value)}
+                  className="w-full px-3 py-2 text-sm bg-white border border-[#E8EBEF]"
+                />
+              </div>
+              <button
+                type="submit"
+                className="px-5 py-2.5 bg-[#263B59] text-white text-xs font-medium hover:bg-[#1c2d45]"
+              >
+                Submit Request
+              </button>
+            </form>
+          )}
+        </div>
+      )}
     </section>
   );
 }

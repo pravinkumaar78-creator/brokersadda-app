@@ -11,6 +11,21 @@ import {
   Calendar,
   MessageCircle,
   ShieldCheck,
+  ChevronDown,
+  ChevronUp,
+  Waves,
+  Dumbbell,
+  Trees,
+  Building2,
+  Trophy,
+  Footprints,
+  Baby,
+  HeartPulse,
+  Film,
+  Car,
+  Zap,
+  Droplets,
+  Wifi,
 } from 'lucide-react';
 import {
   AdvertisementItem,
@@ -24,6 +39,7 @@ import { maskReraInText } from '../lib/reraMask.ts';
 import { auth, removeListingBookmark, saveListingBookmark } from '../lib/firebase.ts';
 import { AdSlot, ResilientImage } from './BrandChrome.tsx';
 import { AppRoute } from './Header.tsx';
+import { trackEvent } from '../lib/analyticsTracker.ts';
 
 interface PropertyDetailViewProps {
   listingId: string;
@@ -71,6 +87,26 @@ function getEmbedUrl(url: string, platform?: string): string | null {
   return null;
 }
 
+function getAmenityIcon(label: string): React.ReactNode {
+  const lower = label.toLowerCase();
+  const cls = 'w-4 h-4 text-[#263B59] shrink-0 stroke-[1.75]';
+  if (/pool|swim|aqua|splash/.test(lower)) return <Waves className={cls} />;
+  if (/gym|fitness|workout|crossfit/.test(lower)) return <Dumbbell className={cls} />;
+  if (/park|garden|green|landscape|oxygen|lawn|tree|nature|terrace/.test(lower)) return <Trees className={cls} />;
+  if (/security|cctv|gated|intercom|access|fire|guard/.test(lower)) return <ShieldCheck className={cls} />;
+  if (/club|lounge|banquet|hall|retail|plaza|business|concierge|caf/.test(lower)) return <Building2 className={cls} />;
+  if (/cricket|badminton|tennis|futsal|sport|court|indoor game|billiard|squash/.test(lower)) return <Trophy className={cls} />;
+  if (/jog|walk|cycle|track|reflexology/.test(lower)) return <Footprints className={cls} />;
+  if (/kid|child|creche|play area|tot/.test(lower)) return <Baby className={cls} />;
+  if (/yoga|meditation|sauna|spa|wellness|steam|jacuzzi/.test(lower)) return <HeartPulse className={cls} />;
+  if (/theatre|theater|cinema|amphitheat|mini/.test(lower)) return <Film className={cls} />;
+  if (/park(ing)|ev |charg|valet/.test(lower)) return <Car className={cls} />;
+  if (/power|backup|solar|lift|elevator/.test(lower)) return <Zap className={cls} />;
+  if (/water|rain|stp|harvest/.test(lower)) return <Droplets className={cls} />;
+  if (/wi-?fi|fiber|smart|broadband/.test(lower)) return <Wifi className={cls} />;
+  return <CheckCircle2 className={cls} />;
+}
+
 export function PropertyDetailView({
   listingId,
   user,
@@ -86,8 +122,9 @@ export function PropertyDetailView({
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [activeImage, setActiveImage] = useState<string>('');
-  const [activeFloorPlan, setActiveFloorPlan] = useState<string | null>(null);
+  const [fallbackNoticePlanId, setFallbackNoticePlanId] = useState<string | null>(null);
   const [showVideo, setShowVideo] = useState(false);
+  const [showAllAmenities, setShowAllAmenities] = useState(false);
 
   // Site Visit Request State
   const tomorrow = new Date(Date.now() + 86400000).toISOString().slice(0, 10);
@@ -114,6 +151,7 @@ export function PropertyDetailView({
 
   useEffect(() => {
     let active = true;
+    setShowAllAmenities(false);
     const load = async () => {
       setLoading(true);
       setError(null);
@@ -124,6 +162,12 @@ export function PropertyDetailView({
         if (active) {
           setData(res.listing);
           setActiveImage(res.listing.mainImage);
+          trackEvent('property_view', {
+            listingId: res.listing.id,
+            pageUrl: `/property/${encodeURIComponent(res.listing.id)}`,
+            pageTitle: res.listing.title,
+            imageUrl: res.listing.mainImage,
+          });
         }
       } catch (err) {
         if (active) setError(err instanceof Error ? err.message : 'Unable to load listing.');
@@ -211,6 +255,11 @@ export function PropertyDetailView({
         },
       });
       setVisitResult(res);
+      trackEvent('site_visit_submit', {
+        listingId: data.id,
+        pageUrl: `/property/${encodeURIComponent(data.id)}`,
+        pageTitle: data.title,
+      });
     } catch (err) {
       setVisitError(err instanceof Error ? err.message : 'Failed to submit site visit request.');
     } finally {
@@ -290,11 +339,18 @@ export function PropertyDetailView({
             Login to discover complete property information.
           </h2>
           <p className="text-sm text-[#78818C] leading-relaxed mb-7">
-            Verify your Indian mobile number via one-time OTP to unlock carpet areas, configurations, pricing ranges, possession timeline, loan eligibility, top five amenities, nearby location advantages, property video, and private site visit booking.
+            Sign in with your BrokersAdda.in account to unlock carpet areas, configurations, pricing ranges, possession timeline, loan eligibility, top five amenities, nearby location advantages, property video, and private site visit booking.
           </p>
           <button
             type="button"
-            onClick={() => onOpenAuth('client')}
+            onClick={() => {
+              trackEvent('enquiry_click', {
+                listingId: data.id,
+                pageUrl: `/property/${encodeURIComponent(data.id)}`,
+                pageTitle: data.title,
+              });
+              onOpenAuth('client');
+            }}
             className="px-7 py-3 bg-[#263B59] text-white text-sm font-medium hover:bg-[#1c2d45] transition-colors"
           >
             Unlock Property Details
@@ -379,7 +435,19 @@ export function PropertyDetailView({
                   <button
                     key={`${imgUrl}-${i}`}
                     type="button"
-                    onClick={() => setActiveImage(imgUrl)}
+                    onClick={() => {
+                      setActiveImage(imgUrl);
+                      trackEvent('gallery_interaction', {
+                        listingId: full.id,
+                        imageUrl: imgUrl,
+                        pageUrl: `/property/${encodeURIComponent(full.id)}`,
+                      });
+                      trackEvent('image_view', {
+                        listingId: full.id,
+                        imageUrl: imgUrl,
+                        pageUrl: `/property/${encodeURIComponent(full.id)}`,
+                      });
+                    }}
                     className={`aspect-[4/3] overflow-hidden border transition-colors ${
                       activeImage === imgUrl ? 'border-[#263B59]' : 'border-[#E8EBEF] opacity-75 hover:opacity-100'
                     }`}
@@ -488,74 +556,273 @@ export function PropertyDetailView({
             )}
           </section>
 
-          {/* FLOOR PLANS & MASTER LAYOUT (SEPARATE FROM PROJECT GALLERY) */}
-          {((full.floorPlanImages && full.floorPlanImages.length > 0) || full.reraVerificationStatus) && (
+          {/* UNIT PLANS & FLOOR PLANS (SERVER-BLURRED PREVIEW + GET ON WHATSAPP) */}
+          {(((full.unitPlanPreviews && full.unitPlanPreviews.length > 0) || full.reraVerificationStatus)) && (
             <section className="border-t border-[#E8EBEF] pt-10">
-              <p className="text-xs font-medium tracking-widest uppercase text-[#C8A96B] mb-1.5">
-                02B. Layout & Unit Plans
-              </p>
-              <h2 className="text-2xl font-semibold text-[#263B59] mb-2">
-                Floor Plans & Master Layout
-              </h2>
-              {full.floorPlanImages && full.floorPlanImages.length > 0 ? (
-                <>
-                  <p className="text-xs text-[#78818C] mb-6">
-                    Click any floor plan to inspect dimensions and room layout in larger detail.
+              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-2">
+                <div>
+                  <p className="text-xs font-medium tracking-widest uppercase text-[#C8A96B] mb-1.5">
+                    02B. Layout &amp; Unit Plans
                   </p>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    {full.floorPlanImages.map((planUrl, idx) => (
+                  <h2 className="text-2xl font-semibold text-[#263B59]">
+                    Unit Plans &amp; Floor Plans
+                  </h2>
+                </div>
+                {full.unitPlanPreviews && full.unitPlanPreviews.length > 0 && (
+                  <p className="text-xs text-[#78818C] tabular-nums">
+                    {full.unitPlanPreviews.length}{' '}
+                    {full.unitPlanPreviews.length === 1 ? 'Unit Plan' : 'Unit Plans'} Available
+                  </p>
+                )}
+              </div>
+
+              {full.unitPlanPreviews && full.unitPlanPreviews.length > 0 ? (
+                <>
+                  <p className="text-xs text-[#78818C] mb-6 leading-relaxed">
+                    Preview each layout below and request the complete high-resolution floor plan directly from the assigned BrokersAdda.in realtor on WhatsApp.
+                  </p>
+
+                  {!full.unitPlanWhatsApp?.available && (
+                    <div
+                      className="mb-5 border border-[#D99A37]/40 bg-[#D99A37]/5 p-4 text-xs text-[#252B33] flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                      role="status"
+                    >
+                      <div className="space-y-1">
+                        <p className="font-semibold text-[#263B59]">
+                          Direct Realtor WhatsApp Currently Unavailable
+                        </p>
+                        <p className="text-[#78818C] leading-relaxed">
+                          {full.unitPlanWhatsApp?.fallbackMessage ||
+                            'No approved realtor WhatsApp contact is currently assigned to this property. Please use our verified platform desk below.'}
+                        </p>
+                        {(full.unitPlanWhatsApp?.fallbackContactEmail ||
+                          full.unitPlanWhatsApp?.fallbackContactPhone) && (
+                          <p className="text-[#263B59] font-medium pt-0.5">
+                            {full.unitPlanWhatsApp.fallbackContactEmail && (
+                              <span>Desk Email: {full.unitPlanWhatsApp.fallbackContactEmail}</span>
+                            )}
+                            {full.unitPlanWhatsApp.fallbackContactEmail &&
+                              full.unitPlanWhatsApp.fallbackContactPhone && <span> · </span>}
+                            {full.unitPlanWhatsApp.fallbackContactPhone && (
+                              <span>Phone: {full.unitPlanWhatsApp.fallbackContactPhone}</span>
+                            )}
+                          </p>
+                        )}
+                      </div>
                       <button
-                        key={`${planUrl}-${idx}`}
                         type="button"
-                        onClick={() => setActiveFloorPlan(planUrl)}
-                        className="group border border-[#E8EBEF] bg-[#F7F8FA] overflow-hidden text-left hover:border-[#263B59] transition-colors"
+                        onClick={() => onNavigate({ page: 'legal', doc: 'contact' })}
+                        className="px-4 py-2 bg-[#263B59] text-white text-xs font-medium hover:bg-[#1c2d45] transition-colors whitespace-nowrap shrink-0"
                       >
-                        <div className="aspect-[16/10] bg-white p-2 flex items-center justify-center overflow-hidden">
-                          <ResilientImage
-                            src={planUrl}
-                            alt={`Floor Plan ${idx + 1} for ${full.title}`}
-                            className="w-full h-full object-contain group-hover:scale-[1.02] transition-transform"
-                          />
-                        </div>
-                        <div className="px-3.5 py-2.5 border-t border-[#E8EBEF] flex items-center justify-between text-xs text-[#263B59] font-medium">
-                          <span>Layout Plan {idx + 1}</span>
-                          <span className="text-[11px] text-[#78818C]">Enlarge</span>
-                        </div>
+                        Contact Platform Desk
                       </button>
-                    ))}
+                    </div>
+                  )}
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    {full.unitPlanPreviews.map((plan) => {
+                      const canOpenWhatsApp = Boolean(
+                        full.unitPlanWhatsApp?.available && plan.whatsappRedirectUrl
+                      );
+                      const showingFallback = fallbackNoticePlanId === plan.id;
+
+                      return (
+                        <div
+                          key={plan.id}
+                          className="border border-[#E8EBEF] bg-white flex flex-col justify-between overflow-hidden"
+                        >
+                          {/* Blurred Preview Image (Server-blurred WebP — original URL never exposed) */}
+                          <div
+                            className="relative aspect-[16/10] bg-[#F7F8FA] overflow-hidden select-none"
+                            onContextMenu={(e) => e.preventDefault()}
+                          >
+                            <ResilientImage
+                              src={plan.previewUrl}
+                              alt={`Blurred ${plan.configuration} unit plan preview for ${full.title}`}
+                              className="w-full h-full object-cover blur-[2px] scale-[1.04] pointer-events-none select-none"
+                            />
+                            <div className="absolute inset-0 bg-gradient-to-t from-[#263B59]/55 via-[#263B59]/10 to-transparent pointer-events-none" />
+                            <div className="absolute inset-x-3 bottom-3 flex items-center justify-center pointer-events-none">
+                              <span className="inline-flex items-center gap-1.5 bg-white/92 text-[#263B59] px-3 py-1.5 text-[11px] font-medium border border-[#E8EBEF] shadow-xs">
+                                <Lock className="w-3 h-3 text-[#C8A96B] shrink-0" />
+                                <span>Blurred Preview · Full Plan on WhatsApp</span>
+                              </span>
+                            </div>
+                          </div>
+
+                          {/* Configuration Name + Get on WhatsApp Button */}
+                          <div className="p-4 flex flex-col gap-3 flex-1 justify-between border-t border-[#E8EBEF]">
+                            <div>
+                              <h3 className="text-sm font-semibold text-[#263B59] leading-snug">
+                                {plan.configuration}
+                              </h3>
+                              {plan.carpetArea && (
+                                <p className="text-xs text-[#78818C] mt-0.5 tabular-nums">
+                                  Carpet Area: {plan.carpetArea}
+                                </p>
+                              )}
+                            </div>
+
+                            {canOpenWhatsApp ? (
+                              <a
+                                href={plan.whatsappRedirectUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                onClick={() =>
+                                  trackEvent('enquiry_click', {
+                                    listingId: full.id,
+                                    pageUrl: `/property/${encodeURIComponent(full.id)}`,
+                                    pageTitle: `${full.title} — ${plan.configuration} Unit Plan`,
+                                  })
+                                }
+                                className="w-full min-h-[42px] py-2.5 px-4 bg-[#1B7F50] hover:bg-[#156942] text-white text-xs font-medium transition-colors inline-flex items-center justify-center gap-2 whitespace-nowrap"
+                              >
+                                <svg
+                                  className="w-4 h-4 shrink-0 fill-current"
+                                  viewBox="0 0 24 24"
+                                  aria-hidden="true"
+                                >
+                                  <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.37-.14-.2-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.58-.36.78-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.2-.15.31-.29.48-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.02 1.12 1 2.07 1.31 2.36 1.46.29.14.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.14.27.1 1.7.8 1.99.95.29.14.49.22.56.34.07.12.07.7-.17 1.38z" />
+                                </svg>
+                                <span>Get on WhatsApp</span>
+                              </a>
+                            ) : (
+                              <div className="space-y-2.5">
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    setFallbackNoticePlanId(showingFallback ? null : plan.id)
+                                  }
+                                  className="w-full min-h-[42px] py-2.5 px-4 bg-[#263B59] hover:bg-[#1c2d45] text-white text-xs font-medium transition-colors inline-flex items-center justify-center gap-2 whitespace-nowrap"
+                                >
+                                  <svg
+                                    className="w-4 h-4 shrink-0 fill-current"
+                                    viewBox="0 0 24 24"
+                                    aria-hidden="true"
+                                  >
+                                    <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.37-.14-.2-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.58-.36.78-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.2-.15.31-.29.48-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.02 1.12 1 2.07 1.31 2.36 1.46.29.14.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.14.27.1 1.7.8 1.99.95.29.14.49.22.56.34.07.12.07.7-.17 1.38z" />
+                                  </svg>
+                                  <span>Get on WhatsApp</span>
+                                </button>
+                                {showingFallback && (
+                                  <div
+                                    className="border border-[#E8EBEF] bg-[#F7F8FA] p-3 text-[11px] text-[#78818C] space-y-2"
+                                    role="status"
+                                  >
+                                    <p className="text-[#252B33] font-medium">
+                                      No verified realtor WhatsApp contact is assigned to this property yet.
+                                    </p>
+                                    <p>
+                                      {full.unitPlanWhatsApp?.fallbackMessage ||
+                                        'Submit a site visit enquiry on this page or contact the BrokersAdda.in desk to receive the detailed floor plan.'}
+                                    </p>
+                                    <div className="flex flex-wrap gap-2 pt-1">
+                                      <button
+                                        type="button"
+                                        onClick={() => onNavigate({ page: 'legal', doc: 'contact' })}
+                                        className="px-3 py-1.5 bg-[#263B59] text-white text-[11px] font-medium"
+                                      >
+                                        Contact BrokersAdda.in Desk
+                                      </button>
+                                    </div>
+                                  </div>
+                                )}
+                              </div>
+                            )}
+                          </div>
+                        </div>
+                      );
+                    })}
                   </div>
                 </>
               ) : (
                 <div className="border border-[#E8EBEF] bg-[#F7F8FA] p-5 text-xs text-[#78818C]">
-                  Floor plans are currently marked as <strong className="text-[#263B59]">Pending Verification</strong>. Official layouts will be shared by the allotted realtor during consultation.
+                  Unit plans are currently marked as <strong className="text-[#263B59]">Pending Verification</strong>. Official layouts will be shared by the assigned realtor during consultation.
                 </div>
               )}
             </section>
           )}
 
-          {/* SECTION 4: TOP FIVE STAR-MARKED AMENITIES */}
-          <section className="border-t border-[#E8EBEF] pt-10">
-            <p className="text-xs font-medium tracking-widest uppercase text-[#C8A96B] mb-1.5">
-              03. Selected Lifestyle Privileges
-            </p>
-            <h2 className="text-2xl font-semibold text-[#263B59] mb-2">
-              Top Five Features & Amenities
-            </h2>
-            <p className="text-xs text-[#78818C] mb-6">
-              Curated and star-marked by the representing realtor as the five defining conveniences of this property.
-            </p>
-            <div className="grid grid-cols-1 sm:grid-cols-5 gap-3">
-              {full.featuredAmenities.slice(0, 5).map((amenity) => (
-                <div
-                  key={amenity}
-                  className="border border-[#E8EBEF] bg-[#F7F8FA] p-4 flex flex-col justify-between min-h-[96px]"
-                >
-                  <Star className="w-4 h-4 text-[#C8A96B] fill-[#C8A96B]" />
-                  <span className="text-xs font-semibold text-[#263B59] mt-3 leading-snug">{amenity}</span>
+          {/* SECTION 4: TOP FIVE STAR-MARKED AMENITIES + VIEW ALL AMENITIES */}
+          {(() => {
+            const featuredFive = (full.featuredAmenities || []).slice(0, 5);
+            const featuredKeys = new Set(featuredFive.map((a) => a.trim().toLowerCase()));
+            const remainingAmenities: string[] = [];
+            const seenExtra = new Set<string>();
+            for (const raw of full.allAmenities || []) {
+              const cleaned = raw.trim();
+              if (!cleaned) continue;
+              const key = cleaned.toLowerCase();
+              if (featuredKeys.has(key) || seenExtra.has(key)) continue;
+              seenExtra.add(key);
+              remainingAmenities.push(cleaned);
+            }
+
+            return (
+              <section className="border-t border-[#E8EBEF] pt-10">
+                <p className="text-xs font-medium tracking-widest uppercase text-[#C8A96B] mb-1.5">
+                  03. Selected Lifestyle Privileges
+                </p>
+                <h2 className="text-2xl font-semibold text-[#263B59] mb-2">
+                  Top Five Features &amp; Amenities
+                </h2>
+                <p className="text-xs text-[#78818C] mb-6">
+                  Curated and star-marked by the representing realtor as the five defining conveniences of this property.
+                </p>
+                <div className="grid grid-cols-1 sm:grid-cols-5 gap-3">
+                  {featuredFive.map((amenity) => (
+                    <div
+                      key={amenity}
+                      className="border border-[#E8EBEF] bg-[#F7F8FA] p-4 flex flex-col justify-between min-h-[96px]"
+                    >
+                      <Star className="w-4 h-4 text-[#C8A96B] fill-[#C8A96B]" />
+                      <span className="text-xs font-semibold text-[#263B59] mt-3 leading-snug">{amenity}</span>
+                    </div>
+                  ))}
                 </div>
-              ))}
-            </div>
-          </section>
+
+                {remainingAmenities.length > 0 && (
+                  <div className="mt-5">
+                    {showAllAmenities && (
+                      <div className="mb-4 pt-4 border-t border-[#E8EBEF]">
+                        <p className="text-[11px] font-medium uppercase tracking-wider text-[#78818C] mb-3">
+                          Additional Project Amenities ({remainingAmenities.length})
+                        </p>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                          {remainingAmenities.map((amenity) => (
+                            <div
+                              key={amenity}
+                              className="border border-[#E8EBEF] bg-white px-4 py-3 flex items-center gap-2.5"
+                            >
+                              {getAmenityIcon(amenity)}
+                              <span className="text-xs font-medium text-[#252B33] leading-snug">{amenity}</span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+
+                    <button
+                      type="button"
+                      onClick={() => setShowAllAmenities((prev) => !prev)}
+                      aria-expanded={showAllAmenities}
+                      className="inline-flex items-center gap-2 px-4 py-2 text-xs font-medium text-[#263B59] border border-[#263B59] hover:bg-[#263B59] hover:text-white transition-colors"
+                    >
+                      {showAllAmenities ? (
+                        <>
+                          Show Less <ChevronUp className="w-3.5 h-3.5" />
+                        </>
+                      ) : (
+                        <>
+                          View All Amenities (+{remainingAmenities.length}) <ChevronDown className="w-3.5 h-3.5" />
+                        </>
+                      )}
+                    </button>
+                  </div>
+                )}
+              </section>
+            );
+          })()}
 
           {/* SECTION 5: BRAND-NEUTRAL PROJECT DESCRIPTION */}
           <section className="border-t border-[#E8EBEF] pt-10">
@@ -749,6 +1016,12 @@ export function PropertyDetailView({
                     href={visitResult.whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={() =>
+                      trackEvent('whatsapp_click', {
+                        listingId: full.id,
+                        pageUrl: `/property/${encodeURIComponent(full.id)}`,
+                      })
+                    }
                     className="w-full py-3 px-4 bg-[#26845B] text-white text-sm font-medium hover:bg-[#1e6d4b] transition-colors flex items-center justify-center gap-2"
                   >
                     <MessageCircle className="w-4 h-4" /> Continue on WhatsApp
@@ -889,39 +1162,6 @@ export function PropertyDetailView({
           )}
         </aside>
       </div>
-
-      {/* Floor Plan Enlargement Modal */}
-      {activeFloorPlan && (
-        <div
-          className="fixed inset-0 z-50 bg-[#252B33]/80 backdrop-blur-[2px] flex items-center justify-center p-4"
-          role="dialog"
-          aria-modal="true"
-          onClick={() => setActiveFloorPlan(null)}
-        >
-          <div
-            className="bg-white border border-[#E8EBEF] max-w-4xl w-full max-h-[90vh] overflow-hidden flex flex-col"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="flex items-center justify-between px-4 py-3 border-b border-[#E8EBEF] bg-[#F7F8FA]">
-              <p className="text-xs font-semibold text-[#263B59]">Floor Plan / Master Layout Preview</p>
-              <button
-                type="button"
-                onClick={() => setActiveFloorPlan(null)}
-                className="px-3 py-1 text-xs font-medium text-[#263B59] border border-[#E8EBEF] bg-white hover:bg-[#F7F8FA]"
-              >
-                Close
-              </button>
-            </div>
-            <div className="p-4 bg-white overflow-auto flex items-center justify-center">
-              <ResilientImage
-                src={activeFloorPlan}
-                alt="Enlarged floor plan preview"
-                className="max-h-[76vh] w-auto object-contain"
-              />
-            </div>
-          </div>
-        </div>
-      )}
     </article>
   );
 }

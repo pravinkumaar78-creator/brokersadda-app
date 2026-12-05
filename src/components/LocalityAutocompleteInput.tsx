@@ -111,15 +111,15 @@ export function LocalityAutocompleteInput({
   };
 
   return (
-    <div ref={containerRef} className="relative w-full">
+    <div ref={containerRef} className="relative w-full min-w-0">
       {label && (
-        <label htmlFor={id} className="block text-xs font-medium text-[#252B33] mb-1.5">
+        <label htmlFor={id} className="block text-xs font-medium text-[#252B33] mb-1.5 truncate" title={label}>
           {label}
         </label>
       )}
       <div className="relative flex items-center">
         <span className="pointer-events-none absolute left-3 text-[#8295A9]">
-          <MapPin className="w-3.5 h-3.5 text-[#C8A96B]" />
+          <MapPin className="w-4 h-4 text-[#C8A96B]" />
         </span>
         <input
           id={id}
@@ -132,13 +132,10 @@ export function LocalityAutocompleteInput({
           aria-label={label}
           placeholder={
             isDisabled
-              ? 'Select a city above to search localities'
+              ? 'Select a city first'
               : cityLocalities.length > 0
-              ? `Search locality in ${cityName || 'selected city'} (e.g. ${cityLocalities
-                  .slice(0, 3)
-                  .map((l) => l.name)
-                  .join(', ')})...`
-              : `No active localities configured for ${cityName || 'this city'}`
+              ? `Search locality in ${cityName || 'selected city'}...`
+              : `No active localities for ${cityName || 'this city'}`
           }
           onFocus={() => {
             if (!isDisabled) {
@@ -156,8 +153,8 @@ export function LocalityAutocompleteInput({
             setActiveIndex(-1);
           }}
           onKeyDown={handleKeyDown}
-          className={`w-full bg-white border border-[#E8EBEF] pl-9 pr-14 text-sm text-[#252B33] placeholder:text-[#8295A9] focus:outline-none focus:border-[#263B59] disabled:bg-[#F7F8FA] disabled:text-[#8295A9] ${
-            compact ? 'py-2' : 'py-2.5'
+          className={`w-full bg-white border border-[#E8EBEF] pl-9 pr-14 text-sm text-[#252B33] placeholder:text-[#8295A9] focus:outline-none focus:border-[#263B59] disabled:bg-[#F7F8FA] disabled:text-[#8295A9] transition-colors ${
+            compact ? 'h-10' : 'h-11'
           }`}
         />
         <div className="absolute right-2 flex items-center gap-0.5">

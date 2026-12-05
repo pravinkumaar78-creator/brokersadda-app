@@ -38,6 +38,23 @@ service cloud.firestore {
       return isSignedIn() && request.auth.uid == userId;
     }
 
+    function isAllowedListingStatus(status) {
+      return status is string && status in [
+        'Draft',
+        'Pending Review',
+        'Submitted',
+        'Under Review',
+        'Approved',
+        'Published',
+        'Unpublished',
+        'Changes Requested',
+        'Rejected',
+        'Suspended',
+        'Archived',
+        'Deleted'
+      ];
+    }
+
     function isValidUserProfile(data, userId) {
       return data.keys().hasAll(['uid', 'displayName', 'role', 'createdAt', 'updatedAt'])
         && data.keys().hasOnly(['uid', 'displayName', 'role', 'preferredCity', 'createdAt', 'updatedAt'])
@@ -84,6 +101,132 @@ service cloud.firestore {
         && data.grantedAt is timestamp;
     }
 
+    function isValidPublicListing(data, listingId) {
+      return data.keys().hasAll([
+          'id', 'slug', 'title', 'status', 'isDemo', 'listingType',
+          'cityId', 'cityName', 'stateName', 'categoryId', 'categoryName',
+          'area', 'mainImage', 'featured', 'publicData', 'statusUpdatedAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'slug', 'title', 'status', 'isDemo', 'listingType',
+          'cityId', 'cityName', 'stateName', 'categoryId', 'categoryName',
+          'area', 'mainImage', 'featured', 'publicData', 'statusUpdatedAt', 'publishedAt', 'updatedAt'
+        ])
+        && data.id is string
+        && isValidId(data.id)
+        && data.id == listingId
+        && data.slug is string
+        && data.slug.size() >= 1
+        && data.slug.size() <= 180
+        && data.title is string
+        && data.title.size() >= 1
+        && data.title.size() <= 200
+        && isAllowedListingStatus(data.status)
+        && data.isDemo is bool
+        // Hard database-level invariant: Demo properties can NEVER be Published/Live
+        && !(data.isDemo == true && data.status == 'Published')
+        && data.listingType is string
+        && data.listingType in ['Primary', 'Resale', 'Rental']
+        && data.cityId is string
+        && data.cityId.size() >= 1
+        && data.cityId.size() <= 128
+        && data.cityName is string
+        && data.cityName.size() >= 1
+        && data.cityName.size() <= 120
+        && data.stateName is string
+        && data.stateName.size() >= 1
+        && data.stateName.size() <= 120
+        && data.categoryId is string
+        && data.categoryId.size() >= 1
+        && data.categoryId.size() <= 128
+        && data.categoryName is string
+        && data.categoryName.size() >= 1
+        && data.categoryName.size() <= 120
+        && data.area is string
+        && data.area.size() <= 180
+        && data.mainImage is string
+        && data.mainImage.size() <= 1000
+        && data.featured is bool
+        && data.publicData is map
+        && !('privateAdminData' in data.publicData)
+        && data.statusUpdatedAt is string
+        && data.statusUpdatedAt.size() >= 1
+        && data.statusUpdatedAt.size() <= 64
+        && (!('publishedAt' in data) || (data.publishedAt is string && data.publishedAt.size() <= 64))
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidAdminListing(data, listingId) {
+      return data.keys().hasAll([
+          'id', 'title', 'status', 'isDemo', 'record', 'statusUpdatedAt', 'updatedBy', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'title', 'status', 'isDemo', 'record', 'statusUpdatedAt', 'updatedBy', 'updatedAt'
+        ])
+        && data.id is string
+        && isValidId(data.id)
+        && data.id == listingId
+        && data.title is string
+        && data.title.size() >= 1
+        && data.title.size() <= 200
+        && isAllowedListingStatus(data.status)
+        && data.isDemo is bool
+        // Hard database-level invariant: Demo properties can NEVER be Published/Live
+        && !(data.isDemo == true && data.status == 'Published')
+        && data.record is map
+        && data.statusUpdatedAt is string
+        && data.statusUpdatedAt.size() >= 1
+        && data.statusUpdatedAt.size() <= 64
+        && data.updatedBy is string
+        && data.updatedBy.size() >= 1
+        && data.updatedBy.size() <= 128
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidPropertyStatusAudit(data, auditId) {
+      return data.keys().hasAll([
+          'id', 'propertyId', 'propertyTitle', 'previousStatus', 'newStatus',
+          'actorId', 'actorName', 'actorRole', 'actionSource', 'reason',
+          'isDemo', 'environment', 'timestamp'
+        ])
+        && data.keys().hasOnly([
+          'id', 'propertyId', 'propertyTitle', 'previousStatus', 'newStatus',
+          'actorId', 'actorName', 'actorRole', 'actionSource', 'reason',
+          'isDemo', 'environment', 'timestamp'
+        ])
+        && data.id is string
+        && isValidId(data.id)
+        && data.id == auditId
+        && data.propertyId is string
+        && isValidId(data.propertyId)
+        && data.propertyTitle is string
+        && data.propertyTitle.size() >= 1
+        && data.propertyTitle.size() <= 200
+        && data.previousStatus is string
+        && data.previousStatus.size() >= 1
+        && data.previousStatus.size() <= 40
+        && isAllowedListingStatus(data.newStatus)
+        && data.actorId is string
+        && data.actorId.size() >= 1
+        && data.actorId.size() <= 128
+        && data.actorName is string
+        && data.actorName.size() >= 1
+        && data.actorName.size() <= 120
+        && data.actorRole is string
+        && data.actorRole.size() >= 1
+        && data.actorRole.size() <= 40
+        && data.actionSource is string
+        && data.actionSource.size() >= 1
+        && data.actionSource.size() <= 64
+        && data.reason is string
+        && data.reason.size() <= 500
+        && data.isDemo is bool
+        && data.environment is string
+        && data.environment.size() >= 1
+        && data.environment.size() <= 32
+        && data.timestamp is timestamp;
+    }
+
     match /test/connection {
       allow get: if false;
     }
@@ -97,6 +240,60 @@ service cloud.firestore {
         && isAdmin();
       allow update: if false;
       allow delete: if isValidId(adminUid) && isBootstrappedAdmin();
+    }
+
+    match /public_listings/{listingId} {
+      // Public visitors may ONLY read Live genuine listings; Admins may read all records
+      allow get: if isValidId(listingId)
+        && ((resource.data.status == 'Published' && resource.data.isDemo == false) || isAdmin());
+      allow list: if (resource.data.status == 'Published' && resource.data.isDemo == false) || isAdmin();
+      allow create: if isVerifiedUser()
+        && isValidId(listingId)
+        && isValidPublicListing(incoming(), listingId)
+        && incoming().updatedAt == request.time
+        && isAdmin();
+      allow update: if isVerifiedUser()
+        && isValidId(listingId)
+        && isValidPublicListing(incoming(), listingId)
+        && incoming().id == existing().id
+        && incoming().updatedAt == request.time
+        && isAdmin();
+      allow delete: if isVerifiedUser()
+        && isValidId(listingId)
+        && isAdmin();
+    }
+
+    match /admin_listings/{listingId} {
+      // Strictly Admin-only: holds complete listing state including privateAdminData
+      allow get: if isValidId(listingId) && isAdmin();
+      allow list: if isAdmin() && resource.data.id is string;
+      allow create: if isVerifiedUser()
+        && isValidId(listingId)
+        && isValidAdminListing(incoming(), listingId)
+        && incoming().updatedAt == request.time
+        && isAdmin();
+      allow update: if isVerifiedUser()
+        && isValidId(listingId)
+        && isValidAdminListing(incoming(), listingId)
+        && incoming().id == existing().id
+        && incoming().updatedAt == request.time
+        && isAdmin();
+      allow delete: if isVerifiedUser()
+        && isValidId(listingId)
+        && isAdmin();
+    }
+
+    match /property_status_audit/{auditId} {
+      // Immutable append-only audit trail — Admin-only read and create; never updated or deleted
+      allow get: if isValidId(auditId) && isAdmin();
+      allow list: if isAdmin() && resource.data.propertyId is string;
+      allow create: if isVerifiedUser()
+        && isValidId(auditId)
+        && isValidPropertyStatusAudit(incoming(), auditId)
+        && incoming().timestamp == request.time
+        && isAdmin();
+      allow update: if false;
+      allow delete: if false;
     }
 
     match /users/{userId} {

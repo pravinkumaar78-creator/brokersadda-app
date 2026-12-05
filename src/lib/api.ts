@@ -1,3 +1,5 @@
+import { auth } from './firebase.ts';
+
 let inMemoryAuthToken: string | null = null;
 
 export function setAuthToken(token: string | null) {
@@ -6,6 +8,17 @@ export function setAuthToken(token: string | null) {
 
 export function getAuthToken(): string | null {
   return inMemoryAuthToken;
+}
+
+async function getActiveFirebaseIdToken(): Promise<string | null> {
+  try {
+    if (auth.currentUser) {
+      return await auth.currentUser.getIdToken();
+    }
+  } catch {
+    // Non-fatal if token refresh fails
+  }
+  return null;
 }
 
 export async function apiRequest<T>(
@@ -20,6 +33,10 @@ export async function apiRequest<T>(
   };
   if (inMemoryAuthToken) {
     headers['X-BrokersAdda-Token'] = inMemoryAuthToken;
+  }
+  const fbToken = await getActiveFirebaseIdToken();
+  if (fbToken) {
+    headers['X-Firebase-Id-Token'] = fbToken;
   }
   if (options.body !== undefined) {
     headers['Content-Type'] = 'application/json';

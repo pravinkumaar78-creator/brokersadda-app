@@ -834,6 +834,16 @@ export function ensureDombivliProjectsImported(state: DatabaseState): {
   insertedIds: string[];
   skippedDuplicates: string[];
 } {
+  if (!state.migrations) {
+    state.migrations = {};
+  }
+  const suppressedSet = new Set(state.migrations.suppressedListingIds || []);
+
+  // Once the initial one-time import has completed, never re-import or resurrect deleted/modified records
+  if (state.migrations.dombivliImported) {
+    return { changed: false, addedCity: false, insertedIds: [], skippedDuplicates: [] };
+  }
+
   let changed = false;
   let addedCity = false;
 
@@ -855,6 +865,11 @@ export function ensureDombivliProjectsImported(state: DatabaseState): {
   const skippedDuplicates: string[] = [];
 
   for (const project of IMPORTED_DOMBIVLI_PROJECTS) {
+    if (suppressedSet.has(project.id)) {
+      skippedDuplicates.push(project.privateAdminData.originalProjectName);
+      continue;
+    }
+
     const normalizedSource = (project.privateAdminData.sourceUrl || '').trim().toLowerCase().replace(/\/+$/, '');
     const normalizedOrigName = (project.privateAdminData.originalProjectName || '').trim().toLowerCase();
 
@@ -874,11 +889,15 @@ export function ensureDombivliProjectsImported(state: DatabaseState): {
 
     state.listings.push({
       ...project,
+      isDemo: false,
       cityId: resolvedCityId,
     });
     insertedIds.push(project.id);
     changed = true;
   }
+
+  state.migrations.dombivliImported = true;
+  changed = true;
 
   return { changed, addedCity, insertedIds, skippedDuplicates };
 }

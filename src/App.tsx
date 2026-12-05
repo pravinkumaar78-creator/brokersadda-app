@@ -3,10 +3,13 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 import React, { useCallback, useEffect, useState } from 'react';
+import { APIProvider } from '@vis.gl/react-google-maps';
 import { onAuthStateChanged, signOut } from 'firebase/auth';
 import { auth, fetchSavedListingsForUser } from './lib/firebase.ts';
 import { apiRequest, setAuthToken } from './lib/api.ts';
 import { maskReraInText } from './lib/reraMask.ts';
+
+const GOOGLE_MAPS_JS_KEY = (import.meta.env.VITE_GOOGLE_MAPS_API_KEY || '').trim();
 import {
   AdvertisementItem,
   AmenityItem,
@@ -27,6 +30,13 @@ import { AboutAndLegalView, Footer, InsightsView } from './components/InsightsAn
 import { RealtorRegistrationView } from './components/RealtorRegistrationView.tsx';
 import { RealtorDashboardView } from './components/RealtorDashboardView.tsx';
 import { AdminDashboardView } from './components/AdminDashboardView.tsx';
+import { AnalyticsConsentBanner } from './components/AnalyticsConsentBanner.tsx';
+import {
+  initAnalytics,
+  startAnalyticsHeartbeat,
+  trackEvent,
+  trackPageView,
+} from './lib/analyticsTracker.ts';
 
 interface BootstrapPayload {
   siteSettings: {
@@ -41,6 +51,8 @@ interface BootstrapPayload {
   cities: CityWithCount[];
   subLocations: SubLocationWithCount[];
   featuredCities: CityWithCount[];
+  allStates?: StateItem[];
+  allCategories?: CategoryItem[];
   openRegistrationCities: CityItem[];
   openListingCities: CityItem[];
   openListingSubLocations: SubLocationItem[];
@@ -195,6 +207,10 @@ export default function App() {
   const [gmpQuotaExceeded, setGmpQuotaExceeded] = useState(false);
 
   const [urlInitialized, setUrlInitialized] = useState(false);
+
+  useEffect(() => {
+    initAnalytics();
+  }, []);
 
   useEffect(() => {
     const onQuotaExceeded = () => setGmpQuotaExceeded(true);
@@ -418,6 +434,24 @@ export default function App() {
     }
   }, [route, bootstrap]);
 
+  // Track first-party page views & active dwell-time heartbeat across public routes (never admin)
+  useEffect(() => {
+    if (route.page === 'admin-dashboard') return;
+    const currentPath = buildPathForRoute(route, bootstrap);
+    const listingId = route.page === 'property' ? route.id : undefined;
+    trackPageView(currentPath, document.title, listingId);
+  }, [route, bootstrap]);
+
+  useEffect(() => {
+    const stop = startAnalyticsHeartbeat(() => ({
+      pageUrl: buildPathForRoute(route, bootstrap),
+      pageTitle: document.title,
+      listingId: route.page === 'property' ? route.id : undefined,
+      skip: route.page === 'admin-dashboard',
+    }));
+    return stop;
+  }, [route, bootstrap]);
+
   const handleOpenAuth = (tab: 'client' | 'realtor' | 'admin' = 'client') => {
     setAuthModalTab(tab);
     setAuthModalOpen(true);
@@ -430,6 +464,9 @@ export default function App() {
       return;
     }
     setUser(nextUser);
+    if (nextUser.role !== 'super_admin' && nextUser.role !== 'admin') {
+      trackEvent('login_success', { metadata: { role: nextUser.role } });
+    }
     void loadBootstrap();
     if (nextUser.role === 'super_admin' || nextUser.role === 'admin') {
       navigate({ page: 'admin-dashboard' });
@@ -457,12 +494,17 @@ export default function App() {
   };
 
   const handleToggleSavedLocal = (listingId: string) => {
+    const alreadySaved = savedIds.includes(listingId);
+    trackEvent(alreadySaved ? 'favourite_remove' : 'favourite_add', {
+      listingId,
+      pageUrl: `/property/${encodeURIComponent(listingId)}`,
+    });
     setSavedIds((prev) =>
       prev.includes(listingId) ? prev.filter((id) => id !== listingId) : [...prev, listingId]
     );
   };
 
-  return (
+  const appContent = (
     <ErrorBoundary>
       <div className="min-h-screen flex flex-col bg-white text-[#252B33]">
         {gmpQuotaExceeded && (
@@ -581,9 +623,9 @@ export default function App() {
 
               {route.page === 'realtor-register' && (
                 <RealtorRegistrationView
-                  states={bootstrap.states}
+                  states={bootstrap.allStates || bootstrap.states}
                   openRegistrationCities={bootstrap.openRegistrationCities}
-                  subLocations={bootstrap.subLocations || []}
+                  subLocations={bootstrap.openListingSubLocations || bootstrap.subLocations || []}
                   onNavigate={navigate}
                   onOpenAuth={handleOpenAuth}
                 />
@@ -591,10 +633,10 @@ export default function App() {
 
               {route.page === 'realtor-dashboard' && (
                 <RealtorDashboardView
-                  states={bootstrap.states}
+                  states={bootstrap.allStates || bootstrap.states}
                   openListingCities={bootstrap.openListingCities}
                   openListingSubLocations={bootstrap.openListingSubLocations || []}
-                  categories={bootstrap.categories}
+                  categories={bootstrap.allCategories || bootstrap.categories}
                   amenities={bootstrap.amenities}
                   onNavigate={navigate}
                 />
@@ -654,7 +696,44 @@ export default function App() {
           onAuthenticated={handleAuthenticated}
           onNavigateRegisterRealtor={() => navigate({ page: 'realtor-register' })}
         />
+
+        {route.page !== 'admin-dashboard' && (
+          <AnalyticsConsentBanner
+            onAccepted={() => {
+              const currentPath = buildPathForRoute(route, bootstrap);
+              const listingId = route.page === 'property' ? route.id : undefined;
+              trackPageView(currentPath, document.title, listingId);
+            }}
+          />
+        )}
       </div>
     </ErrorBoundary>
+  );
+
+  if (!GOOGLE_MAPS_JS_KEY) {
+    return appContent;
+  }
+
+  return (
+    <APIProvider
+      apiKey={GOOGLE_MAPS_JS_KEY}
+      libraries={['places', 'marker']}
+      language="en"
+      region="IN"
+      onError={(err) => {
+        console.error('[GoogleMaps] APIProvider load error:', err);
+        window.dispatchEvent(
+          new CustomEvent('gmp-maps-error', {
+            detail: {
+              code: 'SDK_LOAD_ERROR',
+              message:
+                'Maps JavaScript API failed to load. Check network access, allowed HTTP referrers, and Maps JavaScript API enablement.',
+            },
+          })
+        );
+      }}
+    >
+      {appContent}
+    </APIProvider>
   );
 }

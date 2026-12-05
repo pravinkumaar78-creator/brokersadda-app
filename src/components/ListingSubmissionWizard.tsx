@@ -23,12 +23,15 @@ import type {
   ListingFullDetail,
   ListingHighlights,
   ListingStatus,
+  ListingTransactionType,
   NearbyPlaceItem,
   PropertyDocumentItem,
   RealtorProfile,
+  ResaleRentalPricing,
   ResolvedPlaceLocation,
   StateItem,
   SubLocationItem,
+  UnitPlanItem,
 } from '../types/domain.ts';
 import { apiRequest } from '../lib/api.ts';
 import { BRAND_ALERT_MESSAGE, detectBrandNames } from '../lib/brandGuard.ts';
@@ -163,6 +166,38 @@ export function ListingSubmissionWizard({
     initialListing?.categoryId || categories[1]?.id || categories[0]?.id || ''
   );
   const [propertyType, setPropertyType] = useState(initialListing?.propertyType || 'Residential');
+  const [listingType, setListingType] = useState<ListingTransactionType>(
+    initialListing?.listingType || 'Primary'
+  );
+  const [sellingPriceInr, setSellingPriceInr] = useState<string>(
+    initialListing?.resaleRentalPricing?.sellingPriceInr
+      ? String(initialListing.resaleRentalPricing.sellingPriceInr)
+      : ''
+  );
+  const [monthlyRentInr, setMonthlyRentInr] = useState<string>(
+    initialListing?.resaleRentalPricing?.monthlyRentInr
+      ? String(initialListing.resaleRentalPricing.monthlyRentInr)
+      : ''
+  );
+  const [securityDepositInr, setSecurityDepositInr] = useState<string>(
+    initialListing?.resaleRentalPricing?.securityDepositInr
+      ? String(initialListing.resaleRentalPricing.securityDepositInr)
+      : ''
+  );
+  const [maintenanceChargesInr, setMaintenanceChargesInr] = useState<string>(
+    initialListing?.resaleRentalPricing?.maintenanceChargesInr
+      ? String(initialListing.resaleRentalPricing.maintenanceChargesInr)
+      : ''
+  );
+  const [furnishingStatus, setFurnishingStatus] = useState<string>(
+    initialListing?.resaleRentalPricing?.furnishingStatus || ''
+  );
+  const [availableFrom, setAvailableFrom] = useState<string>(
+    initialListing?.resaleRentalPricing?.availableFrom || ''
+  );
+  const [ownershipType, setOwnershipType] = useState<string>(
+    initialListing?.resaleRentalPricing?.ownershipType || ''
+  );
   const [propertyAddress, setPropertyAddress] = useState(
     initialListing?.privateAdminData?.propertyAddress || ''
   );
@@ -289,9 +324,21 @@ export function ListingSubmissionWizard({
   const [newGalleryUrl, setNewGalleryUrl] = useState('');
 
   const [floorPlanImages, setFloorPlanImages] = useState<string[]>(
-    initialListing?.floorPlanImages?.length ? [...initialListing.floorPlanImages] : []
+    initialListing?.unitPlans?.length
+      ? initialListing.unitPlans.map((u) => u.imageUrl)
+      : initialListing?.floorPlanImages?.length
+      ? [...initialListing.floorPlanImages]
+      : []
+  );
+  const [floorPlanConfigs, setFloorPlanConfigs] = useState<string[]>(
+    initialListing?.unitPlans?.length
+      ? initialListing.unitPlans.map((u) => u.configuration)
+      : initialListing?.floorPlanImages?.length
+      ? initialListing.floorPlanImages.map((_, i) => `Unit Plan ${i + 1}`)
+      : []
   );
   const [newFloorPlanUrl, setNewFloorPlanUrl] = useState('');
+  const [newFloorPlanConfig, setNewFloorPlanConfig] = useState('');
 
   const [propertyDocuments, setPropertyDocuments] = useState<PropertyDocumentItem[]>(
     initialListing?.propertyDocuments?.length ? initialListing.propertyDocuments.map((d) => ({ ...d })) : []
@@ -623,6 +670,24 @@ export function ListingSubmissionWizard({
       }
     }
 
+    if (submitForApproval && listingType === 'Rental') {
+      const rentVal = Number(monthlyRentInr);
+      if (!Number.isFinite(rentVal) || rentVal <= 0) {
+        setError('Please enter a valid Monthly Rent (INR) for Rental listings.');
+        setStep(1);
+        return;
+      }
+    }
+    if (submitForApproval && listingType === 'Resale') {
+      const sellVal = Number(sellingPriceInr);
+      const hasConfigPrice = configurations.some((c) => Number(c.startingPrice) > 0);
+      if ((!Number.isFinite(sellVal) || sellVal <= 0) && !hasConfigPrice) {
+        setError('Please enter a valid Selling Price (INR) for Resale listings.');
+        setStep(1);
+        return;
+      }
+    }
+
     const parsedReraNumbers = reraNumbersText
       .split(/[\n,]+/)
       .map((r) => r.trim())
@@ -632,6 +697,34 @@ export function ListingSubmissionWizard({
     if (mainImage.trim() && !normalizedGallery.includes(mainImage.trim())) {
       normalizedGallery.unshift(mainImage.trim());
     }
+
+    const cleanedFloorPlans = floorPlanImages
+      .map((u, idx) => ({
+        url: u.trim(),
+        config: (floorPlanConfigs[idx] || '').trim() || `Unit Plan ${idx + 1}`,
+      }))
+      .filter((item) => item.url.length > 0);
+
+    const unitPlansPayload: UnitPlanItem[] = cleanedFloorPlans.map((item, idx) => ({
+      id: `up-${idx + 1}`,
+      configuration: item.config,
+      imageUrl: item.url,
+    }));
+
+    const resaleRentalPricingPayload: ResaleRentalPricing | undefined =
+      listingType === 'Resale' || listingType === 'Rental'
+        ? {
+            ...(sellingPriceInr.trim() ? { sellingPriceInr: Number(sellingPriceInr) } : {}),
+            ...(monthlyRentInr.trim() ? { monthlyRentInr: Number(monthlyRentInr) } : {}),
+            ...(securityDepositInr.trim() ? { securityDepositInr: Number(securityDepositInr) } : {}),
+            ...(maintenanceChargesInr.trim() ? { maintenanceChargesInr: Number(maintenanceChargesInr) } : {}),
+            ...(furnishingStatus
+              ? { furnishingStatus: furnishingStatus as ResaleRentalPricing['furnishingStatus'] }
+              : {}),
+            ...(availableFrom.trim() ? { availableFrom: availableFrom.trim() } : {}),
+            ...(ownershipType.trim() ? { ownershipType: ownershipType.trim() } : {}),
+          }
+        : undefined;
 
     const payload: Record<string, unknown> = {
       title: title.trim(),
@@ -643,6 +736,8 @@ export function ListingSubmissionWizard({
       postalCode: postalCode.trim(),
       categoryId,
       propertyType: propertyType.trim(),
+      listingType,
+      resaleRentalPricing: resaleRentalPricingPayload,
       propertyAddress: propertyAddress.trim(),
       mapCoordinates,
       latitude: latitude !== '' ? Number(latitude) : undefined,
@@ -660,7 +755,8 @@ export function ListingSubmissionWizard({
       nearbyPlaces,
       mainImage: mainImage.trim(),
       galleryImages: normalizedGallery,
-      floorPlanImages: floorPlanImages.filter((u) => u.trim().length > 0),
+      floorPlanImages: cleanedFloorPlans.map((i) => i.url),
+      unitPlans: unitPlansPayload,
       propertyDocuments,
       videoUrl: videoUrl.trim(),
       videoPlatform,
@@ -680,7 +776,7 @@ export function ListingSubmissionWizard({
     } else {
       payload.submitForApproval = submitForApproval;
       payload.acknowledgeBrandReview = acknowledgeBrandReview;
-      if (!isEditMode && parsedReraNumbers.length > 0) {
+      if (parsedReraNumbers.length > 0) {
         payload.reraNumbers = parsedReraNumbers;
       }
       if (reraVerificationStatus.trim()) {
@@ -847,6 +943,144 @@ export function ListingSubmissionWizard({
             <h3 className="text-lg font-semibold text-[#263B59]">
               Step 1: Basic Information, Location Hierarchy &amp; Verification
             </h3>
+
+            {!isAdminMode && initialListing?.status === 'Published' && (
+              <div className="border border-amber-300 bg-amber-50 px-4 py-3 text-xs text-amber-900">
+                <strong>Live Listing Re-Review Policy:</strong> Modifying important property details (title, pricing, location,
+                carpet area, media, or documents) on a Live listing automatically returns it to <strong>Pending Review</strong>{' '}
+                for Admin verification before going Live again.
+              </div>
+            )}
+
+            {/* Listing Transaction Type (Primary / Resale / Rental) */}
+            <div className="border border-[#E8EBEF] bg-[#F7F8FA] p-4 space-y-4">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                {(['Primary', 'Resale', 'Rental'] as ListingTransactionType[]).map((t) => (
+                  <button
+                    key={t}
+                    type="button"
+                    onClick={() => setListingType(t)}
+                    className={`px-4 py-2.5 text-left border transition-colors ${
+                      listingType === t
+                        ? 'border-[#263B59] bg-[#263B59] text-white'
+                        : 'border-[#E8EBEF] bg-white text-[#252B33] hover:border-[#263B59]'
+                    }`}
+                  >
+                    <p className="text-xs font-semibold">
+                      {t === 'Primary' ? 'Primary / New Project' : t === 'Resale' ? 'Resale Property' : 'Rental Property'}
+                    </p>
+                    <p className={`text-[11px] mt-0.5 ${listingType === t ? 'text-white/80' : 'text-[#78818C]'}`}>
+                      {t === 'Primary'
+                        ? 'New launch or under-construction project'
+                        : t === 'Resale'
+                        ? 'Requires Admin approval · counts toward 50-listing quota'
+                        : 'Monthly rent, deposit & maintenance · Admin approval required'}
+                    </p>
+                  </button>
+                ))}
+              </div>
+
+              {(listingType === 'Resale' || listingType === 'Rental') && (
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-2 border-t border-[#E8EBEF]">
+                  {listingType === 'Resale' ? (
+                    <>
+                      <div>
+                        <label className="block text-xs font-medium text-[#252B33] mb-1">
+                          Selling Price (INR) *
+                        </label>
+                        <input
+                          type="number"
+                          min={0}
+                          value={sellingPriceInr}
+                          onChange={(e) => setSellingPriceInr(e.target.value)}
+                          placeholder="e.g. 9500000"
+                          className="w-full px-3 py-2 text-sm bg-white border border-[#E8EBEF] font-mono tabular-nums"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-xs font-medium text-[#252B33] mb-1">
+                          Ownership Type
+                        </label>
+                        <input
+                          type="text"
+                          value={ownershipType}
+                          onChange={(e) => setOwnershipType(e.target.value)}
+                          placeholder="Freehold / Co-op Society"
+                          className="w-full px-3 py-2 text-sm bg-white border border-[#E8EBEF]"
+                        />
+                      </div>
+                    </>
+                  ) : (
+                    <>
+                      <div>
+                        <label className="block text-xs font-medium text-[#252B33] mb-1">
+                          Monthly Rent (INR) *
+                        </label>
+                        <input
+                          type="number"
+                          min={0}
+                          value={monthlyRentInr}
+                          onChange={(e) => setMonthlyRentInr(e.target.value)}
+                          placeholder="e.g. 32000"
+                          className="w-full px-3 py-2 text-sm bg-white border border-[#E8EBEF] font-mono tabular-nums"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-xs font-medium text-[#252B33] mb-1">
+                          Security Deposit (INR)
+                        </label>
+                        <input
+                          type="number"
+                          min={0}
+                          value={securityDepositInr}
+                          onChange={(e) => setSecurityDepositInr(e.target.value)}
+                          placeholder="e.g. 100000"
+                          className="w-full px-3 py-2 text-sm bg-white border border-[#E8EBEF] font-mono tabular-nums"
+                        />
+                      </div>
+                    </>
+                  )}
+                  <div>
+                    <label className="block text-xs font-medium text-[#252B33] mb-1">
+                      Maintenance Charges (INR / mo)
+                    </label>
+                    <input
+                      type="number"
+                      min={0}
+                      value={maintenanceChargesInr}
+                      onChange={(e) => setMaintenanceChargesInr(e.target.value)}
+                      placeholder="e.g. 3500"
+                      className="w-full px-3 py-2 text-sm bg-white border border-[#E8EBEF] font-mono tabular-nums"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-medium text-[#252B33] mb-1">Furnishing Status</label>
+                    <select
+                      value={furnishingStatus}
+                      onChange={(e) => setFurnishingStatus(e.target.value)}
+                      className="w-full px-3 py-2 text-sm bg-white border border-[#E8EBEF]"
+                    >
+                      <option value="">Select Furnishing</option>
+                      <option value="Unfurnished">Unfurnished</option>
+                      <option value="Semi-Furnished">Semi-Furnished</option>
+                      <option value="Fully Furnished">Fully Furnished</option>
+                    </select>
+                  </div>
+                  {listingType === 'Rental' && (
+                    <div className="sm:col-span-2">
+                      <label className="block text-xs font-medium text-[#252B33] mb-1">Available From</label>
+                      <input
+                        type="text"
+                        value={availableFrom}
+                        onChange={(e) => setAvailableFrom(e.target.value)}
+                        placeholder="e.g. Immediate / 1st May 2026"
+                        className="w-full px-3 py-2 text-sm bg-white border border-[#E8EBEF]"
+                      />
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
 
             <div>
               <label className="block text-xs font-medium text-[#252B33] mb-1">
@@ -1872,18 +2106,30 @@ export function ListingSubmissionWizard({
                     onChange={(e) =>
                       void handleFileUploadToTarget(e, (dataUrl) => {
                         setFloorPlanImages((prev) => [...prev, dataUrl]);
+                        setFloorPlanConfigs((prev) => [
+                          ...prev,
+                          newFloorPlanConfig.trim() || `Unit Plan ${prev.length + 1}`,
+                        ]);
+                        setNewFloorPlanConfig('');
                       })
                     }
                   />
                 </label>
               </div>
-              <div className="flex gap-2">
+              <div className="grid grid-cols-1 sm:grid-cols-12 gap-2">
+                <input
+                  type="text"
+                  value={newFloorPlanConfig}
+                  onChange={(e) => setNewFloorPlanConfig(e.target.value)}
+                  placeholder="Configuration (e.g. 2 BHK, 3 BHK, Master Layout)"
+                  className="sm:col-span-4 px-3 py-2 text-xs border border-[#E8EBEF]"
+                />
                 <input
                   type="text"
                   value={newFloorPlanUrl}
                   onChange={(e) => setNewFloorPlanUrl(e.target.value)}
                   placeholder="Paste floor plan image URL (https://...) and click Add"
-                  className="flex-1 px-3 py-2 text-xs border border-[#E8EBEF] font-mono"
+                  className="sm:col-span-6 px-3 py-2 text-xs border border-[#E8EBEF] font-mono"
                 />
                 <button
                   type="button"
@@ -1891,9 +2137,14 @@ export function ListingSubmissionWizard({
                     const u = newFloorPlanUrl.trim();
                     if (!u) return;
                     setFloorPlanImages((prev) => [...prev, u]);
+                    setFloorPlanConfigs((prev) => [
+                      ...prev,
+                      newFloorPlanConfig.trim() || `Unit Plan ${prev.length + 1}`,
+                    ]);
                     setNewFloorPlanUrl('');
+                    setNewFloorPlanConfig('');
                   }}
-                  className="px-4 py-2 bg-[#263B59] text-white text-xs font-medium"
+                  className="sm:col-span-2 px-4 py-2 bg-[#263B59] text-white text-xs font-medium"
                 >
                   Add Plan
                 </button>
@@ -1905,15 +2156,34 @@ export function ListingSubmissionWizard({
                       <div className="aspect-[4/3] bg-[#F7F8FA]">
                         <ResilientImage src={fp} alt={`Floor Plan ${idx + 1}`} className="w-full h-full object-contain p-1" />
                       </div>
-                      <div className="p-2 flex items-center justify-between text-[11px]">
-                        <span className="text-[#78818C]">Plan #{idx + 1}</span>
-                        <button
-                          type="button"
-                          onClick={() => setFloorPlanImages((prev) => prev.filter((_, i) => i !== idx))}
-                          className="text-red-600 hover:underline"
-                        >
-                          Remove
-                        </button>
+                      <div className="p-2 space-y-1.5 text-[11px]">
+                        <input
+                          type="text"
+                          value={floorPlanConfigs[idx] ?? `Unit Plan ${idx + 1}`}
+                          onChange={(e) => {
+                            const val = e.target.value;
+                            setFloorPlanConfigs((prev) => {
+                              const copy = [...prev];
+                              copy[idx] = val;
+                              return copy;
+                            });
+                          }}
+                          placeholder="e.g. 2 BHK"
+                          className="w-full px-2 py-1 border border-[#E8EBEF] text-[11px] text-[#263B59] font-medium"
+                        />
+                        <div className="flex items-center justify-between">
+                          <span className="text-[#78818C]">Plan #{idx + 1}</span>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setFloorPlanImages((prev) => prev.filter((_, i) => i !== idx));
+                              setFloorPlanConfigs((prev) => prev.filter((_, i) => i !== idx));
+                            }}
+                            className="text-red-600 hover:underline"
+                          >
+                            Remove
+                          </button>
+                        </div>
                       </div>
                     </div>
                   ))}

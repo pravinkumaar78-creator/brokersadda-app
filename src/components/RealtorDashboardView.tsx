@@ -13,6 +13,7 @@ import {
   ExternalLink,
   Settings,
   ShieldAlert,
+  Bell,
 } from 'lucide-react';
 import {
   AmenityItem,
@@ -21,6 +22,8 @@ import {
   LeadRecord,
   LeadStatus,
   ListingFullDetail,
+  PlatformNotificationItem,
+  RealtorInventorySummary,
   RealtorProfile,
   ServiceLinkItem,
   StateItem,
@@ -78,6 +81,14 @@ export function RealtorDashboardView({
   const [listings, setListings] = useState<ListingFullDetail[]>([]);
   const [leads, setLeads] = useState<LeadRecord[]>([]);
   const [serviceLinks, setServiceLinks] = useState<ServiceLinkItem[]>([]);
+  const [inventorySummary, setInventorySummary] = useState<RealtorInventorySummary>({
+    used: 0,
+    limit: 50,
+    remaining: 50,
+    resaleCount: 0,
+    rentalCount: 0,
+  });
+  const [notifications, setNotifications] = useState<PlatformNotificationItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [saveFeedback, setSaveFeedback] = useState<string | null>(null);
@@ -97,11 +108,15 @@ export function RealtorDashboardView({
         listings: ListingFullDetail[];
         leads: LeadRecord[];
         serviceLinks: ServiceLinkItem[];
+        inventorySummary?: RealtorInventorySummary;
+        notifications?: PlatformNotificationItem[];
       }>('/api/realtor/dashboard');
       setProfile(data.profile);
       setListings(data.listings);
       setLeads(data.leads);
       setServiceLinks(data.serviceLinks);
+      if (data.inventorySummary) setInventorySummary(data.inventorySummary);
+      setNotifications(data.notifications || []);
       setEditBusiness(data.profile.businessName);
       setEditWhatsapp(data.profile.whatsappNumber);
       setEditAreas(data.profile.operatingAreas);
@@ -116,6 +131,22 @@ export function RealtorDashboardView({
   useEffect(() => {
     void loadDashboard();
   }, []);
+
+  const handleMarkNotificationRead = async (note: PlatformNotificationItem, openEdit = false) => {
+    try {
+      await apiRequest(`/api/notifications/${note.id}/read`, { method: 'POST' });
+      setNotifications((prev) => prev.map((n) => (n.id === note.id ? { ...n, read: true } : n)));
+      if (openEdit && note.listingId) {
+        const target = listings.find((l) => l.id === note.listingId);
+        if (target) {
+          setEditingListing(target);
+          setMenu('add-listing');
+        }
+      }
+    } catch {
+      // ignore non-critical error
+    }
+  };
 
   const handleLeadStatusChange = async (leadId: string, status: LeadStatus) => {
     try {
@@ -165,7 +196,14 @@ export function RealtorDashboardView({
   ];
 
   const filteredListings = listings.filter((l) => {
-    if (menu === 'pending') return l.status === 'Submitted' || l.status === 'Under Review' || l.status === 'Changes Requested';
+    if (menu === 'pending') {
+      return (
+        l.status === 'Pending Review' ||
+        l.status === 'Submitted' ||
+        l.status === 'Under Review' ||
+        l.status === 'Changes Requested'
+      );
+    }
     if (menu === 'published') return l.status === 'Published' || l.status === 'Approved';
     if (menu === 'rejected') return l.status === 'Rejected' || l.status === 'Suspended';
     return true;
@@ -260,8 +298,17 @@ export function RealtorDashboardView({
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
               {[
                 { label: 'Total My Listings', val: listings.length },
-                { label: 'Published', val: listings.filter((l) => l.status === 'Published').length },
-                { label: 'Pending Review', val: listings.filter((l) => l.status === 'Submitted' || l.status === 'Under Review').length },
+                { label: 'Published Live', val: listings.filter((l) => l.status === 'Published').length },
+                {
+                  label: 'Pending Review',
+                  val: listings.filter(
+                    (l) =>
+                      l.status === 'Pending Review' ||
+                      l.status === 'Submitted' ||
+                      l.status === 'Under Review' ||
+                      l.status === 'Changes Requested'
+                  ).length,
+                },
                 { label: 'Assigned Site Visits', val: leads.length },
               ].map((stat) => (
                 <div key={stat.label} className="border border-[#E8EBEF] bg-white p-5">
@@ -270,6 +317,81 @@ export function RealtorDashboardView({
                 </div>
               ))}
             </div>
+
+            {/* Combined 50-Listing Resale & Rental Inventory Limit Tracker */}
+            <div className="border border-[#E8EBEF] bg-white p-5 space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <p className="text-xs font-semibold text-[#263B59]">
+                    Resale &amp; Rental Combined Inventory Quota
+                  </p>
+                  <p className="text-[11px] text-[#78818C]">
+                    Pending Review, Approved, Live, and Corrections-Required Resale/Rental listings count toward your 50-listing limit. Archived and Deleted properties do not count.
+                  </p>
+                </div>
+                <div className="text-right tabular-nums">
+                  <p className="text-lg font-semibold text-[#263B59] font-mono">
+                    {inventorySummary.used} / {inventorySummary.limit}
+                  </p>
+                  <p className="text-[11px] text-[#78818C]">
+                    Resale: {inventorySummary.resaleCount} · Rental: {inventorySummary.rentalCount} · Remaining:{' '}
+                    {inventorySummary.remaining}
+                  </p>
+                </div>
+              </div>
+              <progress
+                value={inventorySummary.used}
+                max={Math.max(1, inventorySummary.limit)}
+                className="w-full h-2 accent-[#263B59]"
+              />
+            </div>
+
+            {/* Admin Approval Notifications */}
+            {notifications.length > 0 && (
+              <div className="border border-[#E8EBEF] bg-white p-5 space-y-3">
+                <div className="flex items-center justify-between">
+                  <h2 className="text-sm font-semibold text-[#263B59] flex items-center gap-2">
+                    <Bell className="w-4 h-4 text-[#C8A96B]" />
+                    Admin Approval Updates ({notifications.filter((n) => !n.read).length} Unread)
+                  </h2>
+                </div>
+                <div className="divide-y divide-[#E8EBEF]">
+                  {notifications.slice(0, 6).map((note) => (
+                    <div
+                      key={note.id}
+                      className={`py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs ${
+                        note.read ? 'opacity-70' : ''
+                      }`}
+                    >
+                      <div className="min-w-0">
+                        <p className="font-semibold text-[#263B59]">{note.title}</p>
+                        <p className="text-[#55606E]">{note.message}</p>
+                      </div>
+                      <div className="flex items-center gap-2 shrink-0">
+                        {note.listingId && (
+                          <button
+                            type="button"
+                            onClick={() => void handleMarkNotificationRead(note, true)}
+                            className="px-2.5 py-1 bg-[#263B59] text-white text-[11px] font-medium"
+                          >
+                            Edit &amp; Resubmit
+                          </button>
+                        )}
+                        {!note.read && (
+                          <button
+                            type="button"
+                            onClick={() => void handleMarkNotificationRead(note, false)}
+                            className="px-2 py-1 border border-[#E8EBEF] text-[11px] text-[#55606E]"
+                          >
+                            Mark Read
+                          </button>
+                        )}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
 
             <div className="border border-[#E8EBEF] bg-white p-6">
               <h2 className="text-base font-semibold text-[#263B59] mb-4">Recent Assigned Site Visit Leads</h2>
@@ -345,7 +467,26 @@ export function RealtorDashboardView({
                   <tbody className="divide-y divide-[#E8EBEF]">
                     {filteredListings.map((lst) => (
                       <tr key={lst.id} className="hover:bg-[#F7F8FA]/60">
-                        <td className="py-3.5 px-4 font-medium text-[#263B59] max-w-xs">{lst.title}</td>
+                        <td className="py-3.5 px-4 max-w-xs">
+                          <div className="flex items-center gap-2">
+                            <span className="font-medium text-[#263B59]">{lst.title}</span>
+                            {lst.listingType && lst.listingType !== 'Primary' && (
+                              <span className="px-1.5 py-0.5 text-[10px] font-medium border border-[#C8A96B]/40 bg-[#FDFBF6] text-[#7A5E26]">
+                                {lst.listingType}
+                              </span>
+                            )}
+                          </div>
+                          {lst.status === 'Rejected' && lst.lastRejectionReason && (
+                            <p className="text-[11px] text-red-700 mt-1">
+                              Rejection Reason: {lst.lastRejectionReason}
+                            </p>
+                          )}
+                          {lst.status === 'Changes Requested' && lst.lastCorrectionNote && (
+                            <p className="text-[11px] text-amber-800 mt-1">
+                              Admin Note: {lst.lastCorrectionNote}
+                            </p>
+                          )}
+                        </td>
                         <td className="py-3.5 px-4 text-[#78818C]">
                           {lst.subLocationName ? `${lst.subLocationName}, ` : ''}{lst.cityName} · {lst.categoryName}
                         </td>
@@ -361,7 +502,9 @@ export function RealtorDashboardView({
                               }}
                               className="text-[#263B59] font-medium hover:text-[#C8A96B]"
                             >
-                              Edit
+                              {lst.status === 'Rejected' || lst.status === 'Changes Requested'
+                                ? 'Edit & Resubmit'
+                                : 'Edit'}
                             </button>
                           )}
                           <button
